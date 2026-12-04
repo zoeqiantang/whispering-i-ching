@@ -428,6 +428,14 @@ All file references use relative paths so the App runs from a GitHub Pages proje
     - Turn it off under `prefers-reduced-motion: reduce`
     - _Requirements: 12.1, 13.1_
 
+  - [-] 15.23 Make the curtain and petals move with one shared breeze from the left window in `index.html` and `styles/main.css`
+    - Curtain: horizontal-only displacement (no vertical jitter), stretched turbulence frequency (e.g. `baseFrequency` "0.003 0.03") for long vertical folds, displacement growing from almost none at the top rail to most at the hem, overall drift toward the room (right); remove the curtain effect if it cannot look natural
+    - Petals: drift in diagonally from the left window side and get blown to the right instead of falling straight down; still only in the side areas, never over card text
+    - Shared gust rhythm (about 8 s): during a gust the curtain sways more and the petals move sideways faster; between gusts both calm down
+    - Lantern stays as it is (no sway)
+    - All off under `prefers-reduced-motion: reduce`
+    - _Requirements: 12.1, 13.1_
+
 - [ ] 16. Checkpoint: visuals complete
   - Ensure all tests pass, ask the user if questions arise.
 
@@ -523,7 +531,7 @@ All file references use relative paths so the App runs from a GitHub Pages proje
 
 - Tasks marked with `*` are optional test tasks and can be skipped for a faster MVP. Core implementation tasks are never optional. The mapping tests (3.2–3.6), the data-file consistency test (4.3), and the relating-hexagram property tests (7.2–7.4) are required by the user and are not marked optional.
 - Task 17 (reading history) is skipped by user decision: all its sub-tasks are marked optional, and its waves are placed after the final checkpoint so no required task depends on it.
-- Sub-tasks 15.10–15.18 run in order, each after the previous one, and all before checkpoint 16. Sub-tasks 15.15–15.17 (plum petals, lantern glow, incense smoke) are required; 15.18 (lantern sway or curtain drift) is optional. Sub-tasks 15.19–15.22 (plum petal reshape, incense smoke replacement, curtain drift, lantern shimmer) are required and run in order after 15.18. Each gets its own wave because they all edit `index.html` and `styles/main.css`. Task 21 runs after checkpoint 16 and before task 18.
+- Sub-tasks 15.10–15.18 run in order, each after the previous one, and all before checkpoint 16. Sub-tasks 15.15–15.17 (plum petals, lantern glow, incense smoke) are required; 15.18 (lantern sway or curtain drift) is optional. Sub-tasks 15.19–15.22 (plum petal reshape, incense smoke replacement, curtain drift, lantern shimmer) are required and run in order after 15.18. Sub-task 15.23 (shared breeze for curtain and petals) is required and runs after 15.22. Each gets its own wave because they all edit `index.html` and `styles/main.css`. Task 21 runs after checkpoint 16 and before task 18.
 - Task 18 (read-aloud) is removed by user decision. Sub-tasks 18.1 and 18.2 stay checked because they were implemented; sub-task 18.4 removes that code. 18.4 runs after 15.14 and after 18.1–18.3 in its own wave, because it touches `index.html`, `styles/main.css`, and `src/main.js`, which 15.14 and 18.2 also change.
 - Tasks 1–6 form the Minimal Runnable Version and do not depend on any Judgment text. Task 6 must pass before tasks 7 and later begin.
 - Task 13 is the only task that may access the web. It must use the built-in Fetch URL tool only, uses the user-approved baharna.com pages (ctext.org was not used), and must never fill Judgment text or the Meng quote rendering from memory.
@@ -576,18 +584,19 @@ All file references use relative paths so the App runs from a GitHub Pages proje
     { "id": 38, "tasks": ["15.20"] },
     { "id": 39, "tasks": ["15.21"] },
     { "id": 40, "tasks": ["15.22"] },
-    { "id": 41, "tasks": ["16"] },
-    { "id": 42, "tasks": ["21.1", "21.2"] },
-    { "id": 43, "tasks": ["21.3"] },
-    { "id": 44, "tasks": ["18.1"] },
-    { "id": 45, "tasks": ["18.2", "18.3"] },
-    { "id": 46, "tasks": ["18.4"] },
-    { "id": 47, "tasks": ["19.1", "19.2"] },
-    { "id": 48, "tasks": ["20"] },
-    { "id": 49, "tasks": ["17.1"] },
-    { "id": 50, "tasks": ["17.2", "17.5"] },
-    { "id": 51, "tasks": ["17.3", "17.6", "17.7"] },
-    { "id": 52, "tasks": ["17.4"] }
+    { "id": 41, "tasks": ["15.23"] },
+    { "id": 42, "tasks": ["16"] },
+    { "id": 43, "tasks": ["21.1", "21.2"] },
+    { "id": 44, "tasks": ["21.3"] },
+    { "id": 45, "tasks": ["18.1"] },
+    { "id": 46, "tasks": ["18.2", "18.3"] },
+    { "id": 47, "tasks": ["18.4"] },
+    { "id": 48, "tasks": ["19.1", "19.2"] },
+    { "id": 49, "tasks": ["20"] },
+    { "id": 50, "tasks": ["17.1"] },
+    { "id": 51, "tasks": ["17.2", "17.5"] },
+    { "id": 52, "tasks": ["17.3", "17.6", "17.7"] },
+    { "id": 53, "tasks": ["17.4"] }
   ]
 }
 ```

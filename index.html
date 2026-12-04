@@ -19,12 +19,20 @@
         <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="noise"/>
         <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G"/>
       </filter>
-      <!-- Curtain drift: a slow, low-frequency ripple for the curtain cut-out. -->
-      <filter id="curtain-wave" x="-4%" y="-2%" width="108%" height="104%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.006 0.018" numOctaves="2" seed="3" result="noise">
-          <animate attributeName="baseFrequency" values="0.006 0.018;0.008 0.022;0.006 0.018" dur="8s" repeatCount="indefinite"/>
-        </feTurbulence>
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+      <!-- Curtain drift: a breeze from the left window. Long vertical folds
+           (stretched noise), horizontal-only displacement (G is a constant
+           0.5, so no vertical move), scaled by a top-to-bottom ramp so the
+           rail stays still and the hem sways most, with a small bias that
+           leans the cloth to the right. The 8 s gust on `scale` shares its
+           timing with the petals' breeze-gust keyframes in main.css. -->
+      <filter id="curtain-wave" x="-4%" y="-2%" width="108%" height="104%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.003 0.03" numOctaves="2" seed="3" result="noise"/>
+        <feColorMatrix in="noise" type="matrix" values="1 0 0 0 -0.1  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 1" result="biased"/>
+        <feImage preserveAspectRatio="none" result="ramp" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' preserveAspectRatio='none'%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23000'/%3E%3Cstop offset='1' stop-color='%23fff'/%3E%3C/linearGradient%3E%3Crect width='10' height='10' fill='url(%23g)'/%3E%3C/svg%3E"/>
+        <feComposite in="biased" in2="ramp" operator="arithmetic" k1="1" k2="0" k3="-0.5" k4="0.5" result="map"/>
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="6" xChannelSelector="R" yChannelSelector="G">
+          <animate attributeName="scale" values="6;18;22;10;6" keyTimes="0;0.25;0.4;0.7;1" calcMode="spline" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1" dur="8s" repeatCount="indefinite"/>
+        </feDisplacementMap>
       </filter>
       <!-- Lantern shimmer: an even fainter, slower ripple for the lantern cut-out. -->
       <filter id="lantern-wave" x="-4%" y="-2%" width="108%" height="104%">
