@@ -173,24 +173,52 @@ body {
 
 /* Plum petals blown in through the window. The layer covers the viewport
    (not the 16:9 frame) so petals always enter above its top edge, and it
-   sits under the app content (z-index 1). Each petal is two elements so the
-   transforms compose: .petal falls and drifts sideways and fades in and out,
+   sits under the app content (z-index 1). The transforms compose in layers:
+   .petals__gust pushes every petal right together with the curtain's gust,
+   .petal drifts diagonally from the left (window side) and fades in and out,
    .petal__body sways and turns. Only transform and opacity are animated.
    Per-petal values come from inline custom properties in index.html; they
-   stay in the side areas (left 3-20%, right 78-95%) away from the text. */
+   stay in the side zones (left: -10vw to ~20vw, fading out; right: from
+   76vw past the right edge) and never cross the central card (26-74vw). */
 .petals {
   inset: 0;
   overflow: hidden;
 }
 
+/* Shared breeze. Same 8 s timing as the curtain's #curtain-wave gust
+   (keyTimes 0, 0.25, 0.4, 0.7, 1); delay 0 so all petals gust in phase. */
+.petals__gust {
+  position: absolute;
+  inset: 0;
+  animation: breeze-gust 8s ease-in-out infinite;
+}
+
+@keyframes breeze-gust {
+  0% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(2vw);
+  }
+  40% {
+    transform: translateX(3vw);
+  }
+  70% {
+    transform: translateX(1vw);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
 .petal {
   position: absolute;
-  top: 0;
+  top: var(--y);
   left: var(--x);
   width: var(--size);
   height: var(--size);
   opacity: 0;
-  transform: translate3d(0, -10vh, 0);
+  transform: translate3d(0, 0, 0);
   animation: petal-fall var(--fall) linear var(--delay) infinite;
   will-change: transform;
 }
@@ -224,22 +252,23 @@ body {
   animation: petal-tumble var(--tumble, 4s) linear infinite;
 }
 
-/* Down from above the top edge to below the bottom edge, drifting sideways;
-   fades in near the top and out near the bottom. */
+/* Blown diagonally right and down from the start point by (--dx, --dy);
+   fades in at the start and out at the end (left-zone petals are gone
+   before ~24vw, right-zone petals leave past the right edge). */
 @keyframes petal-fall {
   0% {
     opacity: 0;
-    transform: translate3d(0, -10vh, 0);
+    transform: translate3d(0, 0, 0);
   }
-  10% {
+  12% {
     opacity: var(--o);
   }
-  80% {
+  70% {
     opacity: var(--o);
   }
   100% {
     opacity: 0;
-    transform: translate3d(var(--drift), 108vh, 0);
+    transform: translate3d(var(--dx), var(--dy), 0);
   }
 }
 

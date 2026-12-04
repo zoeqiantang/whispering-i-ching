@@ -428,7 +428,7 @@ All file references use relative paths so the App runs from a GitHub Pages proje
     - Turn it off under `prefers-reduced-motion: reduce`
     - _Requirements: 12.1, 13.1_
 
-  - [-] 15.23 Make the curtain and petals move with one shared breeze from the left window in `index.html` and `styles/main.css`
+  - [x] 15.23 Make the curtain and petals move with one shared breeze from the left window in `index.html` and `styles/main.css`
     - Curtain: horizontal-only displacement (no vertical jitter), stretched turbulence frequency (e.g. `baseFrequency` "0.003 0.03") for long vertical folds, displacement growing from almost none at the top rail to most at the hem, overall drift toward the room (right); remove the curtain effect if it cannot look natural
     - Petals: drift in diagonally from the left window side and get blown to the right instead of falling straight down; still only in the side areas, never over card text
     - Shared gust rhythm (about 8 s): during a gust the curtain sways more and the petals move sideways faster; between gusts both calm down
