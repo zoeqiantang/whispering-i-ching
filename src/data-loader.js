@@ -24,6 +24,9 @@ export const DEFAULT_DATA_URL = './data/hexagrams.json';
 
 const HEXAGRAM_COUNT = 64;
 
+// Marker in each reflectionTemplate where the user's question is inserted.
+const QUESTION_PLACEHOLDER = '{{question}}';
+
 const STRING_FIELDS = Object.freeze([
   'chineseName',
   'pinyin',
@@ -58,6 +61,12 @@ function validateEntry(entry, index) {
     if (typeof entry[field] !== 'string') {
       throw new Error(`Hexagram data is invalid: ${label} is missing the text field "${field}".`);
     }
+  }
+  const placeholderCount = entry.reflectionTemplate.split(QUESTION_PLACEHOLDER).length - 1;
+  if (placeholderCount !== 1) {
+    throw new Error(
+      `Hexagram data is invalid: ${label} has a "reflectionTemplate" with ${placeholderCount} copies of ${QUESTION_PLACEHOLDER}; it must contain exactly one.`
+    );
   }
   for (const field of BOOLEAN_FIELDS) {
     if (typeof entry[field] !== 'boolean') {

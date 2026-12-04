@@ -21,7 +21,7 @@
       "englishName": "The Creative",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Strength that begins things asks for a clear direction. When you hold \"{{question}}\" up to the light, which part of it is truly yours to start? What might steady, unhurried effort look like here, and where could you be pushing harder than the moment needs?"
     },
     {
       "kingWen": 2,
@@ -33,7 +33,7 @@
       "englishName": "The Receptive",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Some answers come from listening rather than acting. If you set \"{{question}}\" down like seed in open ground, what do you notice when you stop trying to lead? Who or what might you follow for a while, and how does it feel to let your choice ripen at its own pace?"
     },
     {
       "kingWen": 3,
@@ -45,7 +45,7 @@
       "englishName": "Difficulty at the Beginning",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Beginnings are often tangled. Could the confusion around \"{{question}}\" be the ordinary disorder of something new, rather than a sign that it is wrong? What small first step would bring a little order, and whose help might you allow yourself to ask for?"
     },
     {
       "kingWen": 4,
@@ -57,7 +57,7 @@
       "englishName": "Youthful Folly",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Not knowing is an honest place to stand. What would change if you approached \"{{question}}\" as a beginner, willing to be taught? Is there someone whose experience you trust, and are you asking sincerely, or hoping to hear one particular answer?"
     },
     {
       "kingWen": 5,
@@ -69,7 +69,7 @@
       "englishName": "Waiting",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Rain gathers before it falls. As you carry \"{{question}}\" with you, is there anything you can only see after some patience? What would it mean to wait with calm attention, nourishing yourself in the meantime, instead of forcing a decision tonight?"
     },
     {
       "kingWen": 6,
@@ -81,7 +81,7 @@
       "englishName": "Conflict",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "When two sides pull at you, it helps to see each clearly. Who or what is in disagreement inside \"{{question}}\" right now, perhaps someone else, perhaps a part of yourself? What does each side truly want? Is there a point where pressing on costs more than it gives, and could you meet halfway?"
     },
     {
       "kingWen": 7,
@@ -93,7 +93,7 @@
       "englishName": "The Army",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "A scattered heart struggles to choose. Which of your feelings about \"{{question}}\" are pulling in different directions, and could they be gathered under one clear purpose? What principle would you want to lead you, and what discipline might that ask of you?"
     },
     {
       "kingWen": 8,
@@ -105,7 +105,7 @@
       "englishName": "Holding Together",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "We seldom decide alone. Who stands close to you as you weigh \"{{question}}\" in your mind? Is there a bond you want to strengthen, or a circle you hesitate to join? Consider what belonging means to you here, and what you are willing to offer those beside you."
     },
     {
       "kingWen": 9,
@@ -117,7 +117,7 @@
       "englishName": "The Taming Power of the Small",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Small clouds gather, though no rain has fallen yet. Perhaps \"{{question}}\" calls less for one grand move and more for gentle, patient adjustments. What tiny restraint or quiet kindness is within reach today? Where might patient tenderness do what force cannot?"
     },
     {
       "kingWen": 10,
@@ -129,7 +129,7 @@
       "englishName": "Treading",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Walking carefully near something powerful takes grace. Around \"{{question}}\" there may be a person or a situation that asks for care. How can you move forward with courtesy and steady footing? What does it look like to stay true to yourself while treading gently?"
     },
     {
       "kingWen": 11,
@@ -141,7 +141,7 @@
       "englishName": "Peace",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Harmony is a season worth noticing. Look at \"{{question}}\" for a moment as if things were already in balance. What is working well that you might be overlooking? How could you tend this calm, and share its ease with others?"
     },
     {
       "kingWen": 12,
@@ -153,7 +153,7 @@
       "englishName": "Standstill",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Sometimes the way through is blocked. If \"{{question}}\" feels stuck, can you let it rest without blaming yourself? What would it mean to stay quiet and keep your integrity while the air is heavy? Which values do you most want to protect while nothing seems to move?"
     },
     {
       "kingWen": 13,
@@ -165,7 +165,7 @@
       "englishName": "Fellowship with Others",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Shared purpose lightens hard choices. Who might share the concerns hidden inside \"{{question}}\" with you? Could talking openly with others, even those unlike you, show a path you cannot see alone? What common ground is waiting to be named?"
     },
     {
       "kingWen": 14,
@@ -177,7 +177,7 @@
       "englishName": "Possession in Great Measure",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Abundance carries its own questions. When you consider \"{{question}}\" in light of everything you already have, what are you grateful for? How might your strengths and resources serve something beyond yourself? Is there a way to hold plenty with modesty?"
     },
     {
       "kingWen": 15,
@@ -189,7 +189,7 @@
       "englishName": "Modesty",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Quiet ground often bears the most. As you sit with \"{{question}}\" tonight, where might pride, or the fear of looking small, be steering you? What would the humble choice look like, and how might it feel to let your actions speak more softly than your worries?"
     },
     {
       "kingWen": 16,
@@ -201,7 +201,7 @@
       "englishName": "Enthusiasm",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Joy can move a heart before the mind catches up. What part of \"{{question}}\" excites you, and does that excitement come from a deep place or a passing one? How could you let real eagerness guide you while still keeping your feet on the ground?"
     },
     {
       "kingWen": 17,
@@ -213,7 +213,7 @@
       "englishName": "Following",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "To follow well is its own kind of wisdom. In weighing \"{{question}}\" alongside the people around you, whom or what do you find yourself drawn to follow? Does it fit who you are becoming? Pause and ask whether you are adapting freely or simply drifting."
     },
     {
       "kingWen": 18,
@@ -225,7 +225,7 @@
       "englishName": "Work on What Has Been Spoiled",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Old patterns leave marks. Could something beneath \"{{question}}\" be an inherited habit or an old hurt that needs mending? What has been neglected that you might gently repair? Consider looking back with care before you choose which way to go."
     },
     {
       "kingWen": 19,
@@ -237,7 +237,7 @@
       "englishName": "Approach",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Something is drawing near. As \"{{question}}\" comes closer to being answered, how do you want to meet it? Is there a warmth or openness you could bring now, while the moment is still unfolding? Who might you approach with kindness?"
     },
     {
       "kingWen": 20,
@@ -249,7 +249,7 @@
       "englishName": "Contemplation",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Step back, as if from a tower, and watch. When you view \"{{question}}\" from a little distance, what patterns appear that you missed up close? What do your own choices so far reveal about you? Let yourself look before you leap."
     },
     {
       "kingWen": 21,
@@ -261,7 +261,7 @@
       "englishName": "Biting Through",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Some obstacles need a clear, honest bite. Is there something inside \"{{question}}\" that you have been avoiding naming? What truth, spoken plainly and fairly, might clear the way? Consider where firmness could be a kindness here."
     },
     {
       "kingWen": 22,
@@ -273,7 +273,7 @@
       "englishName": "Grace",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Beauty adorns, but it does not replace substance. What lies under the surface of \"{{question}}\" once the polish is set aside? Are appearances weighing on your choice more than they deserve? What is the simple heart of the matter?"
     },
     {
       "kingWen": 23,
@@ -285,7 +285,7 @@
       "englishName": "Splitting Apart",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "When something is falling away, holding still can be wise. Is anything around \"{{question}}\" wearing thin or coming to an end? What might you let go of gracefully? Consider what firm foundation remains once the old roof is gone."
     },
     {
       "kingWen": 24,
@@ -297,7 +297,7 @@
       "englishName": "Return",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "After a long night, light comes back on its own. Does \"{{question}}\" carry you back toward something you once knew was right for you? What would returning to that path look like, one small step at a time? Notice what in you is quietly renewing."
     },
     {
       "kingWen": 25,
@@ -309,7 +309,7 @@
       "englishName": "Innocence",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "An unguarded heart sees simply. If you set aside calculation for a moment, what does your most honest self feel about \"{{question}}\" right now? Are hidden motives clouding the view? What would acting from sincerity, without expecting reward, look like?"
     },
     {
       "kingWen": 26,
@@ -321,7 +321,7 @@
       "englishName": "The Taming Power of the Great",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Strength held in reserve can grow deep. Rather than spending everything on \"{{question}}\" at once, what could you gather and store? What have you learned from the past that might steady you? Consider whether patience now is a form of power."
     },
     {
       "kingWen": 27,
@@ -333,7 +333,7 @@
       "englishName": "Providing Nourishment",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "What you take in shapes you. As you think about \"{{question}}\" and all it touches, what feeds you and what drains you? Which words, people, and habits nourish you? How might you care for others in the way you hope to be cared for?"
     },
     {
       "kingWen": 28,
@@ -345,7 +345,7 @@
       "englishName": "Preponderance of the Great",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "A beam bowed under weight asks for attention. Does \"{{question}}\" carry more weight than one person can comfortably hold? Where is the strain greatest? Consider what unusual step, or what support, might ease the load before it bends further."
     },
     {
       "kingWen": 29,
@@ -357,7 +357,7 @@
       "englishName": "The Abysmal Water",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Water flows through danger without losing itself. If \"{{question}}\" feels like the same hard place returning again and again, what keeps you sincere inside it? What has carried you through difficulty before? Notice how moving steadily, rather than stopping, might help."
     },
     {
       "kingWen": 30,
@@ -369,7 +369,7 @@
       "englishName": "The Clinging Fire",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Fire needs something to hold to in order to shine. What do you cling to as you face \"{{question}}\" and its uncertainty? Does it give you clarity and warmth? Consider which attachments light your way and which ones only burn."
     },
     {
       "kingWen": 31,
@@ -381,7 +381,7 @@
       "englishName": "Influence",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Hearts move one another quietly. Who is touched by \"{{question}}\" besides you, and who has touched you in shaping it? Can you stay open to their influence without losing your center? What would a gentle, receptive response look like?"
     },
     {
       "kingWen": 32,
@@ -393,7 +393,7 @@
       "englishName": "Duration",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Things that last keep moving in a steady rhythm. Does \"{{question}}\" ask you to consider what you are willing to commit to over time? What in your life has endured, and why? Reflect on what steadfastness, rather than rigidity, might mean here."
     },
     {
       "kingWen": 33,
@@ -405,7 +405,7 @@
       "englishName": "Retreat",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Stepping back is not the same as giving up. Is there a part of \"{{question}}\" where withdrawing for a while might protect what matters? What distance could give you a clearer view? Consider how to step aside with dignity rather than in haste."
     },
     {
       "kingWen": 34,
@@ -417,7 +417,7 @@
       "englishName": "The Power of the Great",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Strength is most trustworthy when it is fair. In facing \"{{question}}\" with all the energy you feel, are you using force where patience would serve? How might your power be joined with what is right? Pause before you charge ahead."
     },
     {
       "kingWen": 35,
@@ -429,7 +429,7 @@
       "englishName": "Progress",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Sunlight rises over the earth a little at a time. Which part of \"{{question}}\" is already moving forward, even slowly? How might you let your good qualities show more clearly? Notice who could share in the light as it grows."
     },
     {
       "kingWen": 36,
@@ -441,7 +441,7 @@
       "englishName": "Darkening of the Light",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "In hard times, a light can be kept safely within. If the circumstances around \"{{question}}\" feel dim or unkind, how can you protect what you value without exposing it carelessly? What inner brightness do you want to keep alive? Consider the strength of quiet perseverance."
     },
     {
       "kingWen": 37,
@@ -453,7 +453,7 @@
       "englishName": "The Family",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "The ways we live at home ripple outward. How does \"{{question}}\" touch those closest to you, and the roles you each play? What words and actions would bring more trust under your own roof? Consider how order and warmth might live together."
     },
     {
       "kingWen": 38,
@@ -465,7 +465,7 @@
       "englishName": "Opposition",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Fire rises, water sinks, and both are needed. Is there a difference of view at the heart of \"{{question}}\" that feels hard to bridge? Can you find agreement in small things even when larger ones stay apart? What might you learn from the side that resists you?"
     },
     {
       "kingWen": 39,
@@ -477,7 +477,7 @@
       "englishName": "Obstruction",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "A mountain on the path invites reflection. When \"{{question}}\" meets an obstacle, could it be asking you to look inward rather than push forward? Who could help you find another way around? Consider what this blockage might be teaching you about yourself."
     },
     {
       "kingWen": 40,
@@ -489,7 +489,7 @@
       "englishName": "Deliverance",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "After a storm the air clears. If the tension around \"{{question}}\" is beginning to loosen, what can you forgive or release? Is there something you could let go of quickly and lightly? Notice what returning to ordinary life might feel like."
     },
     {
       "kingWen": 41,
@@ -501,7 +501,7 @@
       "englishName": "Decrease",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Less can sometimes be more. What could you simplify, give up, or set down in relation to \"{{question}}\" right now? Is there a desire or an excess that clouds your judgment? Consider how a sincere, modest offering might hold more meaning than plenty."
     },
     {
       "kingWen": 42,
@@ -513,7 +513,7 @@
       "englishName": "Increase",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Gain that is shared tends to grow. Looking at \"{{question}}\" with generosity in mind, how might your choice benefit others as well as yourself? What good example could you follow, and what fault might you set right? Reflect on how giving and growing relate."
     },
     {
       "kingWen": 43,
@@ -525,7 +525,7 @@
       "englishName": "Breakthrough",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Some things need to be said openly. Is there a decision inside \"{{question}}\" that has been building up and wants to be spoken? How might you speak with resolve yet without anger? Consider how to be firm and still kind."
     },
     {
       "kingWen": 44,
@@ -537,7 +537,7 @@
       "englishName": "Coming to Meet",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Unexpected encounters can shift a path. Has something or someone appeared that bears on \"{{question}}\" and invites caution as well as interest? What draws you, and what gives you pause? Reflect on how to meet the new while staying true to yourself."
     },
     {
       "kingWen": 45,
@@ -549,7 +549,7 @@
       "englishName": "Gathering Together",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "People gather around what they share. What brings you together with others as you consider \"{{question}}\" and the people in it? Is there a common purpose, or a way of meeting, that could steady everyone? Consider what preparation helps a gathering hold."
     },
     {
       "kingWen": 46,
@@ -561,7 +561,7 @@
       "englishName": "Pushing Upward",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "A tree grows upward without hurry. Could \"{{question}}\" be asking for patient, steady effort rather than one leap? What small daily step adds to your growth? Reflect on which helping hands might lift you along the way."
     },
     {
       "kingWen": 47,
@@ -573,7 +573,7 @@
       "englishName": "Oppression",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Exhaustion can hide one's own voice. If \"{{question}}\" leaves you feeling drained or unheard, what keeps you upright within? What can you still choose, even when much is out of your hands? Consider speaking less and trusting your inner steadiness more."
     },
     {
       "kingWen": 48,
@@ -585,7 +585,7 @@
       "englishName": "The Well",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Deep water serves all who draw from it. Is there, beneath \"{{question}}\" and its noise, a source of wisdom or care you may have forgotten? How could you draw from it again, and does anything need repair first? Reflect on what sustains you and those around you."
     },
     {
       "kingWen": 49,
@@ -597,7 +597,7 @@
       "englishName": "Revolution",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Like an animal shedding its coat, change has its season. Does \"{{question}}\" point toward a deeper change you have been sensing for a while? Is the time ripe, and do your reasons feel clear and fair? Reflect on what you would keep and what you would transform."
     },
     {
       "kingWen": 50,
@@ -609,7 +609,7 @@
       "englishName": "The Cauldron",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "A vessel turns raw things into nourishment. What parts of your life might \"{{question}}\" be asking you to combine and cook slowly? What deserves to be honored and offered? Consider how your choice might feed something larger than the moment."
     },
     {
       "kingWen": 51,
@@ -621,7 +621,7 @@
       "englishName": "The Arousing Thunder",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Thunder startles, then passes. If \"{{question}}\" has arrived like a sudden shock, can you notice your fear without letting it decide for you? What remains steady after the first jolt? Consider whether this disturbance is also an awakening."
     },
     {
       "kingWen": 52,
@@ -633,7 +633,7 @@
       "englishName": "Keeping Still",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "The mountain does not hurry. What happens if you let \"{{question}}\" rest for a while, and simply breathe? Can your thoughts settle in the place where they belong? Notice what becomes clear when you stop moving, even for a moment."
     },
     {
       "kingWen": 53,
@@ -645,7 +645,7 @@
       "englishName": "Gradual Progress",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "A tree on a mountain grows slowly and holds fast. Is \"{{question}}\" something that ripens through gentle, step-by-step growth? What would honoring the proper order of things look like? Reflect on how patience might deepen what you are building."
     },
     {
       "kingWen": 54,
@@ -657,7 +657,7 @@
       "englishName": "The Marrying Maiden",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Some situations are entered without a full say. Does \"{{question}}\" involve a role or relationship where you have less power than you would like? How might you act with tact and keep your integrity? Consider which lasting ends matter beyond the immediate wish."
     },
     {
       "kingWen": 55,
@@ -669,7 +669,7 @@
       "englishName": "Abundance",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Noon is bright, yet the sun moves on. In the fullness surrounding \"{{question}}\" at this moment, what is worth appreciating while it is here? How might you act clearly without fearing that it fades? Consider how to be generous with the light you have."
     },
     {
       "kingWen": 56,
@@ -681,7 +681,7 @@
       "englishName": "The Wanderer",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "A traveler carries little and sees much. If \"{{question}}\" finds you far from familiar ground, what manners and care help you move among strangers? What do you truly need to bring with you? Reflect on how to stay modest and alert while passing through."
     },
     {
       "kingWen": 57,
@@ -693,7 +693,7 @@
       "englishName": "The Gentle Wind",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Wind enters everywhere by being gentle. Could \"{{question}}\" be met through quiet, repeated influence rather than force? Where might a steady, light touch reach places that pushing cannot? Reflect on the direction you want to keep returning to."
     },
     {
       "kingWen": 58,
@@ -705,7 +705,7 @@
       "englishName": "The Joyous Lake",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Two lakes refresh each other. What brings you true gladness as you think about \"{{question}}\" and those it involves? Is there joy you could share through honest conversation? Consider the difference between delight that lasts and pleasure that fades quickly."
     },
     {
       "kingWen": 59,
@@ -717,7 +717,7 @@
       "englishName": "Dispersion",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Wind over water scatters the ice. Is something rigid or divided within \"{{question}}\" that could soften and dissolve? What separates you from others, or from yourself? Reflect on what shared meaning might gather the scattered pieces again."
     },
     {
       "kingWen": 60,
@@ -729,7 +729,7 @@
       "englishName": "Limitation",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Bamboo grows strong through its joints. What limits might help rather than confine you as you face \"{{question}}\" and its choices? Are your boundaries kind to yourself, or too strict? Consider which limits bring freedom and which only bring bitterness."
     },
     {
       "kingWen": 61,
@@ -741,7 +741,7 @@
       "englishName": "Inner Truth",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "Even a crane calling from the shade is heard by its young. What does your most sincere voice say about \"{{question}}\" when no one else is listening? Can you meet others, even difficult ones, from that honest center? Reflect on how inner trust might reach further than argument."
     },
     {
       "kingWen": 62,
@@ -753,7 +753,7 @@
       "englishName": "Preponderance of the Small",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "A small bird is safest flying low. Could \"{{question}}\" be better served by modest, careful steps than by a grand gesture? Where might attention to small details matter most? Consider staying close to the ground for now."
     },
     {
       "kingWen": 63,
@@ -765,7 +765,7 @@
       "englishName": "After Completion",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "When things are in order, care is still needed. If \"{{question}}\" feels nearly settled, what small cracks deserve your attention? How can you keep watch without anxiety? Reflect on how to tend what you have reached so it stays whole."
     },
     {
       "kingWen": 64,
@@ -777,7 +777,7 @@
       "englishName": "Before Completion",
       "judgment": "This text from James Legge's 1882 translation is not available yet.",
       "judgmentIsPlaceholder": true,
-      "reflectionTemplate": "{{question}}"
+      "reflectionTemplate": "The river is almost crossed. With \"{{question}}\" still unfinished, what remains to be sorted before the last step? Can you move with the care of a fox crossing thin ice? Consider how unfinished things carry their own quiet invitation."
     }
   ]
 }

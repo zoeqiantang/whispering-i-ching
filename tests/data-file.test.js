@@ -43,3 +43,25 @@ describe('data/hexagrams.json', () => {
     );
   });
 });
+
+describe('validateDataset reflection template rule', () => {
+  // **Validates: Requirements 9.1**
+  const withTemplate = (template) => ({
+    ...raw,
+    hexagrams: raw.hexagrams.map((e) =>
+      e.kingWen === 7 ? { ...e, reflectionTemplate: template } : e
+    ),
+  });
+
+  it('rejects a template with no {{question}} placeholder', () => {
+    expect(() => validateDataset(withTemplate('What do you notice?'))).toThrow(
+      /King Wen 7.*reflectionTemplate.*exactly one/
+    );
+  });
+
+  it('rejects a template with two {{question}} placeholders', () => {
+    expect(() =>
+      validateDataset(withTemplate('"{{question}}" and again "{{question}}"'))
+    ).toThrow(/exactly one/);
+  });
+});

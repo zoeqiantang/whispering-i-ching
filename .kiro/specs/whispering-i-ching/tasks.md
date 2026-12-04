@@ -217,7 +217,7 @@ All file references use relative paths so the App runs from a GitHub Pages proje
     - _Requirements: 11.5, 11.6, 11.7_
 
 - [ ] 10. Implement the reflection interpretation module
-  - [~] 10.1 Implement `src/interpretation.js`
+  - [x] 10.1 Implement `src/interpretation.js`
     - Export the single function `buildReflection(question, primary, relating)`, which replaces `{{question}}` in `primary.reflectionTemplate` with the raw question as plain text, with no HTML handling and no DOM access
     - Keep the signature compatible with a future async LLM implementation
     - _Requirements: 9.2, 9.3, 9.4_
@@ -232,7 +232,7 @@ All file references use relative paths so the App runs from a GitHub Pages proje
     - Generate strings that include HTML and `<script>` fragments, render them through the result-view text path, and assert that the text equals the input and that no child elements were injected
     - **Validates: Requirements 9.4, 14.4**
 
-  - [~] 10.4 Write 64 original reflection templates in `data/hexagrams.json` and tighten validation in `src/data-loader.js`
+  - [x] 10.4 Write 64 original reflection templates in `data/hexagrams.json` and tighten validation in `src/data-loader.js`
     - Write each template in original English, phrased as questions and invitations to reflect, with no predictive statements, and containing exactly one `{{question}}`
     - Make `validateDataset` require the `{{question}}` placeholder in each template
     - _Requirements: 9.1, 9.5_
