@@ -96,13 +96,51 @@ body {
   pointer-events: none;
 }
 
-.scene__frame {
+.scene__frame,
+.scene__lights {
   left: 50%;
   top: 50%;
   width: max(100vw, 177.78vh);
   height: max(100vh, 56.25vw);
   transform: translate(-50%, -50%);
+}
+
+.scene__frame {
   background: url("../assets/background.webp") center / 100% 100% no-repeat;
+}
+
+/* A second 16:9 box with the same geometry as .scene__frame, stacked above
+   the legibility shade, so light sources read as light and stay aligned
+   with the painting. */
+.scene__lights > * {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* Breathing glow around the painted red lantern (body centre at about
+   (1460, 110) of 1672 x 941). A soft additive ellipse about twice the
+   lantern's size; the centre stays faint so the lantern is not washed out.
+   Only opacity (and a tiny scale) animates, on a 5 s rise and fall. */
+.lantern-glow {
+  left: 87.3%;
+  top: 11.7%;
+  width: 24%;
+  height: 50%;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 50%,
+    rgba(230, 110, 60, 0.28) 0%,
+    rgba(220, 95, 50, 0.18) 30%,
+    rgba(200, 80, 40, 0.07) 55%,
+    transparent 72%);
+  mix-blend-mode: screen;
+  opacity: 0.65;
+  animation: lantern-breathe 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes lantern-breathe {
+  from { opacity: 0.45; scale: 0.98; }
+  to   { opacity: 0.85; scale: 1.02; }
 }
 
 /* Legibility: darker in the centre column where the text sits, plus an edge
@@ -1274,7 +1312,8 @@ svg {
 /* ---------- Reduced motion (Requirement 13.1) ----------
    Turns off every decorative animation and transition: the idle and cast
    candle flicker, the warm cast flash, the coin fall and the line reveal.
-   The candle glow stays as a static light. Coins and lines simply appear in
+   The candle glow and the lantern glow (at its base opacity) stay as static
+   light. Coins and lines simply appear in
    their final state. */
 @media (prefers-reduced-motion: reduce) {
   *,
