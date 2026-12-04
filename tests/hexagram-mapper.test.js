@@ -6,6 +6,7 @@ import {
   keyToPattern,
   kingWenToPattern,
   patternToKey,
+  relatingLines,
 } from '../src/hexagram-mapper.js';
 import { castLine, classifyLine } from '../src/caster.js';
 
@@ -279,5 +280,118 @@ describe('linesToKingWen: anchor mappings and invalid input', () => {
       const lines = Array.from({ length: count }, () => classifyLine(7));
       expect(() => linesToKingWen(lines)).toThrow(RangeError);
     }
+  });
+});
+
+// Six line values with at least one changing line (6 or 9).
+const sixLineValuesWithChange = sixLineValues.filter((values) =>
+  values.some((v) => v === 6 || v === 9)
+);
+
+const flip = (polarity) => (polarity === 'yang' ? 'yin' : 'yang');
+
+// Builds positioned Line objects (positions 1..6) from six line values.
+function primaryFromValues(values) {
+  return values.reduce((lines, v) => appendLine(lines, classifyLine(v)), []);
+}
+
+describe('relatingLines: flips exactly the changing positions', () => {
+  // Feature: whispering-i-ching, Property 8: Relating hexagram flips exactly the changing positions
+  // **Validates: Requirements 5.1, 5.3, 5.4, 6.5**
+  it('inverts polarity at changing positions and keeps it elsewhere', () => {
+    fc.assert(
+      fc.property(sixLineValuesWithChange, (values) => {
+        const primary = primaryFromValues(values);
+        const snapshot = JSON.parse(JSON.stringify(primary));
+
+        const relating = relatingLines(primary);
+        expect(relating).not.toBeNull();
+        expect(relating).toHaveLength(6);
+
+        relating.forEach((line, i) => {
+          const expected = primary[i].changing ? flip(primary[i].polarity) : primary[i].polarity;
+          expect(line.polarity).toBe(expected);
+          expect(line.position).toBe(primary[i].position);
+        });
+
+        // The input is not mutated.
+        expect(primary).toEqual(snapshot);
+      }),
+      { numRuns: 200 }
+    );
+  });
+
+  // Feature: whispering-i-ching, Property 8: Relating hexagram flips exactly the changing positions
+  // **Validates: Requirements 5.1, 5.3, 5.4, 6.5**
+  it('fully inverts the pattern when all six lines change', () => {
+    const allChanging = fc.array(fc.constantFrom(6, 9), { minLength: 6, maxLength: 6 });
+    fc.assert(
+      fc.property(allChanging, (values) => {
+        const primary = primaryFromValues(values);
+        const relating = relatingLines(primary);
+        expect(relating.map((l) => l.polarity)).toEqual(primary.map((l) => flip(l.polarity)));
+        expect(linesToKingWen(relating)).toBe(
+          linesToKingWen(primary.map((l) => flip(l.polarity)))
+        );
+      }),
+      { numRuns: 100 }
+    );
+  });
+
+  it('maps all old yang (Qian) to Kun and all old yin (Kun) to Qian', () => {
+    const six = (v) => primaryFromValues(Array.from({ length: 6 }, () => v));
+    expect(linesToKingWen(relatingLines(six(9)))).toBe(2);
+    expect(linesToKingWen(relatingLines(six(6)))).toBe(1);
+  });
+});
+
+describe('relatingLines: no changing line in the result', () => {
+  // Feature: whispering-i-ching, Property 9: Relating hexagram contains no changing line
+  // **Validates: Requirements 5.5**
+  it('returns lines that all have changing === false and a young value', () => {
+    fc.assert(
+      fc.property(sixLineValuesWithChange, (values) => {
+        const relating = relatingLines(primaryFromValues(values));
+        expect(relating).not.toBeNull();
+        expect(relating).toHaveLength(6);
+        relating.forEach((line) => {
+          expect(line.changing).toBe(false);
+          // Young lines only: 7 for yang, 8 for yin.
+          expect(line.value).toBe(line.polarity === 'yang' ? 7 : 8);
+        });
+      }),
+      { numRuns: 200 }
+    );
+  });
+});
+
+// Six young line values only (7 or 8): no line is changing.
+const sixYoungValues = fc.array(fc.constantFrom(7, 8), { minLength: 6, maxLength: 6 });
+
+describe('relatingLines: no changing line yields no relating hexagram', () => {
+  // Feature: whispering-i-ching, Property 10: No changing line yields no relating hexagram
+  // **Validates: Requirements 5.2**
+  it('returns null when every line is young (7 or 8)', () => {
+    fc.assert(
+      fc.property(sixYoungValues, (values) => {
+        const primary = primaryFromValues(values);
+        expect(primary.every((l) => l.changing === false)).toBe(true);
+        expect(relatingLines(primary)).toBeNull();
+      }),
+      { numRuns: 200 }
+    );
+  });
+
+  // Feature: whispering-i-ching, Property 10: No changing line yields no relating hexagram
+  // **Validates: Requirements 5.2**
+  it('returns null only when no input line is changing', () => {
+    fc.assert(
+      fc.property(sixLineValues, (values) => {
+        const primary = primaryFromValues(values);
+        const anyChanging = primary.some((l) => l.changing);
+        expect(relatingLines(primary) === null).toBe(!anyChanging);
+      }),
+      { numRuns: 200 }
+    );
   });
 });

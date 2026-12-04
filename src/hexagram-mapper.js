@@ -145,6 +145,37 @@ export function kingWenToPattern(kingWen) {
 }
 
 /**
+ * Compute the Relating_Hexagram lines from the Primary_Hexagram lines.
+ * Each changing line is inverted (Old_Yin becomes yang, Old_Yang becomes yin);
+ * every other line keeps its polarity. All returned lines have `changing: false`.
+ * Inverted lines get the matching young value (yang -> 7, yin -> 8).
+ * The input is not mutated; other fields such as `position` are preserved.
+ * @param {Array<{polarity: 'yin'|'yang', changing: boolean}>} primaryLines Six Line objects, bottom to top.
+ * @returns {Array<object>|null} Six new Line objects, or null if no line is changing.
+ * @throws {RangeError} If the input does not have exactly six lines.
+ * @throws {TypeError} If a line is not a Line object with a valid polarity.
+ */
+export function relatingLines(primaryLines) {
+  assertSixLines(primaryLines, 'relatingLines');
+  primaryLines.forEach((line, i) => {
+    if (line === null || typeof line !== 'object') {
+      throw new TypeError(`Invalid line at index ${i}: relatingLines expects Line objects.`);
+    }
+    toPolarity(line, i);
+  });
+  if (!primaryLines.some((line) => line.changing === true)) {
+    return null;
+  }
+  return primaryLines.map((line) => {
+    if (line.changing !== true) {
+      return { ...line, changing: false };
+    }
+    const polarity = line.polarity === 'yang' ? 'yin' : 'yang';
+    return { ...line, polarity, value: polarity === 'yang' ? 7 : 8, changing: false };
+  });
+}
+
+/**
  * Add a line at the next Line_Position (1 at the bottom up to 6 at the top).
  * @param {Array<object>} lines Lines cast so far (0 to 5 lines).
  * @param {object} line The new Line object.

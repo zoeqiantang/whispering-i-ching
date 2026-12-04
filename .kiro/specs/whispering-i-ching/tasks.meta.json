@@ -19,6 +19,18 @@
     "3.5 Write property test for polarity-only mapping in `tests/hexagram-mapper.test.js`": {
       "status": "passed",
       "lastRunTimestamp": 1796354007148
+    },
+    "7.2 Write property test for relating-hexagram flips in `tests/hexagram-mapper.test.js`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796355245578
+    },
+    "7.3 Write property test for non-changing relating lines in `tests/hexagram-mapper.test.js`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796355335619
+    },
+    "7.4 Write property test for the no-change case in `tests/hexagram-mapper.test.js`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796355457778
     }
   },
   "executionHistory": {
@@ -299,6 +311,16 @@
         "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
         "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
         "timestamp": 1796353186367
+      },
+      {
+        "executionId": "1a354cd9-e6aa-48a9-be32-6ed5788e24e7",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796355138741
+      },
+      {
+        "executionId": "1a354cd9-e6aa-48a9-be32-6ed5788e24e7",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796355179452
       }
     ],
     "7.2 Write property test for relating-hexagram flips in `tests/hexagram-mapper.test.js`": [
@@ -306,6 +328,16 @@
         "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
         "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
         "timestamp": 1796353186467
+      },
+      {
+        "executionId": "1a354cd9-e6aa-48a9-be32-6ed5788e24e7",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796355190277
+      },
+      {
+        "executionId": "1a354cd9-e6aa-48a9-be32-6ed5788e24e7",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796355298736
       }
     ],
     "7.3 Write property test for non-changing relating lines in `tests/hexagram-mapper.test.js`": [
@@ -313,6 +345,16 @@
         "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
         "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
         "timestamp": 1796353186564
+      },
+      {
+        "executionId": "1a354cd9-e6aa-48a9-be32-6ed5788e24e7",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796355303335
+      },
+      {
+        "executionId": "1a354cd9-e6aa-48a9-be32-6ed5788e24e7",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796355427327
       }
     ],
     "7.4 Write property test for the no-change case in `tests/hexagram-mapper.test.js`": [
@@ -320,6 +362,16 @@
         "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
         "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
         "timestamp": 1796353186717
+      },
+      {
+        "executionId": "1a354cd9-e6aa-48a9-be32-6ed5788e24e7",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796355430808
+      },
+      {
+        "executionId": "1a354cd9-e6aa-48a9-be32-6ed5788e24e7",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796355467073
       }
     ],
     "7.5 Extend `src/result-view.js` and `styles/main.css` for changing lines": [
@@ -327,6 +379,16 @@
         "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
         "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
         "timestamp": 1796353186795
+      },
+      {
+        "executionId": "1a354cd9-e6aa-48a9-be32-6ed5788e24e7",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796355190443
+      },
+      {
+        "executionId": "1a354cd9-e6aa-48a9-be32-6ed5788e24e7",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796355299365
       }
     ],
     "7.6 Wire the relating hexagram into `src/main.js`": [
@@ -334,6 +396,16 @@
         "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
         "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
         "timestamp": 1796353186879
+      },
+      {
+        "executionId": "1a354cd9-e6aa-48a9-be32-6ed5788e24e7",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796355303897
+      },
+      {
+        "executionId": "1a354cd9-e6aa-48a9-be32-6ed5788e24e7",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796355426794
       }
     ],
     "8.1 Add the New_Question_Button to `index.html` and the reset logic to `src/main.js`": [
@@ -537,6 +609,13 @@
         "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
         "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
         "timestamp": 1796354104744
+      }
+    ],
+    "7. Implement changing lines, relating hexagram, and seal markers": [
+      {
+        "executionId": "1a354cd9-e6aa-48a9-be32-6ed5788e24e7",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796355467180
       }
     ]
   }

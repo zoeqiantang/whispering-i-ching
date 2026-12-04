@@ -3,6 +3,11 @@
 export const PLACEHOLDER_TEXT =
   "This text from James Legge's 1882 translation is not available yet.";
 
+export const NO_CHANGING_NOTE =
+  'No lines are changing, so there is no relating hexagram for this cast.';
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
 function polarityOf(line) {
   return typeof line === 'string' ? line : line && line.polarity;
 }
@@ -14,9 +19,49 @@ function el(tag, className, text) {
   return node;
 }
 
+function svgEl(tag, attrs = {}) {
+  const node = document.createElementNS(SVG_NS, tag);
+  for (const [name, value] of Object.entries(attrs)) {
+    node.setAttribute(name, String(value));
+  }
+  return node;
+}
+
+// Original inline SVG seal: a cinnabar square with a carved border and the
+// Traditional Chinese character 變 ("change"). The character is decorative;
+// the wrapper carries the accessible English label.
+export function createSealStamp() {
+  const seal = el('span', 'seal-stamp');
+  seal.setAttribute('role', 'img');
+  seal.setAttribute('aria-label', 'changing line');
+  seal.title = 'Changing line';
+
+  const svg = svgEl('svg', {
+    viewBox: '0 0 24 24',
+    width: '24',
+    height: '24',
+    focusable: 'false',
+    'aria-hidden': 'true',
+  });
+  svg.append(
+    svgEl('rect', { x: 1, y: 1, width: 22, height: 22, rx: 2, class: 'seal-stamp__body' }),
+    svgEl('rect', {
+      x: 3.5, y: 3.5, width: 17, height: 17, rx: 1, fill: 'none', class: 'seal-stamp__border',
+    })
+  );
+  const glyph = svgEl('text', {
+    x: 12, y: 17, 'text-anchor': 'middle', class: 'seal-stamp__glyph',
+  });
+  glyph.textContent = '變';
+  svg.append(glyph);
+  seal.append(svg);
+  return seal;
+}
+
 // Draws up to six lines. lines[0] is Line_Position 1 (bottom). The container
 // uses column-reverse so a partial cast grows from the bottom up.
 // Accepts Line objects ({ polarity, changing, ... }) or 'yin'/'yang' strings.
+// Each changing line gets a Seal_Stamp.
 export function drawHexagram(container, lines = []) {
   container.replaceChildren();
   const figure = el('div', 'hexagram');
@@ -28,18 +73,23 @@ export function drawHexagram(container, lines = []) {
     if (polarity !== 'yin' && polarity !== 'yang') {
       throw new RangeError(`Line ${index + 1} has invalid polarity: ${polarity}`);
     }
+    const changing = typeof line === 'object' && Boolean(line.changing);
     const row = el('div', `hexagram-line hexagram-line--${polarity}`);
     row.dataset.position = String(index + 1);
-    if (typeof line === 'object' && line.changing) {
-      row.classList.add('hexagram-line--changing');
-    }
     if (polarity === 'yang') {
       row.append(el('span', 'segment'));
     } else {
       row.append(el('span', 'segment'), el('span', 'segment'));
     }
+    if (changing) {
+      row.classList.add('hexagram-line--changing');
+      row.append(createSealStamp());
+    }
     figure.append(row);
-    labels.push(`line ${index + 1} ${polarity === 'yang' ? 'solid yang' : 'broken yin'}`);
+    labels.push(
+      `line ${index + 1} ${polarity === 'yang' ? 'solid yang' : 'broken yin'}` +
+        (changing ? ' changing' : '')
+    );
   });
 
   figure.setAttribute(
@@ -52,10 +102,39 @@ export function drawHexagram(container, lines = []) {
   return figure;
 }
 
+// One hexagram card: label, number, names, drawing, Judgment.
+function renderHexagramBlock(entry, { className, label }) {
+  const block = el('section', `result-hexagram ${className}`);
+  block.append(el('p', 'hexagram-role', label));
+
+  const heading = el('h2', 'hexagram-title');
+  heading.append(
+    el('span', 'king-wen', `Hexagram ${entry.kingWen}`),
+    document.createTextNode(' '),
+    el('span', 'chinese-name', entry.chineseName),
+    document.createTextNode(' '),
+    el('span', 'pinyin', entry.pinyin)
+  );
+  const english = el('p', 'english-name', entry.englishName);
+
+  const drawing = el('div', 'result-drawing');
+  drawHexagram(drawing, entry.lines || entry.pattern || []);
+
+  const judgmentText =
+    entry.judgmentIsPlaceholder || !entry.judgment ? PLACEHOLDER_TEXT : entry.judgment;
+  const judgment = el('div', 'judgment');
+  judgment.append(el('h3', null, 'Judgment'), el('p', 'judgment-text', judgmentText));
+
+  block.append(heading, english, drawing, judgment);
+  return block;
+}
+
 // Renders the result for a completed cast.
 // primary: a hexagram data entry (see data/hexagrams.json), optionally with
 // `lines` (the cast Line objects); falls back to the entry's `pattern`.
-export function renderResult(container, { question, primary }) {
+// relating: a hexagram data entry plus `lines`, or null/undefined when no
+// line is changing.
+export function renderResult(container, { question, primary, relating = null }) {
   container.replaceChildren();
 
   const questionBlock = el('div', 'result-question');
@@ -64,29 +143,24 @@ export function renderResult(container, { question, primary }) {
     el('p', 'question-text', question ?? '')
   );
 
-  const hexBlock = el('div', 'result-primary');
-  const heading = el('h2', 'hexagram-title');
-  heading.append(
-    el('span', 'king-wen', `Hexagram ${primary.kingWen}`),
-    document.createTextNode(' '),
-    el('span', 'chinese-name', primary.chineseName),
-    document.createTextNode(' '),
-    el('span', 'pinyin', primary.pinyin)
+  const hexagrams = el('div', 'result-hexagrams');
+  hexagrams.append(
+    renderHexagramBlock(primary, { className: 'result-primary', label: 'Primary hexagram' })
   );
-  const english = el('p', 'english-name', primary.englishName);
+  if (relating) {
+    hexagrams.classList.add('result-hexagrams--pair');
+    hexagrams.append(
+      renderHexagramBlock(relating, {
+        className: 'result-relating',
+        label: 'Relating hexagram',
+      })
+    );
+  }
 
-  const drawing = el('div', 'result-drawing');
-  drawHexagram(drawing, primary.lines || primary.pattern || []);
-
-  const judgmentText =
-    primary.judgmentIsPlaceholder || !primary.judgment
-      ? PLACEHOLDER_TEXT
-      : primary.judgment;
-  const judgment = el('div', 'judgment');
-  judgment.append(el('h3', null, 'Judgment'), el('p', 'judgment-text', judgmentText));
-
-  hexBlock.append(heading, english, drawing, judgment);
-  container.append(questionBlock, hexBlock);
+  container.append(questionBlock, hexagrams);
+  if (!relating) {
+    container.append(el('p', 'no-changing-note', NO_CHANGING_NOTE));
+  }
   container.hidden = false;
   return container;
 }

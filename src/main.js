@@ -6,7 +6,7 @@
 // casting -> casting | result.
 
 import { castLine } from './caster.js';
-import { appendLine, linesToKingWen } from './hexagram-mapper.js';
+import { appendLine, linesToKingWen, relatingLines } from './hexagram-mapper.js';
 import { loadHexagrams } from './data-loader.js';
 import { canCast, clampQuestion } from './question-rules.js';
 import { drawHexagram, renderResult } from './result-view.js';
@@ -88,11 +88,24 @@ export function initApp({
       showError(`No data was found for hexagram ${kingWen}.`);
       return;
     }
+    // Relating_Hexagram: null when no line is changing.
+    const changedLines = relatingLines(state.lines);
+    let relating = null;
+    if (changedLines) {
+      const relatingKingWen = linesToKingWen(changedLines);
+      const relatingEntry = state.data.byKingWen[relatingKingWen];
+      if (!relatingEntry) {
+        showError(`No data was found for hexagram ${relatingKingWen}.`);
+        return;
+      }
+      relating = { ...relatingEntry, lines: changedLines };
+    }
     state.status = 'result';
     render();
     renderResult(els.result, {
       question: state.question,
       primary: { ...entry, lines: state.lines },
+      relating,
     });
   }
 

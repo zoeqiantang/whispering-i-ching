@@ -155,31 +155,31 @@ All file references use relative paths so the App runs from a GitHub Pages proje
   - Confirm that `npx serve .` serves the App so that a question and six casts show the correct King Wen number and hexagram name. Ask the user if questions arise. Do not start tasks 7 and later until this checkpoint passes.
   - _Requirements: 16.7, 16.11_
 
-- [ ] 7. Implement changing lines, relating hexagram, and seal markers
-  - [~] 7.1 Add `relatingLines(primaryLines)` to `src/hexagram-mapper.js`
+- [x] 7. Implement changing lines, relating hexagram, and seal markers
+  - [x] 7.1 Add `relatingLines(primaryLines)` to `src/hexagram-mapper.js`
     - Invert polarity at exactly the changing positions, keep all other lines, and return lines with `changing: false`; return `null` when no line is changing
     - _Requirements: 5.1, 5.3, 5.4, 5.5_
 
-  - [~] 7.2 Write property test for relating-hexagram flips in `tests/hexagram-mapper.test.js`
+  - [x] 7.2 Write property test for relating-hexagram flips in `tests/hexagram-mapper.test.js`
     - **Property 8: Relating hexagram flips exactly the changing positions**
     - Include the all-six-changing case (full inversion)
     - **Validates: Requirements 5.1, 5.3, 5.4, 6.5**
 
-  - [~] 7.3 Write property test for non-changing relating lines in `tests/hexagram-mapper.test.js`
+  - [x] 7.3 Write property test for non-changing relating lines in `tests/hexagram-mapper.test.js`
     - **Property 9: Relating hexagram contains no changing line**
     - **Validates: Requirements 5.5**
 
-  - [~] 7.4 Write property test for the no-change case in `tests/hexagram-mapper.test.js`
+  - [x] 7.4 Write property test for the no-change case in `tests/hexagram-mapper.test.js`
     - **Property 10: No changing line yields no relating hexagram**
     - **Validates: Requirements 5.2**
 
-  - [~] 7.5 Extend `src/result-view.js` and `styles/main.css` for changing lines
+  - [x] 7.5 Extend `src/result-view.js` and `styles/main.css` for changing lines
     - Mark each changing line of the Primary_Hexagram with a cinnabar Seal_Stamp (original inline SVG or CSS)
     - When a Relating_Hexagram exists, draw it and show its King Wen number, Chinese name, pinyin, English name, and Judgment (or the Placeholder_Text)
     - When there is no relating hexagram, show only the Primary_Hexagram and an English note that no lines are changing
     - _Requirements: 5.2, 5.6, 5.7, 7.5_
 
-  - [~] 7.6 Wire the relating hexagram into `src/main.js`
+  - [x] 7.6 Wire the relating hexagram into `src/main.js`
     - After the sixth cast, compute `relatingLines`, look up its entry, and pass it to `renderResult`
     - _Requirements: 5.1, 5.7_
 
