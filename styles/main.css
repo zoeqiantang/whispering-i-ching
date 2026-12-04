@@ -171,49 +171,22 @@ body {
   animation: warm-flash 800ms ease-out both;
 }
 
-/* Plum petals blown in through the window. The layer covers the viewport
-   (not the 16:9 frame) so petals always enter above its top edge, and it
-   sits under the app content (z-index 1). The transforms compose in layers:
-   .petals__gust pushes every petal right together with the curtain's gust,
-   .petal drifts diagonally from the left (window side) and fades in and out,
+/* Falling plum petals. The layer covers the viewport (not the 16:9 frame)
+   so petals always enter above its top edge, and it sits under the app
+   content (z-index 1). The transforms compose in layers: .petal falls from
+   above the viewport with a small horizontal drift and fades in and out,
    .petal__body sways and turns. Only transform and opacity are animated.
    Per-petal values come from inline custom properties in index.html; they
-   stay in the side zones (left: -10vw to ~20vw, fading out; right: from
-   76vw past the right edge) and never cross the central card (26-74vw). */
+   stay in the side zones (left 2-22vw, right 78-97vw, drift of a few vw)
+   and never cross the central card (26-74vw). */
 .petals {
   inset: 0;
   overflow: hidden;
 }
 
-/* Shared breeze. Same 8 s timing as the curtain's #curtain-wave gust
-   (keyTimes 0, 0.25, 0.4, 0.7, 1); delay 0 so all petals gust in phase. */
-.petals__gust {
-  position: absolute;
-  inset: 0;
-  animation: breeze-gust 8s ease-in-out infinite;
-}
-
-@keyframes breeze-gust {
-  0% {
-    transform: translateX(0);
-  }
-  25% {
-    transform: translateX(2vw);
-  }
-  40% {
-    transform: translateX(3vw);
-  }
-  70% {
-    transform: translateX(1vw);
-  }
-  100% {
-    transform: translateX(0);
-  }
-}
-
 .petal {
   position: absolute;
-  top: var(--y);
+  top: 0;
   left: var(--x);
   width: var(--size);
   height: var(--size);
@@ -252,23 +225,22 @@ body {
   animation: petal-tumble var(--tumble, 4s) linear infinite;
 }
 
-/* Blown diagonally right and down from the start point by (--dx, --dy);
-   fades in at the start and out at the end (left-zone petals are gone
-   before ~24vw, right-zone petals leave past the right edge). */
+/* Falls from above the viewport (-10vh) to below it (108vh), drifting
+   sideways by --drift; fades in near the top and out near the bottom. */
 @keyframes petal-fall {
   0% {
     opacity: 0;
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0, -10vh, 0);
   }
-  12% {
+  10% {
     opacity: var(--o);
   }
-  70% {
+  85% {
     opacity: var(--o);
   }
   100% {
     opacity: 0;
-    transform: translate3d(var(--dx), var(--dy), 0);
+    transform: translate3d(var(--drift), 108vh, 0);
   }
 }
 
@@ -305,45 +277,18 @@ body {
   }
 }
 
-/* Narrow screens: only the four petals nearest the edges (nth-of-type so
-   the hidden defs SVG is not counted). */
+/* Narrow screens: only the six petals nearest the edges, alternating
+   sides (nth-of-type so the hidden defs SVG is not counted). */
 @media (max-width: 699px) {
-  .petal:nth-of-type(n + 5) {
+  .petal:nth-of-type(n + 7) {
     display: none;
   }
 }
 
-/* Curtain drift. A cut-out of the painting over the sheer curtain, box
-   x 0-200, y 30-600 (200 x 570), aligned like .candle__flame: size = frame /
-   box fraction, position = offset / (frame - box) = 0 / 1472, 30 / 371.
-   The #curtain-wave filter displaces it by at most 3 px with slowly changing
-   noise, so the folds ripple in place over the identical painting beneath.
-   The mask fades the right, top and bottom edges into the painting; the
-   right fade keeps the candle body unaffected. */
-.curtain-drift {
-  left: 0;
-  top: calc(100% * 30 / 941);
-  width: calc(100% * 200 / 1672);
-  height: calc(100% * 570 / 941);
-  background-image: url("../assets/background.webp");
-  background-repeat: no-repeat;
-  background-size: calc(100% * 1672 / 200) calc(100% * 941 / 570);
-  background-position: 0 calc(100% * 30 / 371);
-  -webkit-mask-image:
-    linear-gradient(90deg, #000 0%, #000 60%, transparent 85%),
-    linear-gradient(180deg, transparent 0%, #000 10%, #000 85%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(90deg, #000 0%, #000 60%, transparent 85%),
-    linear-gradient(180deg, transparent 0%, #000 10%, #000 85%, transparent 100%);
-  mask-composite: intersect;
-  filter: url(#curtain-wave);
-}
-
 /* Lantern shimmer. A cut-out of the painting over the paper lantern and its
-   tassel, box x 1352-1568, y 0-385 (216 x 385), aligned like .curtain-drift:
+   tassel, box x 1352-1568, y 0-385 (216 x 385), aligned like .candle__flame:
    position = 1352 / (1672 - 216), 0 / (941 - 385). The #lantern-wave filter
-   displaces it by at most about 1 px, less than the curtain, so the paper
+   displaces it by at most about 1 px, so the paper
    shimmers in place without any rigid swing. All four edges are feathered.
    It sits in .scene__frame, beneath the shade and the .lantern-glow. */
 .lantern-drift {
@@ -1452,7 +1397,6 @@ svg {
 
   /* No petals at all: they exist only as motion. */
   .petals,
-  .curtain-drift,
   .lantern-drift {
     display: none !important;
   }

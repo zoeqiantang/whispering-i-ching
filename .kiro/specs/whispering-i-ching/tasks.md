@@ -436,6 +436,12 @@ All file references use relative paths so the App runs from a GitHub Pages proje
     - All off under `prefers-reduced-motion: reduce`
     - _Requirements: 12.1, 13.1_
 
+  - [x] 15.24 Remove the curtain drift and restore falling petals in `index.html` and `styles/main.css`
+    - Remove the curtain drift completely (`#curtain-wave` filter, `.curtain-drift` element and styles, its reduced-motion entry); keep the static painting
+    - Petals fall from above the viewport again (remove the diagonal breeze paths and the shared gust layer), 16–20 petals, keeping the notched plum petal shape and 3D tumble, only in the side areas, never over card text; hidden under prefers-reduced-motion
+    - Do not change any other visual effect
+    - _Requirements: 12.1, 13.1_
+
 - [ ] 16. Checkpoint: visuals complete
   - Ensure all tests pass, ask the user if questions arise.
 
@@ -585,18 +591,19 @@ All file references use relative paths so the App runs from a GitHub Pages proje
     { "id": 39, "tasks": ["15.21"] },
     { "id": 40, "tasks": ["15.22"] },
     { "id": 41, "tasks": ["15.23"] },
-    { "id": 42, "tasks": ["16"] },
-    { "id": 43, "tasks": ["21.1", "21.2"] },
-    { "id": 44, "tasks": ["21.3"] },
-    { "id": 45, "tasks": ["18.1"] },
-    { "id": 46, "tasks": ["18.2", "18.3"] },
-    { "id": 47, "tasks": ["18.4"] },
-    { "id": 48, "tasks": ["19.1", "19.2"] },
-    { "id": 49, "tasks": ["20"] },
-    { "id": 50, "tasks": ["17.1"] },
-    { "id": 51, "tasks": ["17.2", "17.5"] },
-    { "id": 52, "tasks": ["17.3", "17.6", "17.7"] },
-    { "id": 53, "tasks": ["17.4"] }
+    { "id": 42, "tasks": ["15.24"] },
+    { "id": 43, "tasks": ["16"] },
+    { "id": 44, "tasks": ["21.1", "21.2"] },
+    { "id": 45, "tasks": ["21.3"] },
+    { "id": 46, "tasks": ["18.1"] },
+    { "id": 47, "tasks": ["18.2", "18.3"] },
+    { "id": 48, "tasks": ["18.4"] },
+    { "id": 49, "tasks": ["19.1", "19.2"] },
+    { "id": 50, "tasks": ["20"] },
+    { "id": 51, "tasks": ["17.1"] },
+    { "id": 52, "tasks": ["17.2", "17.5"] },
+    { "id": 53, "tasks": ["17.3", "17.6", "17.7"] },
+    { "id": 54, "tasks": ["17.4"] }
   ]
 }
 ```
