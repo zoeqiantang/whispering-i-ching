@@ -421,7 +421,7 @@ All file references use relative paths so the App runs from a GitHub Pages proje
     - Turn it off under `prefers-reduced-motion: reduce`
     - _Requirements: 12.1, 13.1_
 
-  - [ ] 15.22 Add a faint lantern shimmer in `index.html` and `styles/main.css`
+  - [x] 15.22 Add a faint lantern shimmer in `index.html` and `styles/main.css`
     - Use the same in-place displacement method as 15.21 on an aligned lantern cut-out, with a smaller displacement than the curtain and no rigid swing
     - Remove it first if casting becomes noticeably less smooth
     - No ghosting, hard edges, or second object; background layer only with `pointer-events: none`; no new image files

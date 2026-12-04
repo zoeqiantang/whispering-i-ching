@@ -26,6 +26,13 @@
         </feTurbulence>
         <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G"/>
       </filter>
+      <!-- Lantern shimmer: an even fainter, slower ripple for the lantern cut-out. -->
+      <filter id="lantern-wave" x="-4%" y="-2%" width="108%" height="104%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.004 0.01" numOctaves="1" seed="5" result="noise">
+          <animate attributeName="baseFrequency" values="0.004 0.01;0.005 0.013;0.004 0.01" dur="9s" repeatCount="indefinite"/>
+        </feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
     </defs>
   </svg>
 
@@ -36,6 +43,8 @@
     <div class="scene__frame">
       <!-- Cut-out of the painted sheer curtain, gently rippled in place. -->
       <div class="curtain-drift"></div>
+      <!-- Cut-out of the painted lantern and tassel, shimmering faintly in place. -->
+      <div class="lantern-drift"></div>
       <div id="candle" class="candle">
         <!-- Dark patch that hides the painted flame's edges if the moving
              copy above uncovers them. -->
