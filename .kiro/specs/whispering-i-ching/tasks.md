@@ -407,7 +407,7 @@ All file references use relative paths so the App runs from a GitHub Pages proje
     - Turn it off under `prefers-reduced-motion: reduce`
     - _Requirements: 12.1, 13.1_
 
-  - [ ] 15.20 Replace the incense smoke in `index.html` and `styles/main.css`
+  - [-] 15.20 Replace the incense smoke in `index.html` and `styles/main.css`
     - Remove the straight vertical wisps from 15.17
     - Either continue the painted smoke curl naturally from its upper end (curved, widening, fading, strong blur of 6–10px, very low opacity, slow sway and dissipation), or remove the smoke animation entirely if it cannot blend naturally
     - No ghosting, hard edges, or second object; background layer only with `pointer-events: none`; no new image files

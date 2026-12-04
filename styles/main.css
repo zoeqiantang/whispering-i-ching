@@ -143,76 +143,6 @@ body {
   to   { opacity: 0.85; scale: 1.02; }
 }
 
-/* Incense smoke rising from the painted burner's lid (finial at about
-   (352, 650) of 1672 x 941, i.e. 21.1% x, 69% y). The box spans the rise
-   column above the finial (about 22% of the frame, below the window); its
-   bottom edge sits on the finial. When narrow screens crop the burner out,
-   the box is cropped with it by the scene's overflow: hidden. */
-.incense {
-  left: 21.1%;
-  top: 47%;
-  width: 6%;
-  height: 22%;
-  translate: -50% 0;
-}
-
-/* Each wisp is a narrow, soft grey-white streak that starts at the finial,
-   rises, drifts sideways, widens a little and fades. The blur is static;
-   only transform and opacity animate. */
-.incense__wisp {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: 8px;
-  height: 38%;
-  margin-left: -4px;
-  border-radius: 50%;
-  background: linear-gradient(to top,
-    rgba(220, 220, 215, 0) 0%,
-    rgba(220, 220, 215, 0.25) 45%,
-    rgba(220, 220, 215, 0) 100%);
-  filter: blur(4px);
-  opacity: 0;
-  transform-origin: 50% 100%;
-  animation: incense-rise 9.5s ease-in-out infinite;
-}
-
-.incense__wisp:nth-child(1) {
-  width: 7px;
-  animation-duration: 7s;
-  animation-delay: -1s;
-}
-
-.incense__wisp:nth-child(2) {
-  width: 10px;
-  height: 44%;
-  animation-name: incense-rise-alt;
-  animation-duration: 9.5s;
-  animation-delay: -4.5s;
-}
-
-.incense__wisp:nth-child(3) {
-  width: 12px;
-  height: 32%;
-  filter: blur(6px);
-  animation-duration: 11s;
-  animation-delay: -8s;
-}
-
-@keyframes incense-rise {
-  0%   { opacity: 0;    transform: translate(0, 0) scaleX(0.8) rotate(0deg); }
-  15%  { opacity: 0.9; }
-  50%  { opacity: 0.7;  transform: translate(6px, -80%) scaleX(1.2) rotate(4deg); }
-  100% { opacity: 0;    transform: translate(-4px, -165%) scaleX(1.8) rotate(-3deg); }
-}
-
-@keyframes incense-rise-alt {
-  0%   { opacity: 0;    transform: translate(0, 0) scaleX(0.8) rotate(0deg); }
-  18%  { opacity: 0.8; }
-  50%  { opacity: 0.6;  transform: translate(-7px, -70%) scaleX(1.3) rotate(-5deg); }
-  100% { opacity: 0;    transform: translate(5px, -140%) scaleX(1.9) rotate(4deg); }
-}
-
 /* Legibility: darker in the centre column where the text sits, plus an edge
    vignette. Light enough at the sides that the lantern and candle show. */
 .scene__shade {
@@ -1440,11 +1370,6 @@ svg {
 
   /* No petals at all: they exist only as motion. */
   .petals {
-    display: none !important;
-  }
-
-  /* No incense smoke either: it exists only as motion. */
-  .incense {
     display: none !important;
   }
 
