@@ -366,6 +366,39 @@ All file references use relative paths so the App runs from a GitHub Pages proje
     - All animation off under `prefers-reduced-motion`; keep each cast within 2000 ms
     - _Requirements: 12.1, 12.3, 12.7, 13.1_
 
+  - [x] 15.15 Add drifting plum petals to the background in `index.html` and `styles/main.css`
+    - Draw 8–12 small red plum petals in CSS or inline SVG (no new image files)
+    - Petals enter from above the viewport as if blown in through the window, not falling from a specific painted flower
+    - Each petal falls slowly with gentle rotation and side-to-side sway; keep them few, slow, and semi-transparent
+    - Place them on the background layer, behind the cards or only in the side areas, so text legibility is unaffected
+    - Use `pointer-events: none` so petals never block clicks
+    - Animate only `transform` and `opacity` so the casting animation stays smooth
+    - Turn the petals off under `prefers-reduced-motion: reduce`
+    - _Requirements: 12.1, 12.2, 13.1, 16.9_
+
+  - [ ] 15.16 Add a breathing lantern glow in `index.html` and `styles/main.css`
+    - Add a red-orange radial glow over the painted lantern whose opacity slowly rises and falls with a 4–6 s period
+    - Do not change the lantern pixels; the glow is a separate overlay on the background layer, with no new image files
+    - Hide the glow when the lantern is cropped out of the visible background
+    - Use `pointer-events: none`, animate only `opacity` (and `transform` if needed), and keep text legibility unaffected
+    - Turn the glow animation off under `prefers-reduced-motion: reduce`
+    - _Requirements: 12.1, 13.1_
+
+  - [ ] 15.17 Add incense smoke in `index.html` and `styles/main.css`
+    - Add 2–3 thin, semi-transparent grey-white smoke wisps above the painted incense burner, drawn in CSS or inline SVG (no new image files)
+    - The wisps slowly rise, drift sideways, and fade, looping
+    - Hide the smoke when the incense burner is cropped out of the visible background
+    - Keep it on the background layer with `pointer-events: none`, animate only `transform` and `opacity`, and keep text legibility unaffected
+    - Turn the smoke off under `prefers-reduced-motion: reduce`
+    - _Requirements: 12.1, 13.1_
+
+  - [ ]* 15.18 Add a subtle lantern sway or curtain drift in `index.html` and `styles/main.css` (optional)
+    - Use a cut-out of `background.webp` aligned to the scene frame, the same method as the candle flame in 15.14 (no new image files)
+    - Remove the effect immediately if any ghosting, visible edges, or a doubled lantern or curtain appears
+    - Keep it on the background layer with `pointer-events: none`, animate only `transform` and `opacity`, and keep text legibility unaffected
+    - Turn it off under `prefers-reduced-motion: reduce`
+    - _Requirements: 12.1, 13.1_
+
 - [ ] 16. Checkpoint: visuals complete
   - Ensure all tests pass, ask the user if questions arise.
 
@@ -461,7 +494,7 @@ All file references use relative paths so the App runs from a GitHub Pages proje
 
 - Tasks marked with `*` are optional test tasks and can be skipped for a faster MVP. Core implementation tasks are never optional. The mapping tests (3.2–3.6), the data-file consistency test (4.3), and the relating-hexagram property tests (7.2–7.4) are required by the user and are not marked optional.
 - Task 17 (reading history) is skipped by user decision: all its sub-tasks are marked optional, and its waves are placed after the final checkpoint so no required task depends on it.
-- Sub-tasks 15.10–15.14 run in order, each after the previous one, and all before checkpoint 16. Task 21 runs after checkpoint 16 and before task 18.
+- Sub-tasks 15.10–15.18 run in order, each after the previous one, and all before checkpoint 16. Sub-tasks 15.15–15.17 (plum petals, lantern glow, incense smoke) are required; 15.18 (lantern sway or curtain drift) is optional. Each gets its own wave because they all edit `index.html` and `styles/main.css`. Task 21 runs after checkpoint 16 and before task 18.
 - Task 18 (read-aloud) is removed by user decision. Sub-tasks 18.1 and 18.2 stay checked because they were implemented; sub-task 18.4 removes that code. 18.4 runs after 15.14 and after 18.1–18.3 in its own wave, because it touches `index.html`, `styles/main.css`, and `src/main.js`, which 15.14 and 18.2 also change.
 - Tasks 1–6 form the Minimal Runnable Version and do not depend on any Judgment text. Task 6 must pass before tasks 7 and later begin.
 - Task 13 is the only task that may access the web. It must use the built-in Fetch URL tool only, uses the user-approved baharna.com pages (ctext.org was not used), and must never fill Judgment text or the Meng quote rendering from memory.
@@ -506,18 +539,22 @@ All file references use relative paths so the App runs from a GitHub Pages proje
     { "id": 30, "tasks": ["15.12"] },
     { "id": 31, "tasks": ["15.13"] },
     { "id": 32, "tasks": ["15.14"] },
-    { "id": 33, "tasks": ["16"] },
-    { "id": 34, "tasks": ["21.1", "21.2"] },
-    { "id": 35, "tasks": ["21.3"] },
-    { "id": 36, "tasks": ["18.1"] },
-    { "id": 37, "tasks": ["18.2", "18.3"] },
-    { "id": 38, "tasks": ["18.4"] },
-    { "id": 39, "tasks": ["19.1", "19.2"] },
-    { "id": 40, "tasks": ["20"] },
-    { "id": 41, "tasks": ["17.1"] },
-    { "id": 42, "tasks": ["17.2", "17.5"] },
-    { "id": 43, "tasks": ["17.3", "17.6", "17.7"] },
-    { "id": 44, "tasks": ["17.4"] }
+    { "id": 33, "tasks": ["15.15"] },
+    { "id": 34, "tasks": ["15.16"] },
+    { "id": 35, "tasks": ["15.17"] },
+    { "id": 36, "tasks": ["15.18"] },
+    { "id": 37, "tasks": ["16"] },
+    { "id": 38, "tasks": ["21.1", "21.2"] },
+    { "id": 39, "tasks": ["21.3"] },
+    { "id": 40, "tasks": ["18.1"] },
+    { "id": 41, "tasks": ["18.2", "18.3"] },
+    { "id": 42, "tasks": ["18.4"] },
+    { "id": 43, "tasks": ["19.1", "19.2"] },
+    { "id": 44, "tasks": ["20"] },
+    { "id": 45, "tasks": ["17.1"] },
+    { "id": 46, "tasks": ["17.2", "17.5"] },
+    { "id": 47, "tasks": ["17.3", "17.6", "17.7"] },
+    { "id": 48, "tasks": ["17.4"] }
   ]
 }
 ```

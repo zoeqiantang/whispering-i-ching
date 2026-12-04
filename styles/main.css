@@ -133,6 +133,79 @@ body {
   animation: warm-flash 800ms ease-out both;
 }
 
+/* Plum petals blown in through the window. The layer covers the viewport
+   (not the 16:9 frame) so petals always enter above its top edge, and it
+   sits under the app content (z-index 1). Each petal is two elements so the
+   transforms compose: .petal falls and drifts sideways and fades in and out,
+   .petal__body sways and turns. Only transform and opacity are animated.
+   Per-petal values come from inline custom properties in index.html; they
+   stay in the side areas (left 3-20%, right 78-95%) away from the text. */
+.petals {
+  inset: 0;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  top: 0;
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  opacity: 0;
+  transform: translate3d(0, -10vh, 0);
+  animation: petal-fall var(--fall) linear var(--delay) infinite;
+  will-change: transform;
+}
+
+.petal__body {
+  position: absolute;
+  inset: 0;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: radial-gradient(ellipse at 40% 30%, #c94a3f 0%, #b23c32 55%, #a8322a 100%);
+  box-shadow: inset 0 -1px 2px rgba(60, 10, 8, 0.35);
+  animation: petal-sway var(--sway) ease-in-out infinite alternate;
+}
+
+/* Down from above the top edge to below the bottom edge, drifting sideways;
+   fades in near the top and out near the bottom. */
+@keyframes petal-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10vh, 0);
+  }
+  10% {
+    opacity: var(--o);
+  }
+  80% {
+    opacity: var(--o);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift), 108vh, 0);
+  }
+}
+
+/* Side-to-side sway with a gentle turn; the scaleX flutter suggests the
+   petal tilting in the air. */
+@keyframes petal-sway {
+  0% {
+    transform: translateX(-14px) rotate(-35deg) scaleX(1);
+  }
+  50% {
+    transform: translateX(0) rotate(10deg) scaleX(0.6);
+  }
+  100% {
+    transform: translateX(14px) rotate(50deg) scaleX(0.95);
+  }
+}
+
+/* Narrow screens: only the four petals nearest the edges. */
+@media (max-width: 699px) {
+  .petal:nth-child(n + 5) {
+    display: none;
+  }
+}
+
 /* Candle. #candle covers the whole frame so its layers can be placed in
    painting coordinates (percentages of 1672 x 941). The painted flame spans
    about x 189-205, y 497-593, with the wick at (197, 593).
@@ -1214,6 +1287,11 @@ svg {
 
   .scene__warmth {
     opacity: 0 !important;
+  }
+
+  /* No petals at all: they exist only as motion. */
+  .petals {
+    display: none !important;
   }
 
   .candle__flame,
