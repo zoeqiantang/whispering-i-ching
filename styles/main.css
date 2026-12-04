@@ -920,8 +920,8 @@ blockquote {
 
 /* ---------- Term annotations ----------
    A small info button with an explanation popover. The popover width is
-   capped by the viewport; annotations.js also shifts it horizontally so it
-   stays on screen at 375px. */
+   capped by the viewport, and annotations.js places it in a body-level layer
+   and keeps it on screen at 375px. */
 .annotation {
   position: relative;
   display: inline-block;
@@ -1010,14 +1010,26 @@ blockquote {
   }
 }
 
+/* Body-level layer for open popovers. Each .paper-card is its own stacking
+   context (isolation: isolate), so a popover kept inside a card could be
+   covered by the next card. annotations.js moves an open popover here. */
+.annotation-layer {
+  position: relative;
+  z-index: 1000;
+}
+
+/* Fixed to the viewport; annotations.js sets top and left from the button,
+   flipping above it near the bottom edge and clamping 8px from the sides. */
 .annotation__popover {
-  position: absolute;
-  top: calc(100% + 0.35rem);
+  position: fixed;
+  top: 0;
   left: 0;
-  z-index: 10;
+  z-index: 1000;
   display: block;
+  box-sizing: border-box;
   width: 16rem;
-  max-width: calc(100vw - 1rem);
+  max-width: calc(100vw - 16px);
+  overflow-wrap: break-word;
   padding: 0.6rem 0.8rem;
   border: 1px solid var(--ink-soft);
   border-radius: 2px;

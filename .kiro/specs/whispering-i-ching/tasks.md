@@ -354,7 +354,7 @@ All file references use relative paths so the App runs from a GitHub Pages proje
     - Keep accessibility: an English `aria-label` such as "Explain: old yin", and the existing hover, click, tap, and keyboard behaviour
     - _Requirements: 11.4, 11.5, 11.6, 11.7, 12.1_
 
-  - [ ] 15.13 Fix annotation popovers being covered or clipped in `src/annotations.js` and `styles/main.css`
+  - [x] 15.13 Fix annotation popovers being covered or clipped in `src/annotations.js` and `styles/main.css`
     - Make popovers always render above all cards: raise the `z-index`, and check ancestor `overflow` and stacking contexts (for example `transform`, `filter`, `opacity`, `isolation`) that could trap or clip the popover
     - Reposition the popover at viewport edges so it never goes off-screen, including at 375px wide
     - _Requirements: 11.5, 11.6, 16.9, 16.10_

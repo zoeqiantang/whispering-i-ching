@@ -138,15 +138,56 @@ describe('Term annotations in the UI', () => {
     renderResult(container, { question: 'q', primary, relating: null });
     const button = container.querySelector('.annotation__button');
     button.click();
-    const popover = container.querySelector('.annotation__popover');
+    const popover = document.getElementById(button.getAttribute('aria-controls'));
     expect(popover.hidden).toBe(false);
 
     clearResult(container);
     expect(popover.hidden).toBe(true);
+    expect(popover.isConnected).toBe(false);
     expect(button.getAttribute('aria-expanded')).toBe('false');
     expect(container.hidden).toBe(true);
     expect(container.childElementCount).toBe(0);
     container.remove();
+  });
+});
+
+describe('Annotation popover layer', () => {
+  it('moves the open popover to a body-level layer and back on close', async () => {
+    const { attachAnnotation } = await import('../src/annotations.js');
+    const card = document.createElement('section');
+    document.body.append(card);
+    const handle = attachAnnotation(card, 'old yin', 'Explanation');
+    handle.button.click();
+    const layer = document.getElementById('annotation-layer');
+    expect(layer.parentElement).toBe(document.body);
+    expect(handle.popover.parentElement).toBe(layer);
+    expect(handle.button.getAttribute('aria-describedby')).toBe(handle.popover.id);
+    expect(document.getElementById(handle.popover.id)).toBe(handle.popover);
+
+    // A click inside the moved popover counts as inside.
+    handle.popover.click();
+    expect(handle.isOpen()).toBe(true);
+    document.body.click();
+    expect(handle.isOpen()).toBe(false);
+    expect(handle.popover.parentElement).toBe(handle.wrapper);
+
+    handle.open();
+    handle.destroy();
+    expect(handle.popover.isConnected).toBe(false);
+    expect(layer.childElementCount).toBe(0);
+    card.remove();
+  });
+
+  it('places the popover below, flips above near the bottom, and clamps to 8px', async () => {
+    const { computePopoverPosition } = await import('../src/annotations.js');
+    const viewport = { width: 375, height: 667 };
+    const size = { width: 256, height: 120 };
+    const below = computePopoverPosition({ left: 300, top: 100, bottom: 120 }, size, viewport);
+    expect(below).toMatchObject({ placement: 'below', top: 126, left: 375 - 8 - 256 });
+    const above = computePopoverPosition({ left: 2, top: 600, bottom: 620 }, size, viewport);
+    expect(above).toMatchObject({ placement: 'above', top: 600 - 6 - 120, left: 8 });
+    const wide = computePopoverPosition({ left: 100, top: 10, bottom: 30 }, { width: 400, height: 50 }, viewport);
+    expect(wide.left).toBe(8);
   });
 });
 

@@ -10,8 +10,15 @@
 //   compatibility mouse events mean the first tap opens and pins, and a
 //   second tap closes.
 // - A click or tap outside the annotation, or the Escape key, closes it.
-// Document listeners are added only while a popover is open and removed when
-// it closes, so closed annotations hold no global listeners.
+// - Moving the pointer from the button into the open popover keeps it open;
+//   a hover-opened popover closes shortly after the pointer leaves both.
+// Document and window listeners are added only while a popover is open and
+// removed when it closes, so closed annotations hold no global listeners.
+//
+// While open, the popover is moved to a layer at the end of <body> and
+// positioned with position: fixed, so no card can cover or clip it. It moves
+// back into its annotation when closed. Its id never changes, so
+// aria-describedby and aria-controls stay valid.
 
 // Accessible names for the annotated terms (used in "Explain: <term>").
 export const TERM_LABELS = Object.freeze({
@@ -59,23 +66,101 @@ function requireText(value, name) {
   }
 }
 
-// Shift the popover horizontally so it stays inside the viewport.
-function keepInViewport(popover) {
-  popover.style.transform = '';
-  const view = popover.ownerDocument.defaultView;
-  const viewportWidth =
-    (view && view.innerWidth) || popover.ownerDocument.documentElement.clientWidth || 0;
-  if (!viewportWidth) return;
+// Gap between the button and the popover, in CSS pixels.
+const BUTTON_GAP = 6;
+
+// Delay before a hover-opened popover closes, so the pointer can move from
+// the button into the popover without it vanishing.
+const HOVER_CLOSE_DELAY = 150;
+
+const LAYER_ID = 'annotation-layer';
+
+// Each card (.paper-card) is its own stacking context (isolation: isolate),
+// so a popover left inside a card can be covered by the next card whatever
+// its z-index. While open, the popover is moved into this layer, a direct
+// child of <body> above the whole app, and positioned with position: fixed.
+function getLayer(doc) {
+  let layer = doc.getElementById(LAYER_ID);
+  if (!layer) {
+    layer = doc.createElement('div');
+    layer.id = LAYER_ID;
+    layer.className = 'annotation-layer';
+    (doc.body || doc.documentElement).appendChild(layer);
+  }
+  return layer;
+}
+
+function viewportSize(doc) {
+  const view = doc.defaultView;
+  return {
+    width: (view && view.innerWidth) || doc.documentElement.clientWidth || 0,
+    height: (view && view.innerHeight) || doc.documentElement.clientHeight || 0,
+  };
+}
+
+/**
+ * Compute a fixed position for a popover next to its button. Prefers below
+ * the button, flips above when there is not enough room below, and clamps
+ * horizontally to VIEWPORT_MARGIN from each edge. When neither side has room,
+ * it uses the larger side and returns a maxHeight so the popover scrolls.
+ * All values are CSS pixels relative to the viewport.
+ */
+export function computePopoverPosition(buttonRect, popoverSize, viewport) {
+  const m = VIEWPORT_MARGIN;
+  const width = Math.min(popoverSize.width, Math.max(0, viewport.width - 2 * m));
+  let left = buttonRect.left;
+  left = Math.min(left, viewport.width - m - width);
+  left = Math.max(left, m);
+
+  const roomBelow = viewport.height - m - (buttonRect.bottom + BUTTON_GAP);
+  const roomAbove = buttonRect.top - BUTTON_GAP - m;
+  let top;
+  let maxHeight = null;
+  let placement;
+  if (popoverSize.height <= roomBelow) {
+    placement = 'below';
+    top = buttonRect.bottom + BUTTON_GAP;
+  } else if (popoverSize.height <= roomAbove) {
+    placement = 'above';
+    top = buttonRect.top - BUTTON_GAP - popoverSize.height;
+  } else if (roomBelow >= roomAbove) {
+    placement = 'below';
+    top = buttonRect.bottom + BUTTON_GAP;
+    maxHeight = Math.max(0, roomBelow);
+  } else {
+    placement = 'above';
+    maxHeight = Math.max(0, roomAbove);
+    top = m;
+  }
+  return {
+    left: Math.round(left),
+    top: Math.round(top),
+    maxHeight: maxHeight === null ? null : Math.floor(maxHeight),
+    placement,
+  };
+}
+
+function positionPopover(popover, button) {
+  const doc = popover.ownerDocument;
+  const viewport = viewportSize(doc);
+  popover.style.maxHeight = '';
+  popover.style.overflowY = '';
+  if (!viewport.width || !viewport.height) return;
+  const buttonRect = button.getBoundingClientRect();
   const rect = popover.getBoundingClientRect();
   if (!rect.width) return;
-  let shift = 0;
-  if (rect.right > viewportWidth - VIEWPORT_MARGIN) {
-    shift = viewportWidth - VIEWPORT_MARGIN - rect.right;
+  const pos = computePopoverPosition(
+    buttonRect,
+    { width: rect.width, height: rect.height },
+    viewport
+  );
+  popover.style.left = `${pos.left}px`;
+  popover.style.top = `${pos.top}px`;
+  popover.dataset.placement = pos.placement;
+  if (pos.maxHeight !== null) {
+    popover.style.maxHeight = `${pos.maxHeight}px`;
+    popover.style.overflowY = 'auto';
   }
-  if (rect.left + shift < VIEWPORT_MARGIN) {
-    shift = VIEWPORT_MARGIN - rect.left;
-  }
-  if (shift) popover.style.transform = `translateX(${Math.round(shift)}px)`;
 }
 
 /**
@@ -129,28 +214,55 @@ export function attachAnnotation(element, term, explanation) {
 
   // null when closed; otherwise 'hover', 'focus', or 'pinned'.
   let mode = null;
+  let closeTimer = null;
+  const view = doc.defaultView;
+
+  // The popover lives in the body-level layer while open, so "inside" means
+  // the wrapper or the popover.
+  function isInside(node) {
+    return !!node && (wrapper.contains(node) || popover.contains(node));
+  }
+
+  function cancelClose() {
+    if (closeTimer !== null) {
+      clearTimeout(closeTimer);
+      closeTimer = null;
+    }
+  }
 
   function onDocumentClick(event) {
-    if (!wrapper.contains(event.target)) close();
+    if (!isInside(event.target)) close();
   }
 
   function onDocumentKeydown(event) {
     if (event.key === 'Escape' || event.key === 'Esc') close();
   }
 
+  function reposition() {
+    if (mode !== null) positionPopover(popover, button);
+  }
+
   function open(how = 'pinned') {
+    cancelClose();
     if (mode === null) {
+      getLayer(doc).appendChild(popover);
       popover.hidden = false;
       button.setAttribute('aria-expanded', 'true');
       wrapper.classList.add('annotation--open');
       doc.addEventListener('click', onDocumentClick, true);
       doc.addEventListener('keydown', onDocumentKeydown);
-      keepInViewport(popover);
+      if (view) {
+        view.addEventListener('scroll', reposition, { capture: true, passive: true });
+        view.addEventListener('resize', reposition, { passive: true });
+      }
+      mode = how;
+      positionPopover(popover, button);
     }
     mode = how;
   }
 
   function close() {
+    cancelClose();
     if (mode === null) return;
     mode = null;
     popover.hidden = true;
@@ -158,14 +270,26 @@ export function attachAnnotation(element, term, explanation) {
     wrapper.classList.remove('annotation--open');
     doc.removeEventListener('click', onDocumentClick, true);
     doc.removeEventListener('keydown', onDocumentKeydown);
+    if (view) {
+      view.removeEventListener('scroll', reposition, { capture: true });
+      view.removeEventListener('resize', reposition);
+    }
+    // Return the closed popover to its annotation so it is removed with it.
+    wrapper.appendChild(popover);
   }
 
   function onMouseEnter() {
+    cancelClose();
     if (mode === null) open('hover');
   }
 
-  function onMouseLeave() {
-    if (mode === 'hover') close();
+  function onMouseLeave(event) {
+    if (mode !== 'hover' || isInside(event.relatedTarget)) return;
+    cancelClose();
+    closeTimer = setTimeout(() => {
+      closeTimer = null;
+      if (mode === 'hover') close();
+    }, HOVER_CLOSE_DELAY);
   }
 
   function onFocus() {
@@ -173,7 +297,7 @@ export function attachAnnotation(element, term, explanation) {
   }
 
   function onFocusOut(event) {
-    if (mode === 'focus' && !wrapper.contains(event.relatedTarget)) close();
+    if (mode === 'focus' && !isInside(event.relatedTarget)) close();
   }
 
   function onClick() {
@@ -183,6 +307,8 @@ export function attachAnnotation(element, term, explanation) {
 
   wrapper.addEventListener('mouseenter', onMouseEnter);
   wrapper.addEventListener('mouseleave', onMouseLeave);
+  popover.addEventListener('mouseenter', onMouseEnter);
+  popover.addEventListener('mouseleave', onMouseLeave);
   button.addEventListener('focus', onFocus);
   wrapper.addEventListener('focusout', onFocusOut);
   button.addEventListener('click', onClick);
@@ -191,9 +317,12 @@ export function attachAnnotation(element, term, explanation) {
     close();
     wrapper.removeEventListener('mouseenter', onMouseEnter);
     wrapper.removeEventListener('mouseleave', onMouseLeave);
+    popover.removeEventListener('mouseenter', onMouseEnter);
+    popover.removeEventListener('mouseleave', onMouseLeave);
     button.removeEventListener('focus', onFocus);
     wrapper.removeEventListener('focusout', onFocusOut);
     button.removeEventListener('click', onClick);
+    popover.remove();
     wrapper.remove();
   }
 
