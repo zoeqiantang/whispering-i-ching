@@ -1017,6 +1017,18 @@
         "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
         "timestamp": 1796400781397
       }
+    ],
+    "18.4 Remove the read-aloud feature": [
+      {
+        "executionId": "e9375966-70cf-4325-8d8a-5db088d842a0",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796400806585
+      },
+      {
+        "executionId": "e9375966-70cf-4325-8d8a-5db088d842a0",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796400903013
+      }
     ]
   }
 }

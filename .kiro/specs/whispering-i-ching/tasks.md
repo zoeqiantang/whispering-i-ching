@@ -419,7 +419,7 @@ All file references use relative paths so the App runs from a GitHub Pages proje
     - Check `buildReadingText` output (for example hexagram 42 gives "Hexagram forty-two, Yì, Increase." followed by the Judgment), and use a mock `speechSynthesis` to check rate and pitch of 0.8, stopping, and the unsupported case
     - _Requirements: 15.2, 15.3, 15.4, 15.5_
 
-  - [ ] 18.4 Remove the read-aloud feature
+  - [x] 18.4 Remove the read-aloud feature
     - Delete `src/read-aloud.js`, the Read aloud toggle in `index.html`, its styles in `styles/main.css`, and all related code in `src/main.js` (imports, `speech` option, state, listeners such as `pagehide`) and any related tests
     - Update `.kiro/steering/structure.md` and `.kiro/steering/tech.md` if they mention read-aloud
     - Run `npm test` and confirm it passes
