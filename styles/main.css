@@ -133,73 +133,104 @@ body {
   animation: warm-flash 800ms ease-out both;
 }
 
-/* Candle overlay centred on the painted flame at (197, 550) of 1672 x 941,
-   i.e. 11.8% x, 58.5% y. The box is 14% of the frame width and square. */
+/* Candle. #candle covers the whole frame so its layers can be placed in
+   painting coordinates (percentages of 1672 x 941). The painted flame spans
+   about x 189-205, y 497-593, with the wick at (197, 593).
+
+   The moving flame is not drawn: .candle__flame is a cut-out of the painting
+   itself, box x 168-226, y 476-598 (58 x 122), showing background.webp at the
+   frame's size and offset. At rest it is identical to the painting beneath,
+   so there is only ever one flame; the animation bends that copy. */
 .candle {
+  inset: 0;
+}
+
+/* Hides the painted flame if the bent copy uncovers its edges. It lies
+   entirely under the copy's opaque centre, so it is invisible at rest. */
+.candle__patch {
+  position: absolute;
+  left: calc(100% * 187 / 1672);
+  top: calc(100% * 499 / 941);
+  width: calc(100% * 20 / 1672);
+  height: calc(100% * 91 / 941);
+  border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+  background: radial-gradient(ellipse at 50% 60%, rgb(38, 26, 20) 0%, rgb(26, 19, 16) 60%, rgba(26, 19, 16, 0) 100%);
+  filter: blur(2px);
+}
+
+/* Cut-out box, pivoting on the wick: x (197 - 168) / 58 = 50%,
+   y (593 - 476) / 122 = 95.9%. */
+.candle__gust {
+  position: absolute;
+  left: calc(100% * 168 / 1672);
+  top: calc(100% * 476 / 941);
+  width: calc(100% * 58 / 1672);
+  height: calc(100% * 122 / 941);
+  transform-origin: 50% 95.9%;
+}
+
+.candle__sway,
+.candle__drift,
+.candle__flame {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 95.9%;
+}
+
+/* Idle sway in three layers with durations of 1.3s, 1.9s and 2.7s (none a
+   multiple of another), so the combined motion never repeats exactly. */
+.candle__sway {
+  animation: flame-sway 1.9s ease-in-out infinite;
+}
+
+.candle__drift {
+  animation: flame-drift 2.7s ease-in-out infinite;
+}
+
+/* Background size = frame size (100% / box fraction); position uses CSS
+   percentage semantics, offset / (frame - box): x 168 / 1614, y 476 / 819.
+   The soft mask hides the box edges; the flame (x 36-64%, y 17-96% of the
+   box) stays inside the fully opaque part except its base at the wick. */
+.candle__flame {
+  background-image: url("../assets/background.webp");
+  background-repeat: no-repeat;
+  background-size: calc(100% * 1672 / 58) calc(100% * 941 / 122);
+  background-position: calc(100% * 168 / 1614) calc(100% * 476 / 819);
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 14%, #000 95%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%),
+    linear-gradient(180deg, transparent 0%, #000 14%, #000 95%, transparent 100%);
+  mask-composite: intersect;
+  animation: flame-flicker 1.3s ease-in-out infinite;
+}
+
+/* Gust of wind on Cast (class set by src/animations.js for 1000 ms): the
+   flame leans and stretches, then sways back upright. Only the wrapper is
+   animated, so the idle sway continues underneath. */
+.candle.is-flickering .candle__gust {
+  animation: flame-gust 1000ms ease-out both;
+}
+
+/* Amber glow centred on the flame at (197, 550), 14% of the frame wide. It
+   lies over the cut-out so the copy and the painting are lit alike. Its
+   opacity breathes on the 1.9s sway cycle; a 2.7s drift in size keeps the
+   pattern from repeating exactly. */
+.candle__glow {
+  position: absolute;
   left: 11.8%;
   top: 58.5%;
   width: 14%;
   aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-}
-
-/* Amber outer glow. Its opacity breathes on the outer flame's 1.9s cycle so
-   the surroundings brighten and dim with the flame; a slower 2.7s drift in
-   size keeps the pattern from repeating exactly. */
-.candle__glow {
-  position: absolute;
-  inset: 0;
+  translate: -50% -50%;
   border-radius: 50%;
   background: radial-gradient(circle at 50% 52%, rgba(214, 150, 80, 0.5) 0%, rgba(192, 138, 87, 0.2) 34%, transparent 66%);
   mix-blend-mode: screen;
   animation:
     glow-breathe 1.9s ease-in-out infinite,
     glow-drift 2.7s ease-in-out infinite;
-}
-
-/* Painted flame spans about x 188-206, y 510-590: 8% x 34% of the box.
-   The gust wrapper sits exactly there, pivoting on the wick (bottom centre). */
-.candle__gust {
-  position: absolute;
-  left: 46%;
-  top: 33%;
-  width: 8%;
-  height: 34%;
-  transform-origin: 50% 100%;
-}
-
-.candle__flame {
-  position: absolute;
-  transform-origin: 50% 100%;
-  mix-blend-mode: screen;
-}
-
-/* Orange outer flame: a teardrop, pointed at the top, round at the base. */
-.candle__flame--outer {
-  inset: 0;
-  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
-  background: radial-gradient(ellipse 60% 70% at 50% 72%, rgba(255, 206, 120, 0.75) 0%, rgba(240, 142, 52, 0.5) 45%, rgba(200, 92, 30, 0.16) 78%, transparent 100%);
-  filter: blur(1px);
-  animation: flame-sway-outer 1.9s ease-in-out infinite;
-}
-
-/* White-yellow inner core, low in the flame just above the wick. */
-.candle__flame--core {
-  left: 28%;
-  width: 44%;
-  top: 42%;
-  height: 52%;
-  border-radius: 50% 50% 50% 50% / 64% 64% 36% 36%;
-  background: radial-gradient(ellipse at 50% 68%, rgba(255, 252, 236, 0.95) 0%, rgba(255, 236, 170, 0.7) 45%, rgba(255, 210, 122, 0) 100%);
-  filter: blur(0.5px);
-  animation: flame-sway-core 1.3s ease-in-out infinite;
-}
-
-/* Gust of wind on Cast (class set by src/animations.js for 1000 ms): the
-   flame leans and stretches, then sways back upright. Only the wrapper is
-   animated, so the layers' idle sway continues underneath. */
-.candle.is-flickering .candle__gust {
-  animation: flame-gust 1000ms ease-out both;
 }
 
 /* ---------- Page layout ---------- */
@@ -1167,19 +1198,26 @@ svg {
 
 /* Idle sway: uneven keyframe spacing plus durations of 1.3s, 1.9s and 2.7s
    (none a multiple of another) keep the combined motion irregular. */
-@keyframes flame-sway-outer {
-  0%, 100% { transform: translateX(0) skewX(0deg) scaleY(1); }
-  18% { transform: translateX(-3%) skewX(2deg) scaleY(1.04); }
-  41% { transform: translateX(2%) skewX(-3deg) scaleY(0.97); }
-  63% { transform: translateX(-1%) skewX(1.5deg) scaleY(1.06); }
-  82% { transform: translateX(3%) skewX(-2deg) scaleY(0.99); }
+@keyframes flame-sway {
+  0%, 100% { transform: skewX(0deg); }
+  18% { transform: skewX(2deg); }
+  41% { transform: skewX(-2.5deg); }
+  63% { transform: skewX(1.5deg); }
+  82% { transform: skewX(-1.5deg); }
 }
 
-@keyframes flame-sway-core {
-  0%, 100% { transform: translateX(0) skewX(0deg) scaleY(1); opacity: 0.95; }
-  27% { transform: translateX(4%) skewX(-2deg) scaleY(1.07); opacity: 1; }
-  52% { transform: translateX(-3%) skewX(2.5deg) scaleY(0.95); opacity: 0.88; }
-  76% { transform: translateX(2%) skewX(-1deg) scaleY(1.03); opacity: 1; }
+@keyframes flame-drift {
+  0%, 100% { transform: skewX(0deg) scaleY(1); }
+  27% { transform: skewX(-1.5deg) scaleY(1.03); }
+  52% { transform: skewX(1deg) scaleY(0.97); }
+  76% { transform: skewX(-0.5deg) scaleY(1.02); }
+}
+
+@keyframes flame-flicker {
+  0%, 100% { transform: scaleY(1); }
+  22% { transform: scaleY(1.04); }
+  47% { transform: scaleY(0.97); }
+  71% { transform: scaleY(1.02); }
 }
 
 @keyframes glow-breathe {
@@ -1199,11 +1237,11 @@ svg {
 /* One-shot gust: lean and stretch, then a damped sway back to upright. */
 @keyframes flame-gust {
   0% { transform: skewX(0deg) scaleY(1); }
-  14% { transform: skewX(-22deg) scaleY(1.3) translateX(4%); }
-  34% { transform: skewX(11deg) scaleY(0.9); }
-  52% { transform: skewX(-6deg) scaleY(1.1); }
-  70% { transform: skewX(3deg) scaleY(0.97); }
-  86% { transform: skewX(-1deg) scaleY(1.02); }
+  14% { transform: skewX(-9deg) scaleY(1.1); }
+  34% { transform: skewX(5deg) scaleY(0.95); }
+  52% { transform: skewX(-3deg) scaleY(1.05); }
+  70% { transform: skewX(1.5deg) scaleY(0.98); }
+  86% { transform: skewX(-0.5deg) scaleY(1.01); }
   100% { transform: skewX(0deg) scaleY(1); }
 }
 
@@ -1263,6 +1301,8 @@ svg {
   }
 
   .candle__flame,
+  .candle__drift,
+  .candle__sway,
   .candle__gust,
   .candle__glow,
   .coin.is-falling .coin__face,

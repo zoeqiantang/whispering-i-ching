@@ -359,6 +359,13 @@ All file references use relative paths so the App runs from a GitHub Pages proje
     - Reposition the popover at viewport edges so it never goes off-screen, including at 375px wide
     - _Requirements: 11.5, 11.6, 16.9, 16.10_
 
+  - [x] 15.14 Fix the doubled candle flame in `index.html`, `styles/main.css`, and `src/animations.js`
+    - Time-boxed (about 15 minutes)
+    - Plan A (preferred): remove the separately drawn flame shapes; instead add a small element covering only the painted flame that shows the same `background.webp` with `background-size` and `background-position` aligned exactly to the scene frame, so it displays the original flame pixels; animate that element (`transform-origin` at the flame base, slight `skewX` and `scaleY`, several non-multiple durations layered for irregular sway); on Cast, increase the sway for about 1 second and then settle; optionally add a small dark or glow layer beneath it to hide the original flame edges revealed by the sway, so only one flame is ever visible
+    - Plan B (fallback if A is not clean): remove all overlaid flame shapes, keep only the amber glow at the flame position flickering in brightness; on Cast, brighten the glow briefly and flash the whole scene warm. A second flame must never appear
+    - All animation off under `prefers-reduced-motion`; keep each cast within 2000 ms
+    - _Requirements: 12.1, 12.3, 12.7, 13.1_
+
 - [ ] 16. Checkpoint: visuals complete
   - Ensure all tests pass, ask the user if questions arise.
 
@@ -395,7 +402,7 @@ All file references use relative paths so the App runs from a GitHub Pages proje
     - HTML in a stored question is shown literally, the unavailable message appears when storage is unavailable, and clearing requires confirmation
     - _Requirements: 14.4, 14.6, 14.7_
 
-- [x] 18. Implement read-aloud (P4, lowest priority)
+- [x] 18. Implement read-aloud (P4, lowest priority) (Removed by user decision)
   - [x] 18.1 Implement `src/read-aloud.js`
     - Export `isSupported(win)`, `buildReadingText(primary)`, `speakReading(text, synth)`, and `stop(synth)` with an injectable `speechSynthesis`
     - `buildReadingText(primary)` takes the Primary_Hexagram entry and uses a small number-to-words helper to produce, for example, "Hexagram forty-two, Yì, Increase. <Judgment>" (King_Wen_Number in words, pinyin, English name, then the Judgment_Text); the Reflection_Text is not read
@@ -411,6 +418,12 @@ All file references use relative paths so the App runs from a GitHub Pages proje
   - [ ]* 18.3 Write unit tests for read-aloud in `tests/read-aloud.test.js`
     - Check `buildReadingText` output (for example hexagram 42 gives "Hexagram forty-two, Yì, Increase." followed by the Judgment), and use a mock `speechSynthesis` to check rate and pitch of 0.8, stopping, and the unsupported case
     - _Requirements: 15.2, 15.3, 15.4, 15.5_
+
+  - [ ] 18.4 Remove the read-aloud feature
+    - Delete `src/read-aloud.js`, the Read aloud toggle in `index.html`, its styles in `styles/main.css`, and all related code in `src/main.js` (imports, `speech` option, state, listeners such as `pagehide`) and any related tests
+    - Update `.kiro/steering/structure.md` and `.kiro/steering/tech.md` if they mention read-aloud
+    - Run `npm test` and confirm it passes
+    - _Requirements: 15 (not implemented by user decision)_
 
 - [ ] 19. Write the README and project constraint checks
   - [ ] 19.1 Complete `README.md` in English
@@ -448,7 +461,8 @@ All file references use relative paths so the App runs from a GitHub Pages proje
 
 - Tasks marked with `*` are optional test tasks and can be skipped for a faster MVP. Core implementation tasks are never optional. The mapping tests (3.2–3.6), the data-file consistency test (4.3), and the relating-hexagram property tests (7.2–7.4) are required by the user and are not marked optional.
 - Task 17 (reading history) is skipped by user decision: all its sub-tasks are marked optional, and its waves are placed after the final checkpoint so no required task depends on it.
-- Sub-tasks 15.10–15.13 run in order, each after the previous one, and all before checkpoint 16. Task 21 runs after checkpoint 16 and before task 18.
+- Sub-tasks 15.10–15.14 run in order, each after the previous one, and all before checkpoint 16. Task 21 runs after checkpoint 16 and before task 18.
+- Task 18 (read-aloud) is removed by user decision. Sub-tasks 18.1 and 18.2 stay checked because they were implemented; sub-task 18.4 removes that code. 18.4 runs after 15.14 and after 18.1–18.3 in its own wave, because it touches `index.html`, `styles/main.css`, and `src/main.js`, which 15.14 and 18.2 also change.
 - Tasks 1–6 form the Minimal Runnable Version and do not depend on any Judgment text. Task 6 must pass before tasks 7 and later begin.
 - Task 13 is the only task that may access the web. It must use the built-in Fetch URL tool only, uses the user-approved baharna.com pages (ctext.org was not used), and must never fill Judgment text or the Meng quote rendering from memory.
 - `src/question-rules.js` is a small pure module added to the design layout so that Properties 14 and 15 can be tested without the DOM. `appendLine` in `src/hexagram-mapper.js` makes Property 4 testable as pure logic.
@@ -491,17 +505,19 @@ All file references use relative paths so the App runs from a GitHub Pages proje
     { "id": 29, "tasks": ["15.11"] },
     { "id": 30, "tasks": ["15.12"] },
     { "id": 31, "tasks": ["15.13"] },
-    { "id": 32, "tasks": ["16"] },
-    { "id": 33, "tasks": ["21.1", "21.2"] },
-    { "id": 34, "tasks": ["21.3"] },
-    { "id": 35, "tasks": ["18.1"] },
-    { "id": 36, "tasks": ["18.2", "18.3"] },
-    { "id": 37, "tasks": ["19.1", "19.2"] },
-    { "id": 38, "tasks": ["20"] },
-    { "id": 39, "tasks": ["17.1"] },
-    { "id": 40, "tasks": ["17.2", "17.5"] },
-    { "id": 41, "tasks": ["17.3", "17.6", "17.7"] },
-    { "id": 42, "tasks": ["17.4"] }
+    { "id": 32, "tasks": ["15.14"] },
+    { "id": 33, "tasks": ["16"] },
+    { "id": 34, "tasks": ["21.1", "21.2"] },
+    { "id": 35, "tasks": ["21.3"] },
+    { "id": 36, "tasks": ["18.1"] },
+    { "id": 37, "tasks": ["18.2", "18.3"] },
+    { "id": 38, "tasks": ["18.4"] },
+    { "id": 39, "tasks": ["19.1", "19.2"] },
+    { "id": 40, "tasks": ["20"] },
+    { "id": 41, "tasks": ["17.1"] },
+    { "id": 42, "tasks": ["17.2", "17.5"] },
+    { "id": 43, "tasks": ["17.3", "17.6", "17.7"] },
+    { "id": 44, "tasks": ["17.4"] }
   ]
 }
 ```

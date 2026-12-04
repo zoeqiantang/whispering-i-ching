@@ -230,6 +230,8 @@ Owns the state machine, wires DOM events to the pure modules, and calls the view
 
 ### read-aloud.js (P4)
 
+Note: this feature was removed by user decision (see task 18.4); the description below is kept for history.
+
 - Wraps the Web Speech API with an injectable `speechSynthesis`. Exports:
   - `isSupported(win)`: true when `win.speechSynthesis` and `win.SpeechSynthesisUtterance` exist.
   - `numberToWords(n)`: a small pure helper that turns a King_Wen_Number 1..64 into English words (for example 42 → "forty-two").

@@ -251,6 +251,8 @@ Priorities, from highest to lowest:
 
 ### Requirement 15: Read-Aloud (P4, lowest priority, implemented last)
 
+Not implemented: removed by user decision.
+
 **User Story:** As a user, I want the option to hear the hexagram's name and Judgment read slowly, so that the reading feels like a whisper.
 
 #### Acceptance Criteria

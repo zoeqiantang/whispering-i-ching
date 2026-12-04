@@ -22,19 +22,27 @@
     </defs>
   </svg>
 
-  <!-- Decorative night-study scene: the painted background, a candle overlay
-       on the painted flame, a legibility gradient and the warm cast flash.
-       Hidden from assistive technology and never clickable. -->
+  <!-- Decorative night-study scene: the painted background, the painted
+       candle flame brought to life, a legibility gradient and the warm cast
+       flash. Hidden from assistive technology and never clickable. -->
   <div class="scene" aria-hidden="true">
     <div class="scene__frame">
       <div id="candle" class="candle">
-        <div class="candle__glow"></div>
-        <!-- The gust wrapper plays the one-shot lean on Cast; the two flame
-             layers inside keep their own idle sway underneath. -->
+        <!-- Dark patch that hides the painted flame's edges if the moving
+             copy above uncovers them. -->
+        <div class="candle__patch"></div>
+        <!-- The flame is a cut-out copy of the painted flame itself (same
+             background image, aligned to the frame), so only one flame is
+             ever visible. The gust wrapper plays the one-shot lean on Cast;
+             the inner wrappers layer the idle sway. -->
         <div class="candle__gust">
-          <div class="candle__flame candle__flame--outer"></div>
-          <div class="candle__flame candle__flame--core"></div>
+          <div class="candle__sway">
+            <div class="candle__drift">
+              <div class="candle__flame"></div>
+            </div>
+          </div>
         </div>
+        <div class="candle__glow"></div>
       </div>
     </div>
     <div class="scene__shade"></div>
