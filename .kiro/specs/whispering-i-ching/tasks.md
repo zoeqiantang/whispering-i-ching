@@ -247,7 +247,7 @@ All file references use relative paths so the App runs from a GitHub Pages proje
     - Keep the Question_Input, Cast_Button, New_Question_Button, drawings, and result text fully visible and usable
     - _Requirements: 16.9, 16.10_
 
-- [ ] 12. Checkpoint: core flow complete
+- [x] 12. Checkpoint: core flow complete
   - Ensure all tests pass, including the required relating-hexagram property tests 7.2, 7.3, and 7.4 (Properties 8–10), ask the user if questions arise.
 
 - [ ] 13. Source Judgment texts (data preparation)
