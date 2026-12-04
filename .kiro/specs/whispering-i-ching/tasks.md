@@ -395,14 +395,14 @@ All file references use relative paths so the App runs from a GitHub Pages proje
     - HTML in a stored question is shown literally, the unavailable message appears when storage is unavailable, and clearing requires confirmation
     - _Requirements: 14.4, 14.6, 14.7_
 
-- [ ] 18. Implement read-aloud (P4, lowest priority)
-  - [ ] 18.1 Implement `src/read-aloud.js`
+- [x] 18. Implement read-aloud (P4, lowest priority)
+  - [x] 18.1 Implement `src/read-aloud.js`
     - Export `isSupported(win)`, `buildReadingText(primary)`, `speakReading(text, synth)`, and `stop(synth)` with an injectable `speechSynthesis`
     - `buildReadingText(primary)` takes the Primary_Hexagram entry and uses a small number-to-words helper to produce, for example, "Hexagram forty-two, Yì, Increase. <Judgment>" (King_Wen_Number in words, pinyin, English name, then the Judgment_Text); the Reflection_Text is not read
     - `speakReading` speaks the text with `rate` 0.8 and `pitch` 0.8; `stop` cancels any speech in progress
     - _Requirements: 15.2, 15.3, 15.4_
 
-  - [ ] 18.2 Add the Read_Aloud toggle to `index.html` and wire it in `src/main.js`
+  - [x] 18.2 Add the Read_Aloud toggle to `index.html` and wire it in `src/main.js`
     - The toggle is off by default and is hidden when `isSupported` returns false
     - When the toggle is on, speak `buildReadingText(primary)` when the Result_View is shown
     - Stop speech when the toggle is turned off and when the New_Question_Button is activated

@@ -13,6 +13,19 @@ import { drawHexagram, renderResult, clearResult } from './result-view.js';
 import { annotateTerms } from './annotations.js';
 import { buildReflection } from './interpretation.js';
 import { playCast, prefersReducedMotion } from './animations.js';
+import {
+  isSupported as speechIsSupported,
+  buildReadingText,
+  speakReading,
+  stop as stopSpeech,
+} from './read-aloud.js';
+
+// Default Read_Aloud adapter backed by the browser Web Speech API.
+const DEFAULT_SPEECH = {
+  isSupported: () => speechIsSupported(),
+  speak: (text) => speakReading(text),
+  stop: () => stopSpeech(),
+};
 
 const LINE_COUNT = 6;
 
@@ -37,6 +50,8 @@ function requireElement(root, id) {
  * @param {(opts: object) => Promise<void>} [options.animate] Plays one Coin_Toss animation. Defaults to playCast.
  * @param {boolean} [options.reducedMotion] Forces Reduced_Motion_Mode on or off. When omitted,
  *   prefersReducedMotion() is checked at each cast.
+ * @param {{ isSupported: () => boolean, speak: (text: string) => void, stop: () => void }} [options.speech]
+ *   Read_Aloud adapter. Defaults to the Web Speech API wrapper in read-aloud.js.
  * @returns {{ ready: Promise<void>, getState: () => object, cast: () => boolean, reset: () => boolean,
  *   whenResult: () => Promise<void>, whenIdle: () => Promise<void> }}
  */
@@ -46,6 +61,7 @@ export function initApp({
   loadData = loadHexagrams,
   animate = playCast,
   reducedMotion,
+  speech = DEFAULT_SPEECH,
 } = {}) {
   const els = {
     error: requireElement(root, 'error-area'),
@@ -59,6 +75,7 @@ export function initApp({
     count: root.querySelector('#question-count'),
     coins: Array.from(root.querySelectorAll('#coin-tray .coin')),
     coinResult: root.querySelector('#coin-result'),
+    readAloud: root.querySelector('#read-aloud-toggle'),
   };
 
   const state = {
@@ -74,7 +91,47 @@ export function initApp({
     animating: false,
     // Promise for the animation of the latest cast (or null).
     pendingAnimation: null,
+    // Read_Aloud toggle: off on every page load (not persisted).
+    readAloud: false,
+    // Primary_Hexagram of the Result_View currently shown (or null).
+    shownPrimary: null,
   };
+
+  let speechSupported = false;
+  try {
+    speechSupported = Boolean(speech && speech.isSupported());
+  } catch {
+    speechSupported = false;
+  }
+
+  // Speech failures never break the reading.
+  function speakShownResult() {
+    if (!speechSupported || !state.readAloud || !state.shownPrimary) return;
+    try {
+      speech.speak(buildReadingText(state.shownPrimary));
+    } catch {
+      // Ignore: the written result stays on screen.
+    }
+  }
+
+  function stopReading() {
+    if (!speechSupported) return;
+    try {
+      speech.stop();
+    } catch {
+      // Ignore.
+    }
+  }
+
+  function setReadAloud(on) {
+    state.readAloud = on;
+    if (els.readAloud) els.readAloud.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (on) {
+      speakShownResult();
+    } else {
+      stopReading();
+    }
+  }
 
   function canCastNow() {
     return (
@@ -177,12 +234,16 @@ export function initApp({
         isPlaceholder: state.data.mengQuoteIsPlaceholder,
       },
     });
+    state.shownPrimary = primary;
+    speakShownResult();
   }
 
   // Ends the Casting_Session and returns to `awaiting` with an empty question.
   // Returns true if a reset happened (only allowed from the result state).
   function reset() {
     if (state.status !== 'result') return false;
+    stopReading();
+    state.shownPrimary = null;
     state.session += 1;
     state.pendingResult = null;
     state.pendingAnimation = null;
@@ -262,6 +323,17 @@ export function initApp({
     }
   });
   els.newQuestion.addEventListener('click', reset);
+
+  if (els.readAloud) {
+    els.readAloud.hidden = !speechSupported;
+    els.readAloud.setAttribute('aria-pressed', 'false');
+    if (speechSupported) {
+      els.readAloud.addEventListener('click', () => setReadAloud(!state.readAloud));
+    }
+  }
+  if (speechSupported && typeof window !== 'undefined') {
+    window.addEventListener('pagehide', stopReading);
+  }
 
   els.error.hidden = true;
   els.result.hidden = true;
