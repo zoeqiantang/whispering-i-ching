@@ -17,3 +17,22 @@ Only Legge's Judgment (Thwan) text was used, together with his romanized hexagra
 The original reference edition is on sacred-texts.com (https://sacred-texts.com/ich/index.htm). That site could not be read when the data was prepared, so its pages were not used.
 
 The reflection texts shown with each reading are original to this project and are not part of Legge's translation.
+
+## Credits
+
+### Images
+
+The author generated the following images with ChatGPT's image tool:
+
+- `assets/background.webp`: background
+- `assets/coin-heads.webp` and `assets/coin-tails.webp`: coin faces
+- `assets/paper-texture.webp`: paper texture
+- `assets/ink-mountains.webp`: ink-wash mountains
+
+These files were processed from the author's original images with `scripts/prepare-images.mjs`.
+
+The fret corner ornament (`assets/fret-frame.svg`) is original to this project.
+
+### Code
+
+Kiro wrote the code and integrated the assets.

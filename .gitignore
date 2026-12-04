@@ -2,3 +2,6 @@ node_modules/
 npm-debug.log*
 .DS_Store
 Thumbs.db
+
+# Large original PNGs; the app uses the WebP files made by scripts/prepare-images.mjs
+assets/*.png

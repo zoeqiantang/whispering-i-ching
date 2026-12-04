@@ -8,57 +8,32 @@
   <meta name="theme-color" content="#0D0B0B">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Noto+Serif+TC:wght@400;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Noto+Serif:wght@500&family=Noto+Serif+TC:wght@400;700&display=swap">
   <link rel="stylesheet" href="./styles/main.css">
 </head>
 <body>
-  <!-- Shared SVG definitions: coin faces and the rough-paper filter. All original artwork. -->
+  <!-- Shared SVG definition: the rough-paper filter used by the card edges. -->
   <svg class="svg-defs" aria-hidden="true" focusable="false" width="0" height="0">
     <defs>
-      <radialGradient id="bronze" cx="38%" cy="32%" r="75%">
-        <stop offset="0" stop-color="#E3B878"/>
-        <stop offset="0.55" stop-color="#A9743F"/>
-        <stop offset="1" stop-color="#5E3C1F"/>
-      </radialGradient>
-      <radialGradient id="bronze-patina" cx="60%" cy="65%" r="80%">
-        <stop offset="0" stop-color="#9C7A4C"/>
-        <stop offset="0.6" stop-color="#6E5634"/>
-        <stop offset="1" stop-color="#3E3020"/>
-      </radialGradient>
       <filter id="paper-rough" x="-5%" y="-5%" width="110%" height="110%">
         <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="noise"/>
         <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G"/>
       </filter>
-      <!-- Heads: raised rim and four raised marks around the square hole. -->
-      <symbol id="coin-heads-art" viewBox="0 0 64 64">
-        <path fill-rule="evenodd" fill="url(#bronze)"
-              d="M32 2 A30 30 0 1 1 31.99 2 Z M25 25 H39 V39 H25 Z"/>
-        <circle cx="32" cy="32" r="27" fill="none" stroke="#F0CF95" stroke-opacity="0.7" stroke-width="2"/>
-        <rect x="22.5" y="22.5" width="19" height="19" fill="none" stroke="#F0CF95" stroke-opacity="0.7" stroke-width="2"/>
-        <g fill="#F3D9A4" stroke="#6B4423" stroke-width="0.8">
-          <rect x="29" y="8" width="6" height="11" rx="1.5"/>
-          <rect x="29" y="45" width="6" height="11" rx="1.5"/>
-          <rect x="8" y="29" width="11" height="6" rx="1.5"/>
-          <rect x="45" y="29" width="11" height="6" rx="1.5"/>
-        </g>
-      </symbol>
-      <!-- Tails: plain darker field with an outer rim and a rim around the hole. -->
-      <symbol id="coin-tails-art" viewBox="0 0 64 64">
-        <path fill-rule="evenodd" fill="url(#bronze-patina)"
-              d="M32 2 A30 30 0 1 1 31.99 2 Z M25 25 H39 V39 H25 Z"/>
-        <circle cx="32" cy="32" r="27" fill="none" stroke="#2E2418" stroke-width="2.5"/>
-        <rect x="22.5" y="22.5" width="19" height="19" fill="none" stroke="#2E2418" stroke-width="2.5"/>
-      </symbol>
     </defs>
   </svg>
 
-  <!-- Decorative night-study scenery. Hidden from assistive technology and never clickable. -->
-  <div class="scenery" aria-hidden="true">
-    <div class="scenery__lattice"></div>
-    <div class="scenery__lantern"></div>
-    <div class="scenery__plum scenery__plum--top"></div>
-    <div class="scenery__plum scenery__plum--bottom"></div>
-    <div class="scenery__haze"></div>
+  <!-- Decorative night-study scene: the painted background, a candle overlay
+       on the painted flame, a legibility gradient and the warm cast flash.
+       Hidden from assistive technology and never clickable. -->
+  <div class="scene" aria-hidden="true">
+    <div class="scene__frame">
+      <div id="candle" class="candle">
+        <div class="candle__glow"></div>
+        <div class="candle__flame"></div>
+      </div>
+    </div>
+    <div class="scene__shade"></div>
+    <div id="scene-warmth" class="scene__warmth"></div>
   </div>
 
   <div id="app" class="app">
@@ -76,14 +51,16 @@
 
       <section class="question-section paper-card" aria-labelledby="question-label">
         <label id="question-label" for="question-input">Your question</label>
-        <textarea id="question-input" name="question" rows="4" maxlength="500"
-                  placeholder="What is weighing on you?"></textarea>
+        <div class="question-field">
+          <textarea id="question-input" name="question" rows="4" maxlength="500"
+                    placeholder="What is weighing on you?"></textarea>
+        </div>
         <div class="question-meta">
           <span id="question-count" class="question-count">0 / 500</span>
         </div>
         <div class="controls">
           <button id="cast-button" class="cast-button" type="button" disabled>
-            <svg class="cast-button__coin" viewBox="0 0 64 64" width="20" height="20" aria-hidden="true" focusable="false"><use href="#coin-heads-art"/></svg>
+            <img class="cast-button__coin" src="./assets/coin-heads.webp" alt="" aria-hidden="true" width="24" height="24" decoding="async">
             <span>Cast</span>
           </button>
           <button id="new-question-button" class="new-question-button" type="button" hidden>Ask a new question</button>
@@ -91,37 +68,27 @@
         <p class="cast-hint">Hold your question in mind and press Cast six times. Each cast adds one line, from the bottom up.</p>
       </section>
 
-      <section class="altar" aria-label="Candle and coins">
-        <div id="candle" class="candle" aria-hidden="true">
-          <div class="candle__glow"></div>
-          <div class="candle__flame"><div class="candle__flame-core"></div></div>
-          <div class="candle__wick"></div>
-          <div class="candle__body"></div>
-          <div class="candle__dish"></div>
-        </div>
-        <div id="coin-tray" class="coin-tray" aria-live="polite">
-          <div class="coin-tray__coins">
-            <div class="coin" data-face="" aria-hidden="true">
-              <span class="coin__face coin__face--heads"><svg viewBox="0 0 64 64" focusable="false"><use href="#coin-heads-art"/></svg></span>
-              <span class="coin__face coin__face--tails"><svg viewBox="0 0 64 64" focusable="false"><use href="#coin-tails-art"/></svg></span>
-            </div>
-            <div class="coin" data-face="" aria-hidden="true">
-              <span class="coin__face coin__face--heads"><svg viewBox="0 0 64 64" focusable="false"><use href="#coin-heads-art"/></svg></span>
-              <span class="coin__face coin__face--tails"><svg viewBox="0 0 64 64" focusable="false"><use href="#coin-tails-art"/></svg></span>
-            </div>
-            <div class="coin" data-face="" aria-hidden="true">
-              <span class="coin__face coin__face--heads"><svg viewBox="0 0 64 64" focusable="false"><use href="#coin-heads-art"/></svg></span>
-              <span class="coin__face coin__face--tails"><svg viewBox="0 0 64 64" focusable="false"><use href="#coin-tails-art"/></svg></span>
-            </div>
-          </div>
-          <p id="coin-result" class="coin-result"></p>
-        </div>
-      </section>
-
       <section class="casting-section paper-card" aria-labelledby="casting-title">
         <div class="card-heading">
           <h2 id="casting-title" class="card-title">Casting</h2>
           <p id="progress" class="progress" aria-live="polite">0 of 6 lines cast</p>
+        </div>
+        <div id="coin-tray" class="coin-tray" aria-live="polite">
+          <div class="coin-tray__coins">
+            <div class="coin" data-face="" aria-hidden="true">
+              <img class="coin__face coin__face--heads" src="./assets/coin-heads.webp" alt="" width="200" height="200" decoding="async">
+              <img class="coin__face coin__face--tails" src="./assets/coin-tails.webp" alt="" width="200" height="200" decoding="async">
+            </div>
+            <div class="coin" data-face="" aria-hidden="true">
+              <img class="coin__face coin__face--heads" src="./assets/coin-heads.webp" alt="" width="200" height="200" decoding="async">
+              <img class="coin__face coin__face--tails" src="./assets/coin-tails.webp" alt="" width="200" height="200" decoding="async">
+            </div>
+            <div class="coin" data-face="" aria-hidden="true">
+              <img class="coin__face coin__face--heads" src="./assets/coin-heads.webp" alt="" width="200" height="200" decoding="async">
+              <img class="coin__face coin__face--tails" src="./assets/coin-tails.webp" alt="" width="200" height="200" decoding="async">
+            </div>
+          </div>
+          <p id="coin-result" class="coin-result"></p>
         </div>
         <div id="hexagram-area" class="hexagram-area" data-placeholders="true"></div>
         <ul id="term-legend" class="term-legend" aria-label="Terms used in a reading">

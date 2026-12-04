@@ -1,6 +1,7 @@
 // animations.js
-// Presentational casting animations: candle flicker, three coins falling and
-// landing on their cast faces, then the new line fading in.
+// Presentational casting animations: candle flicker and a warm scene flash,
+// three coins falling and landing on their cast faces, then the new line
+// fading in.
 //
 // This module never reads or changes cast values beyond displaying them. It is
 // sequenced with setTimeout (not animationend) so the total duration is fixed
@@ -10,7 +11,9 @@ const HEADS = 3;
 
 /** Timing of one Coin_Toss animation sequence, in milliseconds from the start. */
 export const CAST_TIMING = Object.freeze({
-  flickerStart: 0, // candle flicker runs for the whole sequence
+  flickerStart: 0, // strong candle flicker and warm flash start with the cast
+  flickerDuration: 1000, // strong flicker length; the idle flicker resumes after
+  flashDuration: 800, // matches the CSS warm-flash length
   coinFallStart: 0, // first coin starts falling
   coinStagger: 120, // delay between successive coins
   coinFallDuration: 700, // matches the CSS fall-and-spin length
@@ -78,6 +81,7 @@ function getElements(root) {
   const tray = query(root, '#coin-tray');
   return {
     candle: query(root, '#candle'),
+    warmth: query(root, '#scene-warmth'),
     coinEls: queryAll(tray || root, tray ? '.coin' : '#coin-tray .coin'),
     caption: query(root, '#coin-result'),
   };
@@ -99,8 +103,9 @@ function landCoin(coinEl, coin) {
 }
 
 /** Put every element into its final, at-rest state. */
-function finalState({ candle, coinEls, caption }, coins, lineElement, withReveal) {
+function finalState({ candle, warmth, coinEls, caption }, coins, lineElement, withReveal) {
   if (candle) candle.classList.remove('is-flickering');
+  if (warmth) warmth.classList.remove('is-flashing');
   coinEls.forEach((el, i) => {
     if (i < coins.length) landCoin(el, coins[i]);
     el.style.removeProperty('--coin-delay');
@@ -115,7 +120,7 @@ function finalState({ candle, coinEls, caption }, coins, lineElement, withReveal
  * @param {number[]} options.coins Three coin values (2 or 3) from castLine.
  * @param {Element} [options.lineElement] The `.hexagram-line` element to reveal.
  * @param {boolean} [options.reducedMotion] Skip all animation when true.
- * @param {Document|Element} [options.root] Where to find #candle, #coin-tray, #coin-result.
+ * @param {Document|Element} [options.root] Where to find #candle, #scene-warmth, #coin-tray, #coin-result.
  * @param {object} [options.timing] Override for CAST_TIMING (e.g. in tests).
  * @returns {Promise<void>} Resolves when the sequence ends, immediately in
  *   reduced motion, or early if a newer playCast cancels this one.
@@ -167,9 +172,21 @@ export function playCast({
     });
     if (els.caption) els.caption.textContent = '';
 
-    // Candle flicker.
+    // Strong candle flicker for about a second, plus a brief warm flash.
     later(t.flickerStart, () => {
       if (els.candle) els.candle.classList.add('is-flickering');
+      if (els.warmth) {
+        els.warmth.classList.remove('is-flashing');
+        // Force a fresh animation when casts follow each other quickly.
+        void els.warmth.offsetWidth;
+        els.warmth.classList.add('is-flashing');
+      }
+    });
+    later(t.flickerStart + t.flickerDuration, () => {
+      if (els.candle) els.candle.classList.remove('is-flickering');
+    });
+    later(t.flickerStart + t.flashDuration, () => {
+      if (els.warmth) els.warmth.classList.remove('is-flashing');
     });
 
     // Coins fall with a stagger and land on their cast faces.

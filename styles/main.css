@@ -1,8 +1,7 @@
 /* The Whispering I Ching: zhiguai visual style.
-   A dark scholar's study at night: moonlit lattice window, a paper lantern,
-   plum branches, candlelight, cinnabar seals and rice-paper cards.
-   All imagery is CSS gradients or original SVG in assets/ and index.html
-   (Requirements 12.1, 12.2, 12.8). Layout is a fluid single column that fits
+   A dark scholar's study at night, painted in assets/background.webp, with a
+   candle-glow overlay on the painted flame, cinnabar seals and rice-paper
+   cards (Requirements 12.1, 12.2, 12.8). Layout is a fluid single column that fits
    viewports 375px and wider (Requirements 16.9, 16.10). Every animation is
    switched off under prefers-reduced-motion (Requirement 13.1). */
 
@@ -15,15 +14,21 @@
   --ink-grey: #7a7c73;
   --moonlight: #d6e2e1;
 
-  /* Derived tones. Text on rice paper uses --ink (about 13:1) or
-     --ink-soft (about 6.5:1); light text on the dark page uses --paper-light. */
+  /* Derived tones. The darkened paper averages about #b6a384, with stains
+     down to about #a28f70. On it --ink is about 8:1, --ink-soft about 5.5:1
+     (4.7:1 on the darkest stains) and --cinnabar-dark about 4.6:1. Light text
+     on the dark page uses --paper-light. */
   --ink: #1e1a17;
-  --ink-soft: #4a443b;
+  --ink-soft: #2f2a24;
   --paper-light: #efe6cf;
-  --cinnabar-dark: #8a2620;
+  --cinnabar-dark: #6e1c16;
 
   --font-heading: "Cormorant Garamond", "Cormorant", Garamond, "Times New Roman", serif;
   --font-body: Lora, Georgia, "Times New Roman", serif;
+  /* Pinyin needs real tone-marked vowels (ǎ ǐ ǒ ǔ ǚ). Cormorant Garamond draws
+     the caron as a detached apostrophe, and Lora lacks ǐ ǒ ǚ, so pinyin uses
+     Noto Serif, which covers all of them. */
+  --font-pinyin: "Noto Serif", "Noto Serif Display", "Cambria", "Times New Roman", serif;
   --font-zh: "Noto Serif TC", "Songti TC", "PMingLiU", "MingLiU", serif;
 }
 
@@ -44,11 +49,7 @@ body {
   font-family: var(--font-body);
   line-height: 1.6;
   color: var(--paper-light);
-  background:
-    radial-gradient(ellipse 60% 45% at 85% 8%, rgba(192, 138, 87, 0.16), transparent 70%),
-    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(74, 29, 29, 0.55), transparent 75%),
-    radial-gradient(ellipse 120% 90% at 50% 40%, #1a1212 0%, var(--ink-black) 70%);
-  background-attachment: fixed;
+  background: var(--ink-black);
   overflow-wrap: break-word;
   overflow-x: hidden;
 }
@@ -73,65 +74,105 @@ body {
   overflow: hidden;
 }
 
-/* ---------- Decorative scenery (aria-hidden, never clickable) ---------- */
+/* ---------- Background scene (aria-hidden, never clickable) ----------
+   The painting is 1672 x 941 (16:9). .scene__frame is a 16:9 box scaled like
+   `background-size: cover` and centred on the viewport, so overlays placed
+   inside it in percentages stay on the matching spot of the painting. On a
+   portrait phone the left edge (and the candle) is cropped; only the
+   viewport-wide warm flash is then visible. Page content scrolls over it. */
 
-.scenery {
+.scene {
   position: fixed;
   inset: 0;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
+  background: var(--ink-black);
 }
 
-.scenery > * {
+.scene > *,
+.scene__frame > * {
   position: absolute;
   pointer-events: none;
-  background-repeat: no-repeat;
-  background-size: contain;
 }
 
-.scenery__lattice {
-  top: 4vh;
-  left: 4vw;
-  width: min(34vw, 300px);
-  aspect-ratio: 300 / 360;
-  background-image: url("../assets/lattice.svg");
-  opacity: 0.55;
+.scene__frame {
+  left: 50%;
+  top: 50%;
+  width: max(100vw, 177.78vh);
+  height: max(100vh, 56.25vw);
+  transform: translate(-50%, -50%);
+  background: url("../assets/background.webp") center / 100% 100% no-repeat;
 }
 
-.scenery__lantern {
-  top: 0;
-  right: 5vw;
-  width: clamp(56px, 11vw, 120px);
-  aspect-ratio: 120 / 260;
-  background-image: url("../assets/lantern.svg");
-  transform-origin: 50% 0;
-  animation: lantern-sway 9s ease-in-out infinite;
-}
-
-.scenery__plum {
-  width: clamp(140px, 26vw, 260px);
-  aspect-ratio: 240 / 200;
-  background-image: url("../assets/plum-branch.svg");
-  opacity: 0.7;
-}
-
-.scenery__plum--top {
-  top: -1rem;
-  left: -2rem;
-}
-
-.scenery__plum--bottom {
-  right: -2rem;
-  bottom: -1rem;
-  transform: rotate(180deg);
-}
-
-.scenery__haze {
+/* Legibility: darker in the centre column where the text sits, plus an edge
+   vignette. Light enough at the sides that the lantern and candle show. */
+.scene__shade {
   inset: 0;
   background:
-    radial-gradient(ellipse 50% 30% at 50% 110%, rgba(192, 138, 87, 0.12), transparent 70%),
-    radial-gradient(ellipse 140% 100% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.6) 100%);
+    linear-gradient(90deg,
+      rgba(13, 11, 11, 0.05) 0%,
+      rgba(13, 11, 11, 0.5) 28%,
+      rgba(13, 11, 11, 0.62) 50%,
+      rgba(13, 11, 11, 0.5) 72%,
+      rgba(13, 11, 11, 0.05) 100%),
+    radial-gradient(ellipse 130% 110% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.6) 100%);
+}
+
+/* Brief warm amber flash over the whole scene on each cast
+   (class set by src/animations.js). */
+.scene__warmth {
+  inset: 0;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse 90% 80% at 30% 60%, rgba(192, 138, 87, 0.55), rgba(192, 138, 87, 0.2) 60%, rgba(192, 138, 87, 0.08) 100%);
+  mix-blend-mode: screen;
+}
+
+.scene__warmth.is-flashing {
+  animation: warm-flash 800ms ease-out both;
+}
+
+/* Candle overlay centred on the painted flame at (197, 550) of 1672 x 941,
+   i.e. 11.8% x, 58.5% y. The box is 14% of the frame width and square. */
+.candle {
+  left: 11.8%;
+  top: 58.5%;
+  width: 14%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+
+.candle__glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(192, 138, 87, 0.5) 0%, rgba(192, 138, 87, 0.18) 38%, transparent 68%);
+  mix-blend-mode: screen;
+  animation: glow-idle 4s ease-in-out infinite;
+}
+
+/* Painted flame spans about x 188-206, y 510-590: 8% x 34% of the box. */
+.candle__flame {
+  position: absolute;
+  left: 46%;
+  top: 33%;
+  width: 8%;
+  height: 34%;
+  border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
+  background: radial-gradient(ellipse at 50% 72%, rgba(255, 244, 214, 0.9) 0%, rgba(255, 210, 122, 0.6) 35%, rgba(232, 138, 47, 0.25) 70%, transparent 100%);
+  mix-blend-mode: screen;
+  transform-origin: 50% 100%;
+  animation: flame-idle 3.2s ease-in-out infinite;
+}
+
+/* Stronger flicker for about a second per cast (class set by src/animations.js). */
+.candle.is-flickering .candle__flame {
+  animation: flame-flicker 330ms ease-in-out infinite;
+}
+
+.candle.is-flickering .candle__glow {
+  animation: glow-flicker 330ms ease-in-out infinite;
 }
 
 /* ---------- Page layout ---------- */
@@ -247,9 +288,10 @@ h1 {
   color: var(--ink);
 }
 
-/* Paper surface: layered gradients for fibres, stains and darkened edges.
-   The SVG filter roughens only this layer, so the edges look torn and aged
-   while the text stays crisp. */
+/* Paper surface: assets/paper-texture.webp as one full-cover image (not
+   tiled) under a grey-brown overlay, desaturated so it reads darker and less
+   yellow. Deep-brown inset shadows age the edges. The SVG filter roughens only
+   this layer, so the edges look torn while the text stays crisp. */
 .paper-card::before {
   content: "";
   position: absolute;
@@ -257,17 +299,16 @@ h1 {
   z-index: -1;
   border-radius: 3px;
   background:
-    radial-gradient(ellipse at 12% 18%, rgba(160, 120, 60, 0.18), transparent 40%),
-    radial-gradient(ellipse at 88% 82%, rgba(140, 100, 50, 0.2), transparent 45%),
-    radial-gradient(circle at 70% 20%, rgba(255, 250, 230, 0.35), transparent 35%),
-    repeating-linear-gradient(93deg, rgba(120, 90, 50, 0.035) 0 1px, transparent 1px 7px),
-    repeating-linear-gradient(3deg, rgba(120, 90, 50, 0.03) 0 1px, transparent 1px 11px),
-    var(--rice-paper);
+    linear-gradient(rgba(58, 44, 34, 0.2), rgba(58, 44, 34, 0.2)),
+    url("../assets/paper-texture.webp") center / cover no-repeat,
+    #c9b48c;
   box-shadow:
-    inset 0 0 28px rgba(110, 72, 36, 0.45),
-    0 10px 30px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(60, 32, 15, 0.55),
+    inset 0 0 22px 4px rgba(74, 40, 18, 0.55),
+    inset 0 0 70px rgba(60, 32, 15, 0.3),
+    0 10px 30px rgba(0, 0, 0, 0.6),
     0 0 40px rgba(192, 138, 87, 0.08);
-  filter: url("#paper-rough");
+  filter: url("#paper-rough") saturate(0.8);
 }
 
 /* Key-fret corner ornaments drawn by assets/fret-frame.svg. */
@@ -307,7 +348,31 @@ label {
   color: var(--ink);
 }
 
+/* The wrapper carries the ink-mountains wash, because a textarea cannot have
+   pseudo-elements. The wrapper does not create a stacking context, so the
+   multiply blend mixes the wash into the card's paper. The textarea sits
+   above it, so typing, clicks and text are never covered. */
+.question-field {
+  position: relative;
+}
+
+.question-field::after {
+  content: "";
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  z-index: 0;
+  width: min(70%, 22rem);
+  aspect-ratio: 3 / 1;
+  background: url("../assets/ink-mountains.webp") right bottom / contain no-repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
 textarea {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   max-width: 100%;
@@ -315,18 +380,16 @@ textarea {
   padding: 0.75rem 0.9rem;
   font: inherit;
   color: var(--ink);
-  border: 1px solid rgba(74, 68, 59, 0.55);
+  border: 1px solid var(--ink-grey);
   border-radius: 2px;
-  background:
-    url("../assets/ink-mountain.svg") center bottom / 100% auto no-repeat,
-    linear-gradient(180deg, rgba(255, 252, 240, 0.85), rgba(246, 238, 214, 0.9));
-  box-shadow: inset 0 1px 4px rgba(80, 55, 25, 0.25);
+  background: rgba(255, 250, 235, 0.08);
   resize: vertical;
 }
 
 textarea::placeholder {
-  color: #6b6458;
+  color: var(--ink-soft);
   font-style: italic;
+  opacity: 1;
 }
 
 textarea:focus-visible {
@@ -335,9 +398,7 @@ textarea:focus-visible {
 }
 
 textarea[readonly] {
-  background:
-    url("../assets/ink-mountain.svg") center bottom / 100% auto no-repeat,
-    linear-gradient(180deg, rgba(232, 222, 196, 0.9), rgba(222, 210, 180, 0.9));
+  background: rgba(58, 44, 34, 0.08);
 }
 
 .question-meta {
@@ -374,31 +435,45 @@ button:disabled {
   cursor: not-allowed;
 }
 
-/* Cinnabar pill with a small coin icon (white text on cinnabar is about 6.6:1). */
+/* Cast_Button: the most prominent element on the page. A cinnabar #a8322a
+   pill with a faint top sheen, a fine noise texture, a cinnabar glow and a
+   coin-heads icon. Rice-paper text on cinnabar is about 4.8:1 (and the
+   bold 1.45rem label counts as large text). */
 .cast-button {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  min-width: 9rem;
+  gap: 0.6rem;
+  min-width: 11rem;
+  min-height: 3.25rem;
   justify-content: center;
-  padding: 0.55rem 1.75rem;
+  padding: 0.6rem 2.1rem;
   font-family: var(--font-heading);
-  font-size: 1.3rem;
+  font-size: 1.45rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #fff;
-  border: 1px solid var(--cinnabar-dark);
+  letter-spacing: 0.1em;
+  color: var(--rice-paper);
+  text-shadow: 0 1px 1px rgba(40, 10, 8, 0.45);
+  border: 1px solid #6e1c16;
   border-radius: 999px;
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(255, 210, 160, 0.3), transparent 60%),
-    linear-gradient(180deg, #b93a30, var(--cinnabar) 55%, var(--cinnabar-dark));
-  box-shadow: 0 3px 10px rgba(74, 29, 29, 0.45), inset 0 1px 0 rgba(255, 220, 190, 0.35);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.15 0 0 0 0 0.04 0 0 0 0 0.03 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, rgba(255, 220, 190, 0.1), transparent 45%),
+    linear-gradient(180deg, var(--cinnabar) 0%, #9a2d26 60%, #7e231d 100%);
+  box-shadow:
+    inset 0 0 0 2px rgba(233, 219, 181, 0.18),
+    inset 0 1px 0 rgba(255, 220, 190, 0.3),
+    0 4px 14px rgba(13, 11, 11, 0.55),
+    0 0 26px rgba(168, 50, 42, 0.55);
   transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
 }
 
 .cast-button:hover:not(:disabled) {
-  filter: brightness(1.08);
-  box-shadow: 0 4px 16px rgba(168, 50, 42, 0.55), inset 0 1px 0 rgba(255, 220, 190, 0.35);
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 0 0 2px rgba(233, 219, 181, 0.25),
+    inset 0 1px 0 rgba(255, 220, 190, 0.35),
+    0 5px 18px rgba(13, 11, 11, 0.6),
+    0 0 36px rgba(168, 50, 42, 0.75);
 }
 
 .cast-button:active:not(:disabled) {
@@ -411,33 +486,43 @@ button:disabled {
   outline-offset: 3px;
 }
 
-/* Disabled: muted, still readable (#fff on #7d5550 is about 6:1). */
+/* Disabled: flat, desaturated, no glow; text stays readable
+   (rice paper on #6b4a44 is about 5.6:1). */
 .cast-button:disabled {
-  color: #fff;
-  background: #7d5550;
-  border-color: #6a4540;
+  color: var(--rice-paper);
+  text-shadow: none;
+  background: #6b4a44;
+  border-color: #4f3530;
   box-shadow: none;
+}
+
+.cast-button:disabled .cast-button__coin {
+  filter: grayscale(1) brightness(0.8);
+  opacity: 0.6;
 }
 
 .cast-button__coin {
   flex: none;
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.4em;
+  height: 1.4em;
+  border-radius: 50%;
+  filter: drop-shadow(0 1px 1px rgba(40, 10, 8, 0.6));
 }
 
+/* New_Question_Button: secondary, outlined, no fill. */
 .new-question-button {
   font-family: var(--font-heading);
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 700;
   color: var(--ink);
-  border: 1px solid var(--ink-soft);
+  border: 1.5px solid var(--amber);
   border-radius: 999px;
-  background: rgba(255, 250, 235, 0.6);
+  background: transparent;
   transition: background-color 150ms ease;
 }
 
 .new-question-button:hover {
-  background: rgba(255, 250, 235, 0.95);
+  background: rgba(192, 138, 87, 0.18);
 }
 
 .cast-hint {
@@ -448,105 +533,7 @@ button:disabled {
   color: var(--ink-soft);
 }
 
-/* ---------- Candle and coins ---------- */
-
-.altar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 1rem 2.5rem;
-  margin: 1.5rem 0;
-}
-
-.candle {
-  position: relative;
-  flex: none;
-  width: 4.5rem;
-  height: 9rem;
-  pointer-events: none;
-}
-
-.candle__glow {
-  position: absolute;
-  left: 50%;
-  top: 0.5rem;
-  width: 9rem;
-  height: 9rem;
-  margin-left: -4.5rem;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(192, 138, 87, 0.55) 0%, rgba(192, 138, 87, 0.18) 40%, transparent 70%);
-  animation: glow-idle 4s ease-in-out infinite;
-}
-
-.candle__flame {
-  position: absolute;
-  left: 50%;
-  top: 0.9rem;
-  width: 1.1rem;
-  height: 2.4rem;
-  margin-left: -0.55rem;
-  border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
-  background: radial-gradient(ellipse at 50% 75%, #fff4d6 0%, #ffd27a 30%, #e88a2f 65%, rgba(168, 50, 42, 0.2) 100%);
-  box-shadow: 0 0 18px 6px rgba(255, 190, 110, 0.45);
-  transform-origin: 50% 100%;
-  animation: flame-idle 3.2s ease-in-out infinite;
-}
-
-.candle__flame-core {
-  position: absolute;
-  left: 50%;
-  bottom: 0.2rem;
-  width: 0.4rem;
-  height: 0.8rem;
-  margin-left: -0.2rem;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(120, 150, 200, 0.7), transparent 75%);
-}
-
-.candle__wick {
-  position: absolute;
-  left: 50%;
-  top: 3.15rem;
-  width: 2px;
-  height: 0.45rem;
-  margin-left: -1px;
-  background: #2a2220;
-}
-
-.candle__body {
-  position: absolute;
-  left: 50%;
-  top: 3.55rem;
-  width: 2.2rem;
-  height: 4.4rem;
-  margin-left: -1.1rem;
-  border-radius: 0.5rem 0.5rem 0.15rem 0.15rem / 0.35rem 0.35rem 0.15rem 0.15rem;
-  background:
-    radial-gradient(ellipse 60% 18% at 50% 6%, rgba(255, 230, 190, 0.85), transparent 80%),
-    linear-gradient(90deg, #7a2a22, #b8473a 35%, #c8594a 50%, #9a3a2f 75%, #5e2019);
-}
-
-.candle__dish {
-  position: absolute;
-  left: 50%;
-  bottom: 0.4rem;
-  width: 4.2rem;
-  height: 0.9rem;
-  margin-left: -2.1rem;
-  border-radius: 50%;
-  background: linear-gradient(180deg, #8a6a3e, #3a2a1c);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
-}
-
-/* Stronger flicker while a cast is starting (class set by src/animations.js). */
-.candle.is-flickering .candle__flame {
-  animation: flame-flicker 750ms ease-in-out infinite;
-}
-
-.candle.is-flickering .candle__glow {
-  animation: glow-flicker 750ms ease-in-out infinite;
-}
+/* ---------- Coin tray (inside the casting card) ---------- */
 
 .coin-tray {
   display: flex;
@@ -554,6 +541,7 @@ button:disabled {
   align-items: center;
   gap: 0.5rem;
   min-width: 0;
+  margin: 0.75rem 0 0;
 }
 
 .coin-tray__coins {
@@ -561,47 +549,40 @@ button:disabled {
   gap: 0.9rem;
   padding: 0.6rem 1rem;
   border-radius: 999px;
-  background: radial-gradient(ellipse at 50% 60%, rgba(74, 29, 29, 0.7), rgba(13, 11, 11, 0) 75%);
+  background: radial-gradient(closest-side at 50% 60%, rgba(74, 29, 29, 0.55), rgba(74, 29, 29, 0) 100%);
 }
 
+/* Coins use assets/coin-heads.webp (golden bronze, cloud scrolls) and
+   assets/coin-tails.webp (green patina, crescent and dots). */
 .coin {
   position: relative;
-  width: 3.25rem;
-  height: 3.25rem;
+  width: 3.5rem;
+  height: 3.5rem;
   border-radius: 50%;
-  /* Resting look before any toss: a dim, faceless bronze disc with a hole. */
-  background: radial-gradient(circle at 38% 32%, #6e5638, #3a2c1d 75%);
-  -webkit-mask: radial-gradient(circle, transparent 0 0.4rem, #000 0.42rem);
-  mask: radial-gradient(circle, transparent 0 0.4rem, #000 0.42rem);
-  opacity: 0.6;
   filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
-}
-
-.coin[data-face="heads"],
-.coin[data-face="tails"],
-.coin.is-falling,
-.coin.is-landed {
-  background: none;
-  -webkit-mask: none;
-  mask: none;
-  opacity: 1;
 }
 
 .coin__face {
   position: absolute;
   inset: 0;
   display: none;
-}
-
-.coin__face svg {
-  display: block;
   width: 100%;
   height: 100%;
+  max-width: none;
 }
 
+/* Heads shows for data-face="heads" and, as a neutral coin, whenever no face
+   has been set (resting, or mid-fall before landing). */
+.coin:not([data-face="heads"]):not([data-face="tails"]) .coin__face--heads,
 .coin[data-face="heads"] .coin__face--heads,
 .coin[data-face="tails"] .coin__face--tails {
   display: block;
+}
+
+/* Resting before any toss: a dim, desaturated coin. */
+.coin:not([data-face="heads"]):not([data-face="tails"]):not(.is-falling) .coin__face--heads {
+  filter: grayscale(0.7) brightness(0.55);
+  opacity: 0.75;
 }
 
 .coin.is-falling {
@@ -618,7 +599,7 @@ button:disabled {
   margin: 0;
   text-align: center;
   font-size: 0.9rem;
-  color: var(--amber);
+  color: var(--ink-soft);
 }
 
 /* ---------- Casting card and hexagram drawing ---------- */
@@ -810,12 +791,24 @@ button:disabled {
   color: var(--ink);
 }
 
-.hexagram-title .king-wen,
-.hexagram-title .pinyin {
+.hexagram-title .king-wen {
   font-family: var(--font-heading);
 }
 
-/* Large decorative Chinese name (cinnabar on rice paper is about 4.8:1). */
+/* No letter-spacing, small caps or text-transform here: tone marks must stay
+   on their vowels. Syllables never break mid-word. */
+.hexagram-title .pinyin {
+  font-family: var(--font-pinyin);
+  font-weight: 500;
+  font-size: 0.95em;
+  letter-spacing: normal;
+  text-transform: none;
+  font-variant: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+/* Large decorative Chinese name (--cinnabar-dark on the paper is about 4.6:1). */
 .hexagram-title .chinese-name {
   display: block;
   margin: 0.2rem 0;
@@ -957,18 +950,6 @@ svg {
     padding: 1.5rem 1.1rem;
   }
 
-  .scenery__lattice {
-    opacity: 0.35;
-  }
-
-  .scenery__plum {
-    opacity: 0.45;
-  }
-
-  .altar {
-    gap: 0.75rem 1.5rem;
-  }
-
   .coin-tray__coins {
     gap: 0.6rem;
     padding: 0.5rem 0.6rem;
@@ -1010,9 +991,10 @@ svg {
   75% { opacity: 0.8; transform: scale(0.97); }
 }
 
-@keyframes lantern-sway {
-  0%, 100% { transform: rotate(-1.5deg); }
-  50% { transform: rotate(1.5deg); }
+@keyframes warm-flash {
+  0% { opacity: 0; }
+  25% { opacity: 1; }
+  100% { opacity: 0; }
 }
 
 /* Falls with ease-in and a spin, lands, then makes one small bounce. */
@@ -1030,9 +1012,10 @@ svg {
 }
 
 /* ---------- Reduced motion (Requirement 13.1) ----------
-   Turns off every decorative animation and transition: the lantern sway,
-   the idle and cast flicker, the coin fall and the line reveal. Coins and
-   lines simply appear in their final state. */
+   Turns off every decorative animation and transition: the idle and cast
+   candle flicker, the warm cast flash, the coin fall and the line reveal.
+   The candle glow stays as a static light. Coins and lines simply appear in
+   their final state. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1042,7 +1025,10 @@ svg {
     scroll-behavior: auto !important;
   }
 
-  .scenery__lantern,
+  .scene__warmth {
+    opacity: 0 !important;
+  }
+
   .candle__flame,
   .candle__glow,
   .coin.is-falling,
