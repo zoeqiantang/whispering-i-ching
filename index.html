@@ -19,6 +19,13 @@
         <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="noise"/>
         <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G"/>
       </filter>
+      <!-- Curtain drift: a slow, low-frequency ripple for the curtain cut-out. -->
+      <filter id="curtain-wave" x="-4%" y="-2%" width="108%" height="104%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.006 0.018" numOctaves="2" seed="3" result="noise">
+          <animate attributeName="baseFrequency" values="0.006 0.018;0.008 0.022;0.006 0.018" dur="8s" repeatCount="indefinite"/>
+        </feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
     </defs>
   </svg>
 
@@ -27,6 +34,8 @@
        flash. Hidden from assistive technology and never clickable. -->
   <div class="scene" aria-hidden="true">
     <div class="scene__frame">
+      <!-- Cut-out of the painted sheer curtain, gently rippled in place. -->
+      <div class="curtain-drift"></div>
       <div id="candle" class="candle">
         <!-- Dark patch that hides the painted flame's edges if the moving
              copy above uncovers them. -->
