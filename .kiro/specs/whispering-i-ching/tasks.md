@@ -187,13 +187,13 @@ All file references use relative paths so the App runs from a GitHub Pages proje
     - Seal_Stamps appear only on changing lines, the relating block shows all required fields, and the no-change note appears when `relating` is null
     - _Requirements: 5.2, 5.6, 5.7, 11.1, 11.2_
 
-- [ ] 8. Implement the one-question rule and the Meng quote
-  - [~] 8.1 Add the New_Question_Button to `index.html` and the reset logic to `src/main.js`
+- [x] 8. Implement the one-question rule and the Meng quote
+  - [x] 8.1 Add the New_Question_Button to `index.html` and the reset logic to `src/main.js`
     - Show "Ask a new question" only in the `result` state, and provide no recast control
     - On click, clear the question, the lines, and the Result_View, make the input editable again, end the Casting_Session, and return to `awaiting`
     - _Requirements: 10.4, 10.6_
 
-  - [~] 8.2 Add the Meng quote block to `src/result-view.js`
+  - [x] 8.2 Add the Meng quote block to `src/result-view.js`
     - Show `mengQuote`, `mengQuoteRendering` (the Placeholder_Text when `mengQuoteIsPlaceholder` is true), and a short plain-English explanation that asking the same question again dulls the answer
     - _Requirements: 10.5, 10.8_
 

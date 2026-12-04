@@ -3,7 +3,7 @@
 // machine for one Casting_Session. All dynamic text is set with textContent.
 //
 // States: loading -> error | awaiting; awaiting <-> ready; ready -> casting;
-// casting -> casting | result.
+// casting -> casting | result; result -> awaiting (New_Question_Button).
 
 import { castLine } from './caster.js';
 import { appendLine, linesToKingWen, relatingLines } from './hexagram-mapper.js';
@@ -27,7 +27,7 @@ function requireElement(root, id) {
  * @param {Document|Element} [options.root] Element that contains the app's elements. Defaults to document.
  * @param {() => number} [options.randomSource] Random source in [0, 1). Defaults to Math.random.
  * @param {() => Promise<object>} [options.loadData] Returns the validated dataset. Defaults to loadHexagrams.
- * @returns {{ ready: Promise<void>, getState: () => object, cast: () => boolean }}
+ * @returns {{ ready: Promise<void>, getState: () => object, cast: () => boolean, reset: () => boolean }}
  */
 export function initApp({
   root = document,
@@ -38,6 +38,7 @@ export function initApp({
     error: requireElement(root, 'error-area'),
     question: requireElement(root, 'question-input'),
     cast: requireElement(root, 'cast-button'),
+    newQuestion: requireElement(root, 'new-question-button'),
     progress: requireElement(root, 'progress'),
     hexagram: requireElement(root, 'hexagram-area'),
     result: requireElement(root, 'result-area'),
@@ -55,6 +56,10 @@ export function initApp({
       (state.status === 'ready' || state.status === 'casting') &&
       state.lines.length < LINE_COUNT;
     els.cast.disabled = !castable;
+    // In the result state the Cast_Button is hidden so no recast is possible;
+    // the only way forward is the New_Question_Button.
+    els.cast.hidden = state.status === 'result';
+    els.newQuestion.hidden = state.status !== 'result';
     els.question.readOnly = state.lines.length > 0 || state.status === 'error';
     els.progress.textContent =
       state.status === 'loading'
@@ -106,7 +111,28 @@ export function initApp({
       question: state.question,
       primary: { ...entry, lines: state.lines },
       relating,
+      meng: {
+        quote: state.data.mengQuote,
+        rendering: state.data.mengQuoteRendering,
+        isPlaceholder: state.data.mengQuoteIsPlaceholder,
+      },
     });
+  }
+
+  // Ends the Casting_Session and returns to `awaiting` with an empty question.
+  // Returns true if a reset happened (only allowed from the result state).
+  function reset() {
+    if (state.status !== 'result') return false;
+    state.lines = [];
+    state.question = '';
+    els.question.value = '';
+    els.result.replaceChildren();
+    els.result.hidden = true;
+    drawHexagram(els.hexagram, []);
+    state.status = 'awaiting';
+    render();
+    els.question.focus();
+    return true;
   }
 
   // Performs exactly one cast. Returns true if a line was added.
@@ -135,6 +161,7 @@ export function initApp({
       showError(`Something went wrong while casting: ${err.message}`);
     }
   });
+  els.newQuestion.addEventListener('click', reset);
 
   els.error.hidden = true;
   els.result.hidden = true;
@@ -161,6 +188,7 @@ export function initApp({
   return {
     ready,
     cast,
+    reset,
     getState: () => ({
       status: state.status,
       question: state.question,

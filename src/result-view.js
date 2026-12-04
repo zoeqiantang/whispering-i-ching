@@ -129,12 +129,39 @@ function renderHexagramBlock(entry, { className, label }) {
   return block;
 }
 
+export const MENG_EXPLANATION =
+  'This line comes from the Judgment of Hexagram 4 (Meng). It means that the ' +
+  'first sincere asking is answered, but asking the same question again and ' +
+  'again dulls the answer. Sit with this reading before you ask anything new.';
+
+// Meng quote block for the one-question-one-cast rule.
+// meng: { quote, rendering, isPlaceholder }. The rendering falls back to the
+// Placeholder_Text when it is flagged as a placeholder or missing.
+export function renderMengBlock(meng) {
+  const block = el('aside', 'meng-block');
+  block.setAttribute('aria-label', 'One question, one cast');
+  block.append(el('h3', null, 'One question, one cast'));
+
+  const quote = el('blockquote', 'meng-quote');
+  const chinese = el('p', 'meng-quote__chinese', meng.quote ?? '');
+  chinese.lang = 'zh-Hant';
+  const renderingText =
+    meng.isPlaceholder || !meng.rendering ? PLACEHOLDER_TEXT : meng.rendering;
+  const rendering = el('p', 'meng-quote__rendering', renderingText);
+  quote.append(chinese, rendering);
+
+  block.append(quote, el('p', 'meng-explanation', MENG_EXPLANATION));
+  return block;
+}
+
 // Renders the result for a completed cast.
 // primary: a hexagram data entry (see data/hexagrams.json), optionally with
 // `lines` (the cast Line objects); falls back to the entry's `pattern`.
 // relating: a hexagram data entry plus `lines`, or null/undefined when no
 // line is changing.
-export function renderResult(container, { question, primary, relating = null }) {
+// meng: optional { quote, rendering, isPlaceholder }; when omitted, no Meng
+// block is rendered.
+export function renderResult(container, { question, primary, relating = null, meng = null }) {
   container.replaceChildren();
 
   const questionBlock = el('div', 'result-question');
@@ -160,6 +187,9 @@ export function renderResult(container, { question, primary, relating = null }) 
   container.append(questionBlock, hexagrams);
   if (!relating) {
     container.append(el('p', 'no-changing-note', NO_CHANGING_NOTE));
+  }
+  if (meng) {
+    container.append(renderMengBlock(meng));
   }
   container.hidden = false;
   return container;
