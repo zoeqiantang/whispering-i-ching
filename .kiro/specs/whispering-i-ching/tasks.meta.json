@@ -935,6 +935,49 @@
         "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
         "timestamp": 1796397363784
       }
+    ],
+    "21.1 Create steering docs in `.kiro/steering/`": [
+      {
+        "executionId": "d9f219e9-2ff0-451b-a181-d35397e4cc5c",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796397373586
+      },
+      {
+        "executionId": "d9f219e9-2ff0-451b-a181-d35397e4cc5c",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796397499765
+      }
+    ],
+    "21.2 Create two agent hooks in `.kiro/hooks/`": [
+      {
+        "executionId": "d9f219e9-2ff0-451b-a181-d35397e4cc5c",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796397374102
+      },
+      {
+        "executionId": "d9f219e9-2ff0-451b-a181-d35397e4cc5c",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796397500142
+      }
+    ],
+    "21.3 Run `npm test` and confirm it passes": [
+      {
+        "executionId": "d9f219e9-2ff0-451b-a181-d35397e4cc5c",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796397507207
+      },
+      {
+        "executionId": "d9f219e9-2ff0-451b-a181-d35397e4cc5c",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796397569984
+      }
+    ],
+    "21. Add Kiro steering and hooks": [
+      {
+        "executionId": "d9f219e9-2ff0-451b-a181-d35397e4cc5c",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796397570150
+      }
     ]
   }
 }

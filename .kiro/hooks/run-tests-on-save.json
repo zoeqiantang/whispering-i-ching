@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run tests on save",
+      "description": "Runs the Vitest suite once (npm test) after a JavaScript file under src/ or data/hexagrams.json is saved or edited. A non-zero exit sends the failure output to the agent, which should report pass/fail with the failing test names and must not modify files unless asked. Run npm test directly, without pipes or redirection.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|[\\\\/])(src[\\\\/].*\\.js|data[\\\\/]hexagrams\\.json)$",
+      "action": { "type": "command", "command": "npm test" },
+      "timeout": 180
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Validate hexagram data",
+      "description": "Runs scripts/validate-data.mjs (npm run validate:data) after data/hexagrams.json is saved or edited. It checks 64 entries, unique King Wen numbers 1-64, patterns that map to their King Wen number, non-empty required fields, exactly one {{question}} per reflectionTemplate, and boolean placeholder flags. A non-zero exit sends the problem list to the agent, which should report it and never fill in Judgment text from memory to fix it.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|[\\\\/])data[\\\\/]hexagrams\\.json$",
+      "action": { "type": "command", "command": "npm run validate:data" },
+      "timeout": 60
+    }
+  ]
+}

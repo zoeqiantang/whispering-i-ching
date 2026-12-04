@@ -428,20 +428,20 @@ All file references use relative paths so the App runs from a GitHub Pages proje
 - [ ] 20. Final checkpoint
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 21. Add Kiro steering and hooks
+- [x] 21. Add Kiro steering and hooks
   - Runs after checkpoint 16 and before task 18 (see the Task Dependency Graph)
-  - [ ] 21.1 Create steering docs in `.kiro/steering/`
+  - [x] 21.1 Create steering docs in `.kiro/steering/`
     - `product.md`: the App is a reflection tool, not a prediction tool; copy uses only questions and invitations, never prophecy; Judgment text comes only from Legge's 1882 translation and is never written from memory; one question, one cast; English UI with Traditional Chinese characters
     - `tech.md`: purely static, no backend, no API key; native ES modules; pure logic separated from DOM code; property-based testing requirements (fast-check with Vitest, at least 100 runs, exhaustive 64-pattern enumeration); `prefers-reduced-motion` support; relative paths only, for GitHub Pages project subpaths
     - `structure.md`: the directory structure and the responsibility of each file
     - _Requirements: 6.1, 8.2, 9.1, 9.5, 10.4, 11.8, 13.1, 16.1, 16.2_
 
-  - [ ] 21.2 Create two agent hooks in `.kiro/hooks/`
+  - [x] 21.2 Create two agent hooks in `.kiro/hooks/`
     - One hook runs `npm test` when a `.js` file under `src/` or `data/hexagrams.json` is saved
     - One hook validates the structure of the 64 entries when `data/hexagrams.json` is saved
     - _Requirements: 6.7, 7.3_
 
-  - [ ] 21.3 Run `npm test` and confirm it passes
+  - [x] 21.3 Run `npm test` and confirm it passes
     - _Requirements: 6.7_
 
 ## Notes

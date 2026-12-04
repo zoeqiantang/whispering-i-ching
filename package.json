@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "test": "vitest run",
+    "validate:data": "node scripts/validate-data.mjs",
     "preview": "npx serve ."
   },
   "license": "MIT",
