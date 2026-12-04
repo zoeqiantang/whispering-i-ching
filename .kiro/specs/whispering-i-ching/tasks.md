@@ -349,7 +349,7 @@ All file references use relative paths so the App runs from a GitHub Pages proje
     - Keep the fall animation, the coin faces, and the 2000 ms limit; show no shadow animation under `prefers-reduced-motion`
     - _Requirements: 12.1, 12.4, 12.7, 13.1_
 
-  - [ ] 15.12 Restyle the annotation icon as a cinnabar seal in `src/annotations.js` and `styles/main.css`
+  - [x] 15.12 Restyle the annotation icon as a cinnabar seal in `src/annotations.js` and `styles/main.css`
     - Replace the round "i" icon with a small square cinnabar seal containing a rice-paper lowercase serif "i", matching the style of the 變 Seal_Stamp
     - Keep accessibility: an English `aria-label` such as "Explain: old yin", and the existing hover, click, tap, and keyboard behaviour
     - _Requirements: 11.4, 11.5, 11.6, 11.7, 12.1_

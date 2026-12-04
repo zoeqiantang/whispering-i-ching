@@ -1,4 +1,4 @@
-// Term annotations (DOM). Each annotation is a focusable info button with an
+// Term annotations (DOM). Each annotation is a focusable seal-styled button with an
 // English explanation popover. All text is set with textContent.
 //
 // Opening and closing rules (Requirements 11.5, 11.6, 11.7):
@@ -13,7 +13,7 @@
 // Document listeners are added only while a popover is open and removed when
 // it closes, so closed annotations hold no global listeners.
 
-// Accessible names for the annotated terms (used in "About <term>").
+// Accessible names for the annotated terms (used in "Explain: <term>").
 export const TERM_LABELS = Object.freeze({
   line: 'line (yao)',
   oldYin: 'old yin',
@@ -104,8 +104,15 @@ export function attachAnnotation(element, term, explanation) {
   const button = doc.createElement('button');
   button.type = 'button';
   button.className = 'annotation__button';
-  button.textContent = 'i';
-  button.setAttribute('aria-label', `About ${term}`);
+  // Visible icon: a small cinnabar seal with a lowercase serif "i", styled to
+  // match the 變 Seal_Stamp. The glyph is decorative; the button's
+  // aria-label carries the accessible English name.
+  const seal = doc.createElement('span');
+  seal.className = 'annotation__seal';
+  seal.setAttribute('aria-hidden', 'true');
+  seal.textContent = 'i';
+  button.append(seal);
+  button.setAttribute('aria-label', `Explain: ${term.toLowerCase()}`);
   button.setAttribute('aria-describedby', id);
   button.setAttribute('aria-expanded', 'false');
   button.setAttribute('aria-controls', id);

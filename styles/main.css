@@ -929,34 +929,85 @@ blockquote {
   vertical-align: middle;
 }
 
-/* The visible circle stays small next to the term; ::before extends the tap
-   area to about 44px without changing the inline layout. */
+/* The button is a small square that holds the seal; ::before extends the tap
+   area to about 44px without changing the inline layout. The button's font
+   size is fixed so the seal looks the same next to small uppercase labels
+   and body text. */
 .annotation__button {
   position: relative;
-  width: 1.4rem;
-  height: 1.4rem;
+  display: inline-block;
+  width: 1.2em;
+  height: 1.2em;
   min-height: 0;
   padding: 0;
-  border: 1px solid var(--ink-soft);
-  border-radius: 50%;
-  background: rgba(255, 252, 240, 0.9);
-  color: var(--ink);
-  font-family: var(--font-heading);
-  font-size: 0.85rem;
-  font-style: italic;
-  font-weight: 700;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  font-size: 1rem;
   line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  vertical-align: middle;
+  cursor: pointer;
 }
 
 .annotation__button::before {
   content: "";
   position: absolute;
-  inset: -0.75rem;
+  top: 50%;
+  left: 50%;
+  width: 2.75rem;
+  height: 2.75rem;
+  transform: translate(-50%, -50%);
 }
 
+/* Annotation seal: a cinnabar square with a fine rice-paper inner border and
+   a slight tilt, like the 變 Seal_Stamp, holding a lowercase serif "i".
+   Rice paper on --cinnabar is about 4.8:1. */
+.annotation__seal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--cinnabar);
+  box-shadow:
+    inset 0 0 0 2px var(--cinnabar),
+    inset 0 0 0 3px rgba(233, 219, 181, 0.85),
+    0 1px 1px rgba(40, 10, 8, 0.35);
+  color: var(--rice-paper);
+  font-family: var(--font-heading);
+  font-size: 0.95em;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1;
+  transform: rotate(-3deg);
+  transition: background-color 150ms ease;
+  pointer-events: none;
+}
+
+.annotation__button:hover .annotation__seal,
+.annotation--open .annotation__seal {
+  background: #93291f;
+  box-shadow:
+    inset 0 0 0 2px #93291f,
+    inset 0 0 0 3px rgba(233, 219, 181, 0.95),
+    0 1px 1px rgba(40, 10, 8, 0.35);
+}
+
+/* Keyboard focus: a cinnabar ring with an amber halo, visible on both the
+   paper card and the dark page. */
 .annotation__button:focus-visible {
-  outline: 2px solid var(--cinnabar);
+  outline: 2px solid var(--cinnabar-dark);
   outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--amber);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .annotation__seal {
+    transition: none;
+  }
 }
 
 .annotation__popover {

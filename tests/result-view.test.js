@@ -106,23 +106,29 @@ describe('Term annotations in the UI', () => {
       b.getAttribute('aria-label')
     );
     expect(labels).toEqual([
-      'About line (yao)',
-      'About old yin',
-      'About old yang',
-      'About changing line',
-      'About relating hexagram',
+      'Explain: line (yao)',
+      'Explain: old yin',
+      'Explain: old yang',
+      'Explain: changing line',
+      'Explain: relating hexagram',
     ]);
+    // Each button shows a decorative seal "i"; the name comes from aria-label.
+    root.querySelectorAll('.annotation__button').forEach((b) => {
+      const seal = b.querySelector('.annotation__seal');
+      expect(seal.textContent).toBe('i');
+      expect(seal.getAttribute('aria-hidden')).toBe('true');
+    });
   });
 
   it('annotates the Relating hexagram label, or the no-changing note', () => {
     const container = document.createElement('div');
     renderResult(container, { question: 'q', primary, relating: data.hexagrams[1] });
     const relatingButton = container.querySelector('.result-relating .hexagram-role .annotation__button');
-    expect(relatingButton.getAttribute('aria-label')).toBe('About relating hexagram');
+    expect(relatingButton.getAttribute('aria-label')).toBe('Explain: relating hexagram');
 
     renderResult(container, { question: 'q', primary, relating: null });
     const noteButton = container.querySelector('.no-changing-note .annotation__button');
-    expect(noteButton.getAttribute('aria-label')).toBe('About changing line');
+    expect(noteButton.getAttribute('aria-label')).toBe('Explain: changing line');
   });
 
   it('closes an open annotation when the result is re-rendered or cleared', async () => {
