@@ -384,7 +384,7 @@ All file references use relative paths so the App runs from a GitHub Pages proje
     - Turn the glow animation off under `prefers-reduced-motion: reduce`
     - _Requirements: 12.1, 13.1_
 
-  - [-] 15.17 Add incense smoke in `index.html` and `styles/main.css`
+  - [x] 15.17 Add incense smoke in `index.html` and `styles/main.css`
     - Add 2–3 thin, semi-transparent grey-white smoke wisps above the painted incense burner, drawn in CSS or inline SVG (no new image files)
     - The wisps slowly rise, drift sideways, and fade, looping
     - Hide the smoke when the incense burner is cropped out of the visible background
