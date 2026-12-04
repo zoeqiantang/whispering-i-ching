@@ -82,7 +82,14 @@ export function createSealStamp() {
 // uses column-reverse so a partial cast grows from the bottom up.
 // Accepts Line objects ({ polarity, changing, ... }) or 'yin'/'yang' strings.
 // Each changing line gets a Seal_Stamp.
-export function drawHexagram(container, lines = []) {
+// options.placeholders: when true, adds 6 − n faint empty slots
+// (`hexagram-line--empty`, aria-hidden) above the cast lines, so only the
+// lines already cast are drawn. When the option is omitted, the container's
+// `data-placeholders="true"` attribute turns it on (used by the casting area).
+export function drawHexagram(container, lines = [], options = {}) {
+  const placeholders =
+    options.placeholders ??
+    Boolean(container.dataset && container.dataset.placeholders === 'true');
   container.replaceChildren();
   const figure = el('div', 'hexagram');
   figure.setAttribute('role', 'img');
@@ -112,6 +119,15 @@ export function drawHexagram(container, lines = []) {
     );
   });
 
+  if (placeholders) {
+    for (let position = labels.length + 1; position <= 6; position += 1) {
+      const slot = el('div', 'hexagram-line hexagram-line--empty');
+      slot.dataset.position = String(position);
+      slot.setAttribute('aria-hidden', 'true');
+      figure.append(slot);
+    }
+  }
+
   figure.setAttribute(
     'aria-label',
     labels.length
@@ -132,10 +148,12 @@ function renderHexagramBlock(entry, { className, label, term, annotations }) {
   block.append(role);
 
   const heading = el('h2', 'hexagram-title');
+  const chineseName = el('span', 'chinese-name zh', entry.chineseName);
+  chineseName.lang = 'zh-Hant';
   heading.append(
     el('span', 'king-wen', `Hexagram ${entry.kingWen}`),
     document.createTextNode(' '),
-    el('span', 'chinese-name', entry.chineseName),
+    chineseName,
     document.createTextNode(' '),
     el('span', 'pinyin', entry.pinyin)
   );

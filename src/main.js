@@ -8,10 +8,11 @@
 import { castLine } from './caster.js';
 import { appendLine, linesToKingWen, relatingLines } from './hexagram-mapper.js';
 import { loadHexagrams } from './data-loader.js';
-import { canCast, clampQuestion } from './question-rules.js';
+import { canCast, clampQuestion, MAX_QUESTION_LENGTH } from './question-rules.js';
 import { drawHexagram, renderResult, clearResult } from './result-view.js';
 import { annotateTerms } from './annotations.js';
 import { buildReflection } from './interpretation.js';
+import { playCast, prefersReducedMotion } from './animations.js';
 
 const LINE_COUNT = 6;
 
@@ -33,12 +34,18 @@ function requireElement(root, id) {
  * @param {Document|Element} [options.root] Element that contains the app's elements. Defaults to document.
  * @param {() => number} [options.randomSource] Random source in [0, 1). Defaults to Math.random.
  * @param {() => Promise<object>} [options.loadData] Returns the validated dataset. Defaults to loadHexagrams.
- * @returns {{ ready: Promise<void>, getState: () => object, cast: () => boolean, reset: () => boolean }}
+ * @param {(opts: object) => Promise<void>} [options.animate] Plays one Coin_Toss animation. Defaults to playCast.
+ * @param {boolean} [options.reducedMotion] Forces Reduced_Motion_Mode on or off. When omitted,
+ *   prefersReducedMotion() is checked at each cast.
+ * @returns {{ ready: Promise<void>, getState: () => object, cast: () => boolean, reset: () => boolean,
+ *   whenResult: () => Promise<void>, whenIdle: () => Promise<void> }}
  */
 export function initApp({
   root = document,
   randomSource = Math.random,
   loadData = loadHexagrams,
+  animate = playCast,
+  reducedMotion,
 } = {}) {
   const els = {
     error: requireElement(root, 'error-area'),
@@ -48,6 +55,10 @@ export function initApp({
     progress: requireElement(root, 'progress'),
     hexagram: requireElement(root, 'hexagram-area'),
     result: requireElement(root, 'result-area'),
+    // Optional decorative/helper elements: skipped when absent.
+    count: root.querySelector('#question-count'),
+    coins: Array.from(root.querySelectorAll('#coin-tray .coin')),
+    coinResult: root.querySelector('#coin-result'),
   };
 
   const state = {
@@ -59,12 +70,22 @@ export function initApp({
     session: 0,
     // Promise for the result rendering of the current session (or null).
     pendingResult: null,
+    // True while a Coin_Toss animation is playing; Cast stays disabled.
+    animating: false,
+    // Promise for the animation of the latest cast (or null).
+    pendingAnimation: null,
   };
 
-  function render() {
-    const castable =
+  function canCastNow() {
+    return (
       (state.status === 'ready' || state.status === 'casting') &&
-      state.lines.length < LINE_COUNT;
+      !state.animating &&
+      state.lines.length < LINE_COUNT
+    );
+  }
+
+  function render() {
+    const castable = canCastNow();
     els.cast.disabled = !castable;
     // In the result state the Cast_Button is hidden so no recast is possible;
     // the only way forward is the New_Question_Button.
@@ -75,6 +96,18 @@ export function initApp({
       state.status === 'loading'
         ? 'Loading hexagram data…'
         : `${state.lines.length} of ${LINE_COUNT} lines cast`;
+    if (els.count) {
+      els.count.textContent = `${els.question.value.length} / ${MAX_QUESTION_LENGTH}`;
+    }
+  }
+
+  function clearCoins() {
+    els.coins.forEach((coin) => {
+      coin.setAttribute('data-face', '');
+      coin.classList.remove('is-falling', 'is-landed');
+      coin.style.removeProperty('--coin-delay');
+    });
+    if (els.coinResult) els.coinResult.textContent = '';
   }
 
   function showError(message) {
@@ -152,9 +185,12 @@ export function initApp({
     if (state.status !== 'result') return false;
     state.session += 1;
     state.pendingResult = null;
+    state.pendingAnimation = null;
+    state.animating = false;
     state.lines = [];
     state.question = '';
     els.question.value = '';
+    clearCoins();
     clearResult(els.result);
     drawHexagram(els.hexagram, []);
     state.status = 'awaiting';
@@ -163,22 +199,56 @@ export function initApp({
     return true;
   }
 
-  // Performs exactly one cast. Returns true if a line was added.
-  function cast() {
-    const allowed =
-      (state.status === 'ready' || state.status === 'casting') &&
-      state.lines.length < LINE_COUNT;
-    if (!allowed) return false;
+  // Plays the animation for the newest line. The cast value is already in
+  // state; the animator only receives a copy of the coins, so it cannot change
+  // the result. A failing animation never blocks casting.
+  async function animateLine(line, position) {
+    const lineElement = els.hexagram.querySelector(
+      `.hexagram-line[data-position="${position}"]:not(.hexagram-line--empty)`
+    );
+    const reduced =
+      typeof reducedMotion === 'boolean' ? reducedMotion : prefersReducedMotion();
+    // Keep the new line invisible until the reveal starts (normal mode only).
+    if (lineElement && !reduced) lineElement.style.opacity = '0';
+    try {
+      await animate({ coins: [...line.coins], lineElement, reducedMotion: reduced, root });
+    } catch {
+      // Fall through and show the line without animation.
+    }
+    if (lineElement) lineElement.style.opacity = '';
+  }
 
-    state.lines = appendLine(state.lines, castLine(randomSource));
+  // Performs exactly one cast. Returns true if a line was added. Clicks while
+  // an animation is playing are ignored.
+  function cast() {
+    if (!canCastNow()) return false;
+
+    // Compute and store the result before any animation starts.
+    const line = castLine(randomSource);
+    state.lines = appendLine(state.lines, line);
     state.status = 'casting';
+    state.animating = true;
     drawHexagram(els.hexagram, state.lines);
     render();
 
-    if (state.lines.length === LINE_COUNT) {
-      state.pendingResult = finish().catch((err) => {
-        showError(`Something went wrong while showing the result: ${err.message}`);
-      });
+    const session = state.session;
+    const isLast = state.lines.length === LINE_COUNT;
+    const animation = animateLine(line, state.lines.length).then(() => {
+      if (session !== state.session) return;
+      state.animating = false;
+      render();
+    });
+    state.pendingAnimation = animation;
+
+    if (isLast) {
+      state.pendingResult = animation
+        .then(() => {
+          if (session !== state.session || state.status === 'error') return undefined;
+          return finish();
+        })
+        .catch((err) => {
+          showError(`Something went wrong while showing the result: ${err.message}`);
+        });
     }
     return true;
   }
@@ -224,6 +294,8 @@ export function initApp({
     reset,
     // Resolves once the result for the current session has been rendered.
     whenResult: () => state.pendingResult ?? Promise.resolve(),
+    // Resolves once the animation of the latest cast has finished.
+    whenIdle: () => state.pendingAnimation ?? Promise.resolve(),
     getState: () => ({
       status: state.status,
       question: state.question,

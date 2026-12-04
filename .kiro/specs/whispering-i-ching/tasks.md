@@ -276,20 +276,20 @@ All file references use relative paths so the App runs from a GitHub Pages proje
 - [ ] 14. Checkpoint: content complete
   - Ensure all tests pass (the data-file consistency test must still pass), ask the user if questions arise.
 
-- [ ] 15. Implement zhiguai visuals and animations
-  - [ ] 15.1 Apply the zhiguai visual style in `styles/main.css` and `assets/`
+- [x] 15. Implement zhiguai visuals and animations
+  - [x] 15.1 Apply the zhiguai visual style in `styles/main.css` and `assets/`
     - Build the look from candlelight glow, paper lanterns, cinnabar red, and old-paper texture, using CSS gradients and original SVG only
     - Use no Western Halloween imagery (pumpkins, bats, witches, skeletons) and no images from the Legge source
     - Add a `@media (prefers-reduced-motion: reduce)` block that disables all decorative animation
     - _Requirements: 12.1, 12.2, 12.8, 13.1_
 
-  - [ ] 15.2 Implement `src/animations.js`
+  - [x] 15.2 Implement `src/animations.js`
     - Export `playCast({ coins, lineElement, reducedMotion })`, which returns a Promise. It plays the candle flicker, three coins falling and landing on their cast faces, and then the line fade-in, finishing within 2000 ms in total
     - Export `prefersReducedMotion()` based on `matchMedia`
     - In Reduced_Motion_Mode, resolve immediately and show the coin results and the line without animation
     - _Requirements: 12.3, 12.4, 12.5, 12.7, 13.1, 13.2_
 
-  - [ ] 15.3 Wire the animations into `src/main.js`
+  - [x] 15.3 Wire the animations into `src/main.js`
     - Compute the cast result before animating, keep Cast disabled until the animation Promise resolves, and then enable it again (or show the result after the sixth line)
     - Make sure the animation code never affects the cast values
     - _Requirements: 12.6, 13.3_

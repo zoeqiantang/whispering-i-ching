@@ -143,3 +143,46 @@ describe('Term annotations in the UI', () => {
     container.remove();
   });
 });
+
+describe('drawHexagram placeholders', () => {
+  const lines = [
+    { polarity: 'yang', changing: false },
+    { polarity: 'yin', changing: true },
+  ];
+
+  it('adds 6 − n aria-hidden empty slots above the cast lines when enabled', async () => {
+    const { drawHexagram } = await import('../src/result-view.js');
+    const container = document.createElement('div');
+    const figure = drawHexagram(container, lines, { placeholders: true });
+    const rows = [...figure.children];
+    expect(rows).toHaveLength(6);
+    expect(rows.slice(0, 2).every((r) => !r.classList.contains('hexagram-line--empty'))).toBe(true);
+    const empty = rows.slice(2);
+    expect(empty.every((r) => r.classList.contains('hexagram-line--empty'))).toBe(true);
+    expect(empty.every((r) => r.getAttribute('aria-hidden') === 'true')).toBe(true);
+    expect(empty.map((r) => r.dataset.position)).toEqual(['3', '4', '5', '6']);
+    expect(figure.getAttribute('aria-label')).toBe(
+      'Hexagram, bottom to top: line 1 solid yang, line 2 broken yin changing'
+    );
+  });
+
+  it('draws no placeholders by default, and honours data-placeholders on the container', async () => {
+    const { drawHexagram } = await import('../src/result-view.js');
+    const plain = document.createElement('div');
+    expect(drawHexagram(plain, lines).querySelectorAll('.hexagram-line--empty')).toHaveLength(0);
+
+    const casting = document.createElement('div');
+    casting.dataset.placeholders = 'true';
+    expect(drawHexagram(casting, []).querySelectorAll('.hexagram-line--empty')).toHaveLength(6);
+    expect(
+      drawHexagram(casting, [], { placeholders: false }).querySelectorAll('.hexagram-line--empty')
+    ).toHaveLength(0);
+  });
+
+  it('keeps result hexagrams free of placeholders', () => {
+    const container = document.createElement('div');
+    renderResult(container, { question: 'q', primary, relating: null });
+    expect(container.querySelectorAll('.hexagram-line--empty')).toHaveLength(0);
+    expect(container.querySelectorAll('.result-primary .hexagram-line')).toHaveLength(6);
+  });
+});

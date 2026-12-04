@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" width="400" height="120" preserveAspectRatio="xMidYMax slice">
+  <!-- Original artwork for The Whispering I Ching: faint ink-wash mountains. -->
+  <defs>
+    <linearGradient id="wash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3B3A36" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#3B3A36" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="washFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7A7C73" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#7A7C73" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 120 L0 80 C 40 60, 70 30, 110 44 C 140 54, 160 22, 200 30 C 240 38, 260 66, 300 58 C 340 50, 370 64, 400 70 L400 120 Z" fill="url(#washFar)"/>
+  <path d="M0 120 L0 96 C 50 84, 80 58, 130 70 C 170 80, 200 60, 240 74 C 290 92, 340 76, 400 92 L400 120 Z" fill="url(#wash)"/>
+</svg>
