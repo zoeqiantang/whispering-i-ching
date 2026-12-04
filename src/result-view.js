@@ -1,5 +1,25 @@
 // Result_View rendering (DOM). All dynamic text is set with textContent.
 
+import { attachTermAnnotation } from './annotations.js';
+
+// Annotation handles created by renderResult, per container. They are
+// destroyed before the next render and by clearResult, so an annotation that
+// was open never leaves document listeners behind.
+const resultAnnotations = new WeakMap();
+
+function destroyAnnotations(container) {
+  const handles = resultAnnotations.get(container);
+  if (handles) handles.forEach((handle) => handle.destroy());
+  resultAnnotations.delete(container);
+}
+
+// Empties and hides the Result_View, removing its annotations cleanly.
+export function clearResult(container) {
+  destroyAnnotations(container);
+  container.replaceChildren();
+  container.hidden = true;
+}
+
 export const PLACEHOLDER_TEXT =
   "This text from James Legge's 1882 translation is not available yet.";
 
@@ -103,9 +123,13 @@ export function drawHexagram(container, lines = []) {
 }
 
 // One hexagram card: label, number, names, drawing, Judgment.
-function renderHexagramBlock(entry, { className, label }) {
+// `term` (optional) is a TERM_EXPLANATIONS key annotated next to the label;
+// the handle is pushed onto `annotations`.
+function renderHexagramBlock(entry, { className, label, term, annotations }) {
   const block = el('section', `result-hexagram ${className}`);
-  block.append(el('p', 'hexagram-role', label));
+  const role = el('p', 'hexagram-role', label);
+  if (term) annotations.push(attachTermAnnotation(role, term));
+  block.append(role);
 
   const heading = el('h2', 'hexagram-title');
   heading.append(
@@ -183,7 +207,9 @@ export function renderResult(
   container,
   { question, primary, relating = null, meng = null, reflection = null }
 ) {
+  destroyAnnotations(container);
   container.replaceChildren();
+  const annotations = [];
 
   const questionBlock = el('div', 'result-question');
   questionBlock.append(
@@ -201,14 +227,19 @@ export function renderResult(
       renderHexagramBlock(relating, {
         className: 'result-relating',
         label: 'Relating hexagram',
+        term: 'relatingHexagram',
+        annotations,
       })
     );
   }
 
   container.append(questionBlock, hexagrams);
   if (!relating) {
-    container.append(el('p', 'no-changing-note', NO_CHANGING_NOTE));
+    const note = el('p', 'no-changing-note', NO_CHANGING_NOTE);
+    annotations.push(attachTermAnnotation(note, 'changingLine'));
+    container.append(note);
   }
+  resultAnnotations.set(container, annotations);
   if (reflection !== null && reflection !== undefined) {
     container.append(renderReflectionBlock(reflection));
   }

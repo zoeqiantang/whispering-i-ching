@@ -202,6 +202,77 @@ button:disabled {
   color: #7a1f1f;
 }
 
+/* Term annotations: a small info button with an explanation popover.
+   The popover width is capped by the viewport; annotations.js also shifts it
+   horizontally so it stays on screen at 375px. */
+.annotation {
+  position: relative;
+  display: inline-block;
+  margin-left: 0.25rem;
+  vertical-align: middle;
+}
+
+.annotation__button {
+  width: 1.4rem;
+  height: 1.4rem;
+  padding: 0;
+  border: 1px solid #555;
+  border-radius: 50%;
+  background: #fff;
+  color: #222;
+  font-size: 0.8rem;
+  font-style: italic;
+  line-height: 1;
+}
+
+.annotation__button:focus-visible {
+  outline: 2px solid #c23b22;
+  outline-offset: 2px;
+}
+
+.annotation__popover {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  left: 0;
+  z-index: 10;
+  display: block;
+  width: 16rem;
+  max-width: calc(100vw - 1rem);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #555;
+  background: #fffdf7;
+  color: #222;
+  font-size: 0.9rem;
+  font-style: normal;
+  font-weight: normal;
+  text-transform: none;
+  letter-spacing: normal;
+  white-space: normal;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Static term legend under the hexagram drawing. Items wrap at 375px. */
+.term-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  color: #444;
+}
+
+.term-legend__item {
+  white-space: nowrap;
+}
+
+.term-legend__zh {
+  color: #c23b22;
+  font-family: "Noto Serif TC", "PMingLiU", "MingLiU", serif;
+}
+
 [hidden] {
   display: none !important;
 }

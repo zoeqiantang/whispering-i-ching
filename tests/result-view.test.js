@@ -81,3 +81,65 @@ describe('Reflection block', () => {
     expect(reflection.compareDocumentPosition(meng) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 });
+
+describe('Term annotations in the UI', () => {
+  it('has an English explanation for each required term', async () => {
+    const { TERM_EXPLANATIONS, TERM_LABELS } = await import('../src/annotations.js');
+    const keys = ['line', 'oldYin', 'oldYang', 'changingLine', 'relatingHexagram'];
+    expect(Object.keys(TERM_EXPLANATIONS).sort()).toEqual([...keys].sort());
+    for (const key of keys) {
+      expect(TERM_LABELS[key]).toBeTruthy();
+      expect(TERM_EXPLANATIONS[key]).not.toMatch(/[\u3400-\u9fff]/);
+    }
+  });
+
+  it('annotates every legend term in index.html once, even if run twice', async () => {
+    const { annotateTerms } = await import('../src/annotations.js');
+    const html = readFileSync(resolve(process.cwd(), 'index.html'), 'utf8');
+    const root = document.createElement('div');
+    root.innerHTML = new DOMParser()
+      .parseFromString(html, 'text/html')
+      .querySelector('#term-legend').outerHTML;
+    annotateTerms(root);
+    annotateTerms(root);
+    const labels = [...root.querySelectorAll('.annotation__button')].map((b) =>
+      b.getAttribute('aria-label')
+    );
+    expect(labels).toEqual([
+      'About line (yao)',
+      'About old yin',
+      'About old yang',
+      'About changing line',
+      'About relating hexagram',
+    ]);
+  });
+
+  it('annotates the Relating hexagram label, or the no-changing note', () => {
+    const container = document.createElement('div');
+    renderResult(container, { question: 'q', primary, relating: data.hexagrams[1] });
+    const relatingButton = container.querySelector('.result-relating .hexagram-role .annotation__button');
+    expect(relatingButton.getAttribute('aria-label')).toBe('About relating hexagram');
+
+    renderResult(container, { question: 'q', primary, relating: null });
+    const noteButton = container.querySelector('.no-changing-note .annotation__button');
+    expect(noteButton.getAttribute('aria-label')).toBe('About changing line');
+  });
+
+  it('closes an open annotation when the result is re-rendered or cleared', async () => {
+    const { clearResult } = await import('../src/result-view.js');
+    const container = document.createElement('div');
+    document.body.append(container);
+    renderResult(container, { question: 'q', primary, relating: null });
+    const button = container.querySelector('.annotation__button');
+    button.click();
+    const popover = container.querySelector('.annotation__popover');
+    expect(popover.hidden).toBe(false);
+
+    clearResult(container);
+    expect(popover.hidden).toBe(true);
+    expect(button.getAttribute('aria-expanded')).toBe('false');
+    expect(container.hidden).toBe(true);
+    expect(container.childElementCount).toBe(0);
+    container.remove();
+  });
+});

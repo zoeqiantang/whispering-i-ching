@@ -202,13 +202,13 @@ All file references use relative paths so the App runs from a GitHub Pages proje
     - Cast is disabled for empty and whitespace-only questions; each click adds one line; the input is read-only during the session; Cast is disabled after six lines; the result shows the Meng block and the New_Question_Button; reset clears everything; a data load failure shows an error and keeps Cast disabled
     - _Requirements: 3.1, 3.3, 3.4, 3.5, 7.4, 10.1, 10.4, 10.5, 10.6_
 
-- [ ] 9. Implement term annotations
-  - [ ] 9.1 Implement `src/annotations.js`
+- [x] 9. Implement term annotations
+  - [x] 9.1 Implement `src/annotations.js`
     - Export `attachAnnotation(element, term, explanation)`, which creates a focusable info button with an English explanation popover (`aria-describedby`/`aria-expanded`)
     - Open the popover on hover, click, tap, and keyboard focus; close it on an outside click or tap and on Escape
     - _Requirements: 11.5, 11.6, 11.7_
 
-  - [ ] 9.2 Add annotations to the UI in `index.html`, `src/result-view.js`, and `styles/main.css`
+  - [x] 9.2 Add annotations to the UI in `index.html`, `src/result-view.js`, and `styles/main.css`
     - Annotate the terms line (yao), old yin, old yang, changing line, and relating hexagram, each with an English explanation
     - _Requirements: 11.3, 11.4_
 
@@ -237,7 +237,7 @@ All file references use relative paths so the App runs from a GitHub Pages proje
     - Make `validateDataset` require the `{{question}}` placeholder in each template
     - _Requirements: 9.1, 9.5_
 
-  - [ ] 10.5 Display the reflection in `src/result-view.js` and wire it in `src/main.js`
+  - [x] 10.5 Display the reflection in `src/result-view.js` and wire it in `src/main.js`
     - Show the Reflection_Text through `textContent`, together with an English note that the reading is a prompt for reflection, not a prediction
     - _Requirements: 9.2, 9.6, 11.1_
 

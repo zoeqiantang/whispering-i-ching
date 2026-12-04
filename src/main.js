@@ -9,7 +9,8 @@ import { castLine } from './caster.js';
 import { appendLine, linesToKingWen, relatingLines } from './hexagram-mapper.js';
 import { loadHexagrams } from './data-loader.js';
 import { canCast, clampQuestion } from './question-rules.js';
-import { drawHexagram, renderResult } from './result-view.js';
+import { drawHexagram, renderResult, clearResult } from './result-view.js';
+import { annotateTerms } from './annotations.js';
 import { buildReflection } from './interpretation.js';
 
 const LINE_COUNT = 6;
@@ -154,8 +155,7 @@ export function initApp({
     state.lines = [];
     state.question = '';
     els.question.value = '';
-    els.result.replaceChildren();
-    els.result.hidden = true;
+    clearResult(els.result);
     drawHexagram(els.hexagram, []);
     state.status = 'awaiting';
     render();
@@ -195,6 +195,9 @@ export function initApp({
 
   els.error.hidden = true;
   els.result.hidden = true;
+  // Static term legend in index.html; annotateTerms skips already-annotated
+  // elements, so a second initApp on the same page adds no duplicates.
+  annotateTerms(root);
   drawHexagram(els.hexagram, []);
   render();
 
