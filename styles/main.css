@@ -575,18 +575,46 @@ button:disabled {
   display: flex;
   gap: 0.9rem;
   padding: 0.6rem 1rem;
-  border-radius: 999px;
-  background: radial-gradient(closest-side at 50% 60%, rgba(74, 29, 29, 0.55), rgba(74, 29, 29, 0) 100%);
 }
 
 /* Coins use assets/coin-heads.webp (golden bronze, cloud scrolls) and
-   assets/coin-tails.webp (green patina, crescent and dots). */
+   assets/coin-tails.webp (green patina, crescent and dots).
+   The .coin box itself stays still: the faces inside it fall, and the
+   ::after ground shadow stays on the tray beneath them. `isolation` keeps the
+   shadow (z-index -1) behind the faces without dropping it behind the card. */
 .coin {
   position: relative;
   width: 3.5rem;
   height: 3.5rem;
   border-radius: 50%;
-  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6));
+  isolation: isolate;
+}
+
+/* Ground shadow: a small, deep-brown, slightly soft ellipse under the coin.
+   Hidden at rest; it grows and darkens as the coin nears the tray and fades
+   out after the coin lands. */
+.coin::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 15%;
+  bottom: -9%;
+  width: 70%;
+  height: 18%;
+  border-radius: 50%;
+  background: rgba(40, 22, 12, 0.55);
+  filter: blur(2.5px);
+  opacity: 0;
+  transform: scale(0.4);
+  pointer-events: none;
+}
+
+.coin.is-falling::after {
+  animation: coin-shadow-approach 700ms linear var(--coin-delay, 0ms) both;
+}
+
+.coin.is-landed::after {
+  animation: coin-shadow-fade 350ms ease-out both;
 }
 
 .coin__face {
@@ -612,13 +640,13 @@ button:disabled {
   opacity: 0.75;
 }
 
-.coin.is-falling {
+/* The faces inherit --coin-delay from the .coin element set by animations.js. */
+.coin.is-falling .coin__face {
   animation: coin-fall 700ms cubic-bezier(0.55, 0, 1, 0.45) var(--coin-delay, 0ms) both;
 }
 
-.coin.is-landed {
+.coin.is-landed .coin__face {
   transform: none;
-  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 6px rgba(192, 138, 87, 0.35));
 }
 
 .coin-result {
@@ -1047,6 +1075,23 @@ svg {
   100% { transform: translateY(0) rotateX(720deg) rotate(0deg); opacity: 1; }
 }
 
+/* Ground shadow, in step with coin-fall: nothing for most of the drop, then it
+   grows and darkens over the last stretch before the coin touches down (70%),
+   eases slightly during the small bounce (85%) and is full when the coin
+   settles. */
+@keyframes coin-shadow-approach {
+  0%, 45% { opacity: 0; transform: scale(0.4); }
+  70% { opacity: 1; transform: scale(1); }
+  85% { opacity: 0.8; transform: scale(0.88); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* After landing the shadow fades away, leaving the resting coin shadowless. */
+@keyframes coin-shadow-fade {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.9); }
+}
+
 @keyframes line-reveal {
   from { opacity: 0; filter: blur(3px); }
   to { opacity: 1; filter: blur(0); }
@@ -1073,14 +1118,19 @@ svg {
   .candle__flame,
   .candle__gust,
   .candle__glow,
-  .coin.is-falling,
-  .coin.is-landed {
+  .coin.is-falling .coin__face,
+  .coin.is-landed .coin__face {
     transform: none !important;
   }
 
   .hexagram-line--reveal,
-  .coin.is-falling {
+  .coin.is-falling .coin__face {
     opacity: 1 !important;
     filter: none !important;
+  }
+
+  /* No ground shadow at all: it only exists to accompany the fall. */
+  .coin::after {
+    display: none !important;
   }
 }

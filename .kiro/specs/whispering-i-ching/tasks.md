@@ -343,7 +343,7 @@ All file references use relative paths so the App runs from a GitHub Pages proje
     - Turn all of these effects off under `prefers-reduced-motion`
     - _Requirements: 12.1, 12.3, 12.4, 12.7, 13.1_
 
-  - [ ] 15.11 Replace the coin shadow during casting in `styles/main.css` and `src/animations.js`
+  - [x] 15.11 Replace the coin shadow during casting in `styles/main.css` and `src/animations.js`
     - Replace the large diffuse purple blur with a smaller, deep-brown (not purple), slightly sharper elliptical shadow
     - Show the shadow only as each coin is about to land, and fade it out after the coin lands
     - Keep the fall animation, the coin faces, and the 2000 ms limit; show no shadow animation under `prefers-reduced-motion`
