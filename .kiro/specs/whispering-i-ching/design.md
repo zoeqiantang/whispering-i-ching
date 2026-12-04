@@ -272,11 +272,15 @@ Owns the state machine, wires DOM events to the pure modules, and calls the view
 {
   "source": {
     "author": "James Legge",
-    "title": "The I Ching (Sacred Books of the East, Volume 16)",
+    "title": "The I Ching",
+    "series": "Sacred Books of the East, Volume 16",
     "year": 1882,
-    "url": "https://sacred-texts.com/ich/index.htm",
+    "url": "https://baharna.com/iching/legge/",
+    "editor": "Joseph F. Morales",
     "publicDomain": true,
-    "sourceUsed": "sacred-texts.com"
+    "sourceUsed": "baharna.com",
+    "referenceUrl": "https://sacred-texts.com/ich/index.htm",
+    "note": "…what was taken (Judgment text, romanizations, Meng quote rendering only) and why baharna.com was used…"
   },
   "mengQuote": "初筮告，再三瀆，瀆則不告",
   "mengQuoteRendering": "…Legge's own Hexagram 4 Judgment rendering…",
@@ -285,7 +289,7 @@ Owns the state machine, wires DOM events to the pure modules, and calls the view
 }
 ```
 
-- The `source` block carries the citation required by Requirements 7.2 and 8.5; `sourceUsed` records which source was actually used (sacred-texts.com or, only with user confirmation, ctext.org).
+- The `source` block carries the citation required by Requirements 7.2 and 8.5; `url`, `editor`, and `sourceUsed` record the source actually used (baharna.com, Legge's text as edited by Joseph F. Morales, approved by the user), and `referenceUrl` records sacred-texts.com as the reference edition. ctext.org was not used.
 - `mengQuoteRendering` is taken verbatim from the Hexagram 4 Judgment page of the Legge source and paired in the UI with a short plain-English explanation that asking again dulls the answer (Requirements 10.5, 10.7, 10.8).
 
 ### History record (localStorage)
@@ -305,12 +309,12 @@ Owns the state machine, wires DOM events to the pure modules, and calls the view
 
 This is a content-preparation procedure performed after the Minimal Runnable Version works. It is written here for the record and is **not** run during the design phase.
 
-1. **Primary source**: read the hexagram pages under `https://sacred-texts.com/ich/index.htm` (Legge, SBE vol. 16) using the agent's built-in **Fetch URL tool only**. Do **not** use curl or PowerShell/scripted HTTP requests — scripted requests to sacred-texts.com return HTTP 403.
-2. **Fallback**: if the Fetch URL tool is also blocked, the fallback source is Legge's translation on `ctext.org`. The agent MUST stop and ask the user for explicit confirmation before using ctext.org.
-3. **Last resort**: if both sources fail, keep the `Placeholder_Text` for that hexagram and set `judgmentIsPlaceholder: true`. Never write Judgment text or the Meng quote rendering from memory.
+1. **Reference edition**: `https://sacred-texts.com/ich/index.htm` (Legge, SBE vol. 16) was the planned primary source. Scripted requests (curl, PowerShell) to it return HTTP 403, and the built-in Fetch URL tool failed with "Header overflow", so no text was copied from it. It stays recorded as `source.referenceUrl`.
+2. **Source actually used (user-approved change)**: with the user's explicit approval, all 64 Judgment texts, the Legge romanizations, and the Meng quote rendering were copied from `https://baharna.com/iching/legge/` (Legge's 1882 translation, public domain; text as edited by Joseph F. Morales), using the built-in **Fetch URL tool only**. Only Legge's Judgment (Thwan) text was taken, with no editor notes or images. The previously planned ctext.org fallback was not used.
+3. **Last resort**: if a page cannot be fetched, keep the `Placeholder_Text` for that hexagram and set `judgmentIsPlaceholder: true`. Never write Judgment text or the Meng quote rendering from memory.
 4. Extract **only the Judgment** portion of each hexagram; exclude line statements, commentary, and all images (Requirement 8.2, 12.8).
-5. Record the source actually used in both the data file (`source.sourceUsed`) and the README.
-6. After filling, spot-check at least five hexagrams, including King Wen numbers 1, 2, and 4, against the source, and report the result to the user (Requirement 8.4).
+5. Record the source actually used in both the data file (`source.url`, `source.editor`, `source.sourceUsed`, with `source.referenceUrl` for sacred-texts.com) and the README.
+6. After filling, spot-check at least five hexagrams, including King Wen numbers 1, 2, and 4, against the baharna.com pages, and report the result to the user (Requirement 8.4).
 7. The Meng quote rendering is taken verbatim from the Hexagram 4 Judgment page of the same source; on failure, store the Placeholder_Text and report it (Requirements 10.7, 10.8).
 
 ## Correctness Properties

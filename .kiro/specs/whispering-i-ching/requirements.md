@@ -46,7 +46,8 @@ Priorities, from highest to lowest:
 - **Relating_Hexagram** (zhi gua): The hexagram formed by inverting every Changing_Line of the Primary_Hexagram (Old_Yin becomes yang, Old_Yang becomes yin) and keeping every other Line unchanged.
 - **King_Wen_Number**: The traditional King Wen sequence number of a hexagram, an integer from 1 to 64.
 - **Judgment_Text**: The Judgment (tuan ci) of a hexagram from James Legge's 1882 translation in Sacred Books of the East, Volume 16.
-- **Legge_Source**: The web pages under https://sacred-texts.com/ich/index.htm, the only permitted source for Judgment_Text.
+- **Legge_Source**: The web pages under https://baharna.com/iching/legge/ (James Legge's 1882 translation, text as edited by Joseph F. Morales), the permitted source for Judgment_Text, approved by the user after the Reference_Edition could not be read with the Fetch URL tool. Only Legge's Judgment (Thwan) text is taken from the Legge_Source, with no editor notes or images.
+- **Reference_Edition**: The web pages under https://sacred-texts.com/ich/index.htm, recorded as the reference edition of Legge's translation but not used as a source of copied text.
 - **Legge_Romanization**: The hexagram name in Legge's original romanization (for example "Khien").
 - **Placeholder_Text**: A fixed English notice displayed in place of a Judgment_Text that is not available in the Hexagram_Data_File.
 - **Reflection_Text**: An original English reflection prompt for a hexagram, written for this project, with the user's question inserted through a template.
@@ -147,7 +148,7 @@ Priorities, from highest to lowest:
 #### Acceptance Criteria
 
 1. THE Hexagram_Data_File SHALL store, for each of the 64 hexagrams, the King_Wen_Number, the line pattern, the Chinese name, the standard pinyin with tone marks, the Legge_Romanization, the English name, the Judgment_Text, and the Reflection_Text template.
-2. THE Hexagram_Data_File SHALL include a source citation for the Judgment_Text that names James Legge, The I Ching, Sacred Books of the East Volume 16 (1882), and the URL https://sacred-texts.com/ich/index.htm.
+2. THE Hexagram_Data_File SHALL include a source citation for the Judgment_Text that names James Legge, The I Ching, Sacred Books of the East Volume 16 (1882), the Legge_Source URL https://baharna.com/iching/legge/ with the editor credit Joseph F. Morales, and the Reference_Edition URL https://sacred-texts.com/ich/index.htm.
 3. WHEN the App starts, THE Data_Loader SHALL load the Hexagram_Data_File and check that the file contains 64 entries with unique King_Wen_Numbers from 1 to 64.
 4. IF the Hexagram_Data_File fails to load or fails validation, THEN THE App SHALL show an English error message and keep the Cast_Button disabled.
 5. IF a hexagram entry has no Judgment_Text, THEN THE Result_View SHALL display the Placeholder_Text in place of the Judgment_Text.

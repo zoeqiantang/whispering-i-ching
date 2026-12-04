@@ -576,6 +576,26 @@
         "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
         "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
         "timestamp": 1796353187716
+      },
+      {
+        "executionId": "20cb8ff7-a4ca-4899-b1b6-b6052d9ea0c0",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796391667813
+      },
+      {
+        "executionId": "20cb8ff7-a4ca-4899-b1b6-b6052d9ea0c0",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796392130907
+      },
+      {
+        "executionId": "359557ed-0cf5-467d-bdc0-6b7f62499c78",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796392270898
+      },
+      {
+        "executionId": "359557ed-0cf5-467d-bdc0-6b7f62499c78",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796392878562
       }
     ],
     "13.2 Fill the Meng quote rendering in `data/hexagrams.json`": [
@@ -583,6 +603,16 @@
         "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
         "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
         "timestamp": 1796353187799
+      },
+      {
+        "executionId": "359557ed-0cf5-467d-bdc0-6b7f62499c78",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796392887265
+      },
+      {
+        "executionId": "359557ed-0cf5-467d-bdc0-6b7f62499c78",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796392931915
       }
     ],
     "13.3 Record the source actually used": [
@@ -590,6 +620,16 @@
         "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
         "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
         "timestamp": 1796353187881
+      },
+      {
+        "executionId": "359557ed-0cf5-467d-bdc0-6b7f62499c78",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796392936629
+      },
+      {
+        "executionId": "359557ed-0cf5-467d-bdc0-6b7f62499c78",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796392993826
       }
     ],
     "13.4 Spot-check the Judgment texts and report": [
@@ -597,6 +637,16 @@
         "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
         "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
         "timestamp": 1796353187966
+      },
+      {
+        "executionId": "359557ed-0cf5-467d-bdc0-6b7f62499c78",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796393000875
+      },
+      {
+        "executionId": "359557ed-0cf5-467d-bdc0-6b7f62499c78",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796393162274
       }
     ],
     "14. Checkpoint: content complete": [
@@ -781,6 +831,13 @@
         "executionId": "80636649-fa96-42c8-8633-16140766b97a",
         "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
         "timestamp": 1796391213023
+      }
+    ],
+    "13. Source Judgment texts (data preparation)": [
+      {
+        "executionId": "359557ed-0cf5-467d-bdc0-6b7f62499c78",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796393162478
       }
     ]
   }

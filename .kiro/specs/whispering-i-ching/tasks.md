@@ -110,7 +110,7 @@ All file references use relative paths so the App runs from a GitHub Pages proje
     - **Validates: Requirements 6.6, 7.3**
 
   - [ ]* 4.4 Write unit tests for fields, citation, and validation failures in `tests/data-file.test.js`
-    - Every entry has all required fields, and the `source` block names Legge, SBE vol. 16, 1882, and the sacred-texts.com URL
+    - Every entry has all required fields, and the `source` block names Legge, SBE vol. 16, 1882, the baharna.com URL (`url`), and the sacred-texts.com URL (`referenceUrl`)
     - `validateDataset` rejects datasets with 63 entries, a duplicate King Wen number, a missing field, or a mismatched pattern
     - _Requirements: 7.1, 7.2, 7.3_
 
@@ -250,27 +250,27 @@ All file references use relative paths so the App runs from a GitHub Pages proje
 - [x] 12. Checkpoint: core flow complete
   - Ensure all tests pass, including the required relating-hexagram property tests 7.2, 7.3, and 7.4 (Properties 8–10), ask the user if questions arise.
 
-- [ ] 13. Source Judgment texts (data preparation)
-  - [ ] 13.1 Fill the Judgment texts in `data/hexagrams.json` from the Legge source
-    - Read the hexagram pages under https://sacred-texts.com/ich/index.htm (Legge, SBE vol. 16) using ONLY the agent's built-in Fetch URL tool (`web_fetch`). Do NOT use curl, PowerShell, or any scripted HTTP request, because scripted requests return HTTP 403
-    - If the Fetch URL tool is also blocked, the fallback is Legge's translation on ctext.org. STOP and ask the user for explicit confirmation before using ctext.org
-    - If both sources fail for a hexagram, keep the Placeholder_Text and `judgmentIsPlaceholder: true` for it, and report the failure to the user. NEVER write Judgment text from memory
+- [x] 13. Source Judgment texts (data preparation)
+  - [x] 13.1 Fill the Judgment texts in `data/hexagrams.json` from the Legge source
+    - Source actually used (user-approved): the hexagram pages under https://baharna.com/iching/legge/ (Legge, SBE vol. 16, 1882; text as edited by Joseph F. Morales), read using ONLY the agent's built-in Fetch URL tool (`web_fetch`). Do NOT use curl, PowerShell, or any scripted HTTP request
+    - The reference edition https://sacred-texts.com/ich/index.htm could not be read (scripted requests return HTTP 403; the Fetch URL tool failed with "Header overflow"), so the user approved baharna.com instead. ctext.org was not used
+    - If a page cannot be fetched for a hexagram, keep the Placeholder_Text and `judgmentIsPlaceholder: true` for it, and report the failure to the user. NEVER write Judgment text from memory
     - Copy only the Judgment portion of each hexagram. Exclude line statements, commentary, and all images
     - Set `judgmentIsPlaceholder: false` only for entries filled from a fetched page
     - _Requirements: 8.1, 8.2, 8.3, 12.8_
 
-  - [ ] 13.2 Fill the Meng quote rendering in `data/hexagrams.json`
-    - Copy Legge's rendering verbatim from the Hexagram 4 Judgment page of the same source, using the same tool rules and fallback rules as task 13.1
+  - [x] 13.2 Fill the Meng quote rendering in `data/hexagrams.json`
+    - Copy Legge's rendering verbatim from the Hexagram 4 Judgment page on baharna.com (the same source as task 13.1), using the same tool rules and fallback rules as task 13.1
     - On failure, keep the Placeholder_Text with `mengQuoteIsPlaceholder: true` and report the failure to the user. NEVER write the rendering from memory
     - _Requirements: 10.7, 10.8_
 
-  - [ ] 13.3 Record the source actually used
-    - Set `source.sourceUsed` in `data/hexagrams.json` to the source actually used (sacred-texts.com, or ctext.org only with user confirmation)
-    - Add the citation and the source used to `README.md`: author, title, volume, year, URL, and public-domain status
+  - [x] 13.3 Record the source actually used
+    - In `data/hexagrams.json`, set `source.url` to https://baharna.com/iching/legge/, `source.editor` to Joseph F. Morales, `source.sourceUsed` to `"baharna.com"`, and `source.referenceUrl` to https://sacred-texts.com/ich/index.htm (reference edition, not used for copied text)
+    - Add the citation and the source used to `README.md`: author, title, volume, year, baharna.com URL with the Morales editor credit, the sacred-texts.com reference URL, and public-domain status
     - _Requirements: 7.2, 8.5_
 
-  - [ ] 13.4 Spot-check the Judgment texts and report
-    - Re-fetch the pages for at least five hexagrams, including 1, 2, and 4, with the Fetch URL tool, compare them with the stored text, fix any mismatch from the fetched page, and report the result and any placeholder entries to the user
+  - [x] 13.4 Spot-check the Judgment texts and report
+    - Re-fetch the baharna.com pages for at least five hexagrams, including 1, 2, and 4, with the Fetch URL tool only (never from memory), compare them with the stored text, fix any mismatch from the fetched page, and report the result and any placeholder entries to the user
     - _Requirements: 8.4_
 
 - [ ] 14. Checkpoint: content complete
@@ -375,7 +375,7 @@ All file references use relative paths so the App runs from a GitHub Pages proje
 
 - Tasks marked with `*` are optional test tasks and can be skipped for a faster MVP. Core implementation tasks are never optional. The mapping tests (3.2–3.6), the data-file consistency test (4.3), and the relating-hexagram property tests (7.2–7.4) are required by the user and are not marked optional.
 - Tasks 1–6 form the Minimal Runnable Version and do not depend on any Judgment text. Task 6 must pass before tasks 7 and later begin.
-- Task 13 is the only task that may access the web. It must use the built-in Fetch URL tool only, must ask the user before using ctext.org, and must never fill Judgment text or the Meng quote rendering from memory.
+- Task 13 is the only task that may access the web. It must use the built-in Fetch URL tool only, uses the user-approved baharna.com pages (ctext.org was not used), and must never fill Judgment text or the Meng quote rendering from memory.
 - `src/question-rules.js` is a small pure module added to the design layout so that Properties 14 and 15 can be tested without the DOM. `appendLine` in `src/hexagram-mapper.js` makes Property 4 testable as pure logic.
 - Each task references specific requirements for traceability. Property tests run at least 100 iterations, except the exhaustive 64-pattern enumeration, and each is tagged `Feature: whispering-i-ching, Property {n}: {text}`.
 
