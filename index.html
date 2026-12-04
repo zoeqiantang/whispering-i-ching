@@ -29,7 +29,12 @@
     <div class="scene__frame">
       <div id="candle" class="candle">
         <div class="candle__glow"></div>
-        <div class="candle__flame"></div>
+        <!-- The gust wrapper plays the one-shot lean on Cast; the two flame
+             layers inside keep their own idle sway underneath. -->
+        <div class="candle__gust">
+          <div class="candle__flame candle__flame--outer"></div>
+          <div class="candle__flame candle__flame--core"></div>
+        </div>
       </div>
     </div>
     <div class="scene__shade"></div>

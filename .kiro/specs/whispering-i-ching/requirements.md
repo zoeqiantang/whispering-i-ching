@@ -235,6 +235,8 @@ Priorities, from highest to lowest:
 
 ### Requirement 14: Reading History (P4, implemented last)
 
+> Deferred: skipped by user decision; not implemented in this version.
+
 **User Story:** As a returning user, I want to see my past readings, so that I can reflect on how my questions have changed.
 
 #### Acceptance Criteria
@@ -249,15 +251,15 @@ Priorities, from highest to lowest:
 
 ### Requirement 15: Read-Aloud (P4, lowest priority, implemented last)
 
-**User Story:** As a user, I want the option to hear the Judgment and reflection read slowly, so that the reading feels like a whisper.
+**User Story:** As a user, I want the option to hear the hexagram's name and Judgment read slowly, so that the reading feels like a whisper.
 
 #### Acceptance Criteria
 
 1. THE App SHALL provide a Read_Aloud toggle in the UI that is off by default.
-2. WHERE Read_Aloud is enabled, WHEN the Result_View is shown, THE Read_Aloud SHALL speak the Judgment_Text of the Primary_Hexagram followed by the Reflection_Text using the Web Speech API.
-3. WHERE Read_Aloud is enabled, THE Read_Aloud SHALL use a speech rate of 0.8 or lower and a pitch of 0.8 or lower.
+2. WHERE Read_Aloud is enabled, WHEN the Result_View is shown, THE Read_Aloud SHALL speak only the Primary_Hexagram's King_Wen_Number in words, pinyin, English name, and Judgment_Text (for example "Hexagram forty-two, Yì, Increase." followed by the Judgment), using the Web Speech API.
+3. WHERE Read_Aloud is enabled, THE Read_Aloud SHALL use a speech rate of 0.8 and a pitch of 0.8.
 4. WHEN the user turns the Read_Aloud toggle off or activates the New_Question_Button, THE Read_Aloud SHALL stop any speech in progress.
-5. IF the browser does not support the Web Speech API, THEN THE App SHALL hide or disable the Read_Aloud toggle and show an English note that read-aloud is unavailable.
+5. IF the browser does not support the Web Speech API, THEN THE App SHALL hide the Read_Aloud toggle.
 
 ### Requirement 16: Project and Deployment Constraints
 

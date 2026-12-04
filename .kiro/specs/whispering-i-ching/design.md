@@ -230,7 +230,13 @@ Owns the state machine, wires DOM events to the pure modules, and calls the view
 
 ### read-aloud.js (P4)
 
-- Wraps the Web Speech API with an off-by-default toggle; when enabled and the Result_View is shown, it speaks the Primary Judgment then the Reflection_Text at rate ≤ 0.8 and pitch ≤ 0.8; it stops on toggle-off and on New_Question; if the API is absent it hides/disables the toggle with an English note (Requirement 15).
+- Wraps the Web Speech API with an injectable `speechSynthesis`. Exports:
+  - `isSupported(win)`: true when `win.speechSynthesis` and `win.SpeechSynthesisUtterance` exist.
+  - `numberToWords(n)`: a small pure helper that turns a King_Wen_Number 1..64 into English words (for example 42 → "forty-two").
+  - `buildReadingText(primary)`: a pure function that takes the Primary_Hexagram entry and returns `"Hexagram <number in words>, <pinyin>, <English name>. <Judgment_Text>"`, for example "Hexagram forty-two, Yì, Increase. " followed by the Judgment. The Reflection_Text is not read.
+  - `speakReading(text, synth)`: cancels any speech in progress, then speaks the text with `rate` 0.8 and `pitch` 0.8.
+  - `stop(synth)`: cancels any speech in progress.
+- The toggle is off by default. When it is on and the Result_View is shown, `main.js` calls `speakReading(buildReadingText(primary), synth)`. Speech stops on toggle-off and on New_Question. If the API is absent, the toggle is hidden (Requirement 15).
 
 ## Data Models
 
@@ -443,7 +449,7 @@ These properties are derived from the prework analysis above and consolidated to
 | Meng quote rendering unavailable (`mengQuoteIsPlaceholder: true`) | Result_View renders the Placeholder_Text for the rendering | 10.8 |
 | User question contains HTML/script | Inserted and rendered via `textContent`; shown literally, never executed | 9.4, 14.4 |
 | localStorage unavailable or history data malformed | Casting flow completes without saving; History_View shows an English "history unavailable" message | 14.5, 14.6 |
-| Web Speech API absent | Read_Aloud toggle hidden/disabled with an English note | 15.5 |
+| Web Speech API absent | Read_Aloud toggle hidden | 15.5 |
 
 Errors in the P1 pure layer are thrown as standard `Error`/`RangeError` with descriptive English messages. Errors in the IO layer are caught by `main.js` and turned into user-visible English messages; they never leave the app in a half-cast state.
 
