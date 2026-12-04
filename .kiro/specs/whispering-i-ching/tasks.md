@@ -376,7 +376,7 @@ All file references use relative paths so the App runs from a GitHub Pages proje
     - Turn the petals off under `prefers-reduced-motion: reduce`
     - _Requirements: 12.1, 12.2, 13.1, 16.9_
 
-  - [-] 15.16 Add a breathing lantern glow in `index.html` and `styles/main.css`
+  - [x] 15.16 Add a breathing lantern glow in `index.html` and `styles/main.css`
     - Add a red-orange radial glow over the painted lantern whose opacity slowly rises and falls with a 4–6 s period
     - Do not change the lantern pixels; the glow is a separate overlay on the background layer, with no new image files
     - Hide the glow when the lantern is cropped out of the visible background
@@ -384,7 +384,7 @@ All file references use relative paths so the App runs from a GitHub Pages proje
     - Turn the glow animation off under `prefers-reduced-motion: reduce`
     - _Requirements: 12.1, 13.1_
 
-  - [ ] 15.17 Add incense smoke in `index.html` and `styles/main.css`
+  - [-] 15.17 Add incense smoke in `index.html` and `styles/main.css`
     - Add 2–3 thin, semi-transparent grey-white smoke wisps above the painted incense burner, drawn in CSS or inline SVG (no new image files)
     - The wisps slowly rise, drift sideways, and fade, looping
     - Hide the smoke when the incense burner is cropped out of the visible background
