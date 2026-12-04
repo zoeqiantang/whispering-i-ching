@@ -241,8 +241,8 @@ All file references use relative paths so the App runs from a GitHub Pages proje
     - Show the Reflection_Text through `textContent`, together with an English note that the reading is a prompt for reflection, not a prediction
     - _Requirements: 9.2, 9.6, 11.1_
 
-- [ ] 11. Implement the responsive layout
-  - [ ] 11.1 Update `styles/main.css` for viewports 375px and wider
+- [x] 11. Implement the responsive layout
+  - [x] 11.1 Update `styles/main.css` for viewports 375px and wider
     - Use fluid widths, `max-width: 100%`, `overflow-wrap: anywhere` for long questions and texts, and hexagram drawings that scale with the viewport, so there is no horizontal scrolling
     - Keep the Question_Input, Cast_Button, New_Question_Button, drawings, and result text fully visible and usable
     - _Requirements: 16.9, 16.10_

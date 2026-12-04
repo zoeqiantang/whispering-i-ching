@@ -1,4 +1,5 @@
-/* Plain base styles for the Minimal Runnable Version.
+/* Plain base styles for the Minimal Runnable Version. Layout is fluid for
+   viewports 375px and wider (Requirements 16.9, 16.10).
    The zhiguai visual styling is added later. */
 
 *,
@@ -20,10 +21,40 @@ body {
   overflow-wrap: break-word;
 }
 
+/* Responsive layout (Requirements 16.9, 16.10): fluid single column that
+   fits viewports 375px and wider with no horizontal scrolling. */
 .app {
+  width: 100%;
   max-width: 40rem;
   margin: 0 auto;
   padding: 1rem;
+}
+
+/* Long unbroken input (a 500-character question with no spaces, long pinyin
+   or Chinese names, error messages) wraps instead of widening the page. */
+h1,
+h2,
+h3,
+p,
+blockquote,
+textarea,
+.error-area,
+.question-text,
+.hexagram-title,
+.english-name,
+.judgment-text,
+.reflection-text,
+.meng-quote,
+.meng-explanation {
+  overflow-wrap: anywhere;
+  min-width: 0;
+  max-width: 100%;
+}
+
+blockquote {
+  margin: 0.75rem 0;
+  padding-left: 0.75rem;
+  border-left: 3px solid #bbb;
 }
 
 h1 {
@@ -63,8 +94,11 @@ textarea[readonly] {
   margin-top: 0.75rem;
 }
 
+/* Cast and New question buttons: at least 44px tall for touch. */
 button {
   font: inherit;
+  min-height: 2.75rem;
+  max-width: 100%;
   padding: 0.5rem 1.25rem;
   cursor: pointer;
 }
@@ -77,8 +111,10 @@ button:disabled {
   margin: 0;
 }
 
+/* Side padding keeps the Seal_Stamp (drawn right of a line) inside the column. */
 .hexagram-area {
   margin: 1.5rem 0;
+  padding: 0 2rem;
 }
 
 .result-area {
@@ -212,9 +248,13 @@ button:disabled {
   vertical-align: middle;
 }
 
+/* The visible circle stays small next to the term; ::before extends the tap
+   area to about 44px without changing the inline layout. */
 .annotation__button {
+  position: relative;
   width: 1.4rem;
   height: 1.4rem;
+  min-height: 0;
   padding: 0;
   border: 1px solid #555;
   border-radius: 50%;
@@ -223,6 +263,12 @@ button:disabled {
   font-size: 0.8rem;
   font-style: italic;
   line-height: 1;
+}
+
+.annotation__button::before {
+  content: "";
+  position: absolute;
+  inset: -0.75rem;
 }
 
 .annotation__button:focus-visible {
