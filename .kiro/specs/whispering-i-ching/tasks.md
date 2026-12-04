@@ -203,12 +203,12 @@ All file references use relative paths so the App runs from a GitHub Pages proje
     - _Requirements: 3.1, 3.3, 3.4, 3.5, 7.4, 10.1, 10.4, 10.5, 10.6_
 
 - [ ] 9. Implement term annotations
-  - [~] 9.1 Implement `src/annotations.js`
+  - [ ] 9.1 Implement `src/annotations.js`
     - Export `attachAnnotation(element, term, explanation)`, which creates a focusable info button with an English explanation popover (`aria-describedby`/`aria-expanded`)
     - Open the popover on hover, click, tap, and keyboard focus; close it on an outside click or tap and on Escape
     - _Requirements: 11.5, 11.6, 11.7_
 
-  - [~] 9.2 Add annotations to the UI in `index.html`, `src/result-view.js`, and `styles/main.css`
+  - [ ] 9.2 Add annotations to the UI in `index.html`, `src/result-view.js`, and `styles/main.css`
     - Annotate the terms line (yao), old yin, old yang, changing line, and relating hexagram, each with an English explanation
     - _Requirements: 11.3, 11.4_
 
@@ -216,7 +216,7 @@ All file references use relative paths so the App runs from a GitHub Pages proje
     - Test opening on mouseenter, click, and focus, and closing on an outside click and on Escape
     - _Requirements: 11.5, 11.6, 11.7_
 
-- [ ] 10. Implement the reflection interpretation module
+- [x] 10. Implement the reflection interpretation module
   - [x] 10.1 Implement `src/interpretation.js`
     - Export the single function `buildReflection(question, primary, relating)`, which replaces `{{question}}` in `primary.reflectionTemplate` with the raw question as plain text, with no HTML handling and no DOM access
     - Keep the signature compatible with a future async LLM implementation
@@ -237,21 +237,21 @@ All file references use relative paths so the App runs from a GitHub Pages proje
     - Make `validateDataset` require the `{{question}}` placeholder in each template
     - _Requirements: 9.1, 9.5_
 
-  - [~] 10.5 Display the reflection in `src/result-view.js` and wire it in `src/main.js`
+  - [ ] 10.5 Display the reflection in `src/result-view.js` and wire it in `src/main.js`
     - Show the Reflection_Text through `textContent`, together with an English note that the reading is a prompt for reflection, not a prediction
     - _Requirements: 9.2, 9.6, 11.1_
 
 - [ ] 11. Implement the responsive layout
-  - [~] 11.1 Update `styles/main.css` for viewports 375px and wider
+  - [ ] 11.1 Update `styles/main.css` for viewports 375px and wider
     - Use fluid widths, `max-width: 100%`, `overflow-wrap: anywhere` for long questions and texts, and hexagram drawings that scale with the viewport, so there is no horizontal scrolling
     - Keep the Question_Input, Cast_Button, New_Question_Button, drawings, and result text fully visible and usable
     - _Requirements: 16.9, 16.10_
 
-- [~] 12. Checkpoint: core flow complete
+- [ ] 12. Checkpoint: core flow complete
   - Ensure all tests pass, including the required relating-hexagram property tests 7.2, 7.3, and 7.4 (Properties 8–10), ask the user if questions arise.
 
 - [ ] 13. Source Judgment texts (data preparation)
-  - [~] 13.1 Fill the Judgment texts in `data/hexagrams.json` from the Legge source
+  - [ ] 13.1 Fill the Judgment texts in `data/hexagrams.json` from the Legge source
     - Read the hexagram pages under https://sacred-texts.com/ich/index.htm (Legge, SBE vol. 16) using ONLY the agent's built-in Fetch URL tool (`web_fetch`). Do NOT use curl, PowerShell, or any scripted HTTP request, because scripted requests return HTTP 403
     - If the Fetch URL tool is also blocked, the fallback is Legge's translation on ctext.org. STOP and ask the user for explicit confirmation before using ctext.org
     - If both sources fail for a hexagram, keep the Placeholder_Text and `judgmentIsPlaceholder: true` for it, and report the failure to the user. NEVER write Judgment text from memory
@@ -259,37 +259,37 @@ All file references use relative paths so the App runs from a GitHub Pages proje
     - Set `judgmentIsPlaceholder: false` only for entries filled from a fetched page
     - _Requirements: 8.1, 8.2, 8.3, 12.8_
 
-  - [~] 13.2 Fill the Meng quote rendering in `data/hexagrams.json`
+  - [ ] 13.2 Fill the Meng quote rendering in `data/hexagrams.json`
     - Copy Legge's rendering verbatim from the Hexagram 4 Judgment page of the same source, using the same tool rules and fallback rules as task 13.1
     - On failure, keep the Placeholder_Text with `mengQuoteIsPlaceholder: true` and report the failure to the user. NEVER write the rendering from memory
     - _Requirements: 10.7, 10.8_
 
-  - [~] 13.3 Record the source actually used
+  - [ ] 13.3 Record the source actually used
     - Set `source.sourceUsed` in `data/hexagrams.json` to the source actually used (sacred-texts.com, or ctext.org only with user confirmation)
     - Add the citation and the source used to `README.md`: author, title, volume, year, URL, and public-domain status
     - _Requirements: 7.2, 8.5_
 
-  - [~] 13.4 Spot-check the Judgment texts and report
+  - [ ] 13.4 Spot-check the Judgment texts and report
     - Re-fetch the pages for at least five hexagrams, including 1, 2, and 4, with the Fetch URL tool, compare them with the stored text, fix any mismatch from the fetched page, and report the result and any placeholder entries to the user
     - _Requirements: 8.4_
 
-- [~] 14. Checkpoint: content complete
+- [ ] 14. Checkpoint: content complete
   - Ensure all tests pass (the data-file consistency test must still pass), ask the user if questions arise.
 
 - [ ] 15. Implement zhiguai visuals and animations
-  - [~] 15.1 Apply the zhiguai visual style in `styles/main.css` and `assets/`
+  - [ ] 15.1 Apply the zhiguai visual style in `styles/main.css` and `assets/`
     - Build the look from candlelight glow, paper lanterns, cinnabar red, and old-paper texture, using CSS gradients and original SVG only
     - Use no Western Halloween imagery (pumpkins, bats, witches, skeletons) and no images from the Legge source
     - Add a `@media (prefers-reduced-motion: reduce)` block that disables all decorative animation
     - _Requirements: 12.1, 12.2, 12.8, 13.1_
 
-  - [~] 15.2 Implement `src/animations.js`
+  - [ ] 15.2 Implement `src/animations.js`
     - Export `playCast({ coins, lineElement, reducedMotion })`, which returns a Promise. It plays the candle flicker, three coins falling and landing on their cast faces, and then the line fade-in, finishing within 2000 ms in total
     - Export `prefersReducedMotion()` based on `matchMedia`
     - In Reduced_Motion_Mode, resolve immediately and show the coin results and the line without animation
     - _Requirements: 12.3, 12.4, 12.5, 12.7, 13.1, 13.2_
 
-  - [~] 15.3 Wire the animations into `src/main.js`
+  - [ ] 15.3 Wire the animations into `src/main.js`
     - Compute the cast result before animating, keep Cast disabled until the animation Promise resolves, and then enable it again (or show the result after the sixth line)
     - Make sure the animation code never affects the cast values
     - _Requirements: 12.6, 13.3_
@@ -303,11 +303,11 @@ All file references use relative paths so the App runs from a GitHub Pages proje
     - The total configured duration is at most 2000 ms, reduced-motion mode resolves immediately, and the coin faces match the cast coins
     - _Requirements: 12.4, 12.7, 13.1, 13.2_
 
-- [~] 16. Checkpoint: visuals complete
+- [ ] 16. Checkpoint: visuals complete
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 17. Implement reading history (P4)
-  - [~] 17.1 Implement `src/history-store.js`
+  - [ ] 17.1 Implement `src/history-store.js`
     - Export `saveReading(record, storage)`, `readHistory(storage)`, and `clearHistory(storage)` with an injectable storage that defaults to `localStorage`, using a versioned key
     - `readHistory` returns `{ available, records }` sorted newest first
     - Missing or failing storage, or malformed data, gives `available: false` and never throws to callers
@@ -325,13 +325,13 @@ All file references use relative paths so the App runs from a GitHub Pages proje
   - [ ]* 17.4 Write unit tests for unavailable storage, malformed data, and clearing in `tests/history-store.test.js`
     - _Requirements: 14.5, 14.6, 14.7_
 
-  - [~] 17.5 Implement `src/history-view.js` and add a history section to `index.html`
+  - [ ] 17.5 Implement `src/history-view.js` and add a history section to `index.html`
     - List records newest first, with each question rendered through `textContent`
     - Show an English "history is unavailable" message when storage is unavailable
     - Add a clear-history button that asks for confirmation before deleting
     - _Requirements: 14.2, 14.4, 14.6, 14.7_
 
-  - [~] 17.6 Wire history saving into `src/main.js`
+  - [ ] 17.6 Wire history saving into `src/main.js`
     - On a completed cast, save the question, an ISO timestamp, the primary King Wen number and English name, and the relating King Wen number and English name (or `null`); a save failure must not interrupt the casting flow
     - _Requirements: 14.1, 14.5_
 
@@ -340,12 +340,12 @@ All file references use relative paths so the App runs from a GitHub Pages proje
     - _Requirements: 14.4, 14.6, 14.7_
 
 - [ ] 18. Implement read-aloud (P4, lowest priority)
-  - [~] 18.1 Implement `src/read-aloud.js`
+  - [ ] 18.1 Implement `src/read-aloud.js`
     - Export `isSupported(win)`, `speakReading({ judgment, reflection }, synth)`, and `stop(synth)` with an injectable `speechSynthesis`
     - Speak the Primary Judgment and then the Reflection_Text with `rate` 0.8 and `pitch` 0.8
     - _Requirements: 15.2, 15.3, 15.4_
 
-  - [~] 18.2 Add the Read_Aloud toggle to `index.html` and wire it in `src/main.js`
+  - [ ] 18.2 Add the Read_Aloud toggle to `index.html` and wire it in `src/main.js`
     - The toggle is off by default; when it is on, speak when the Result_View is shown
     - Stop speech when the toggle is turned off and when the New_Question_Button is activated
     - Hide or disable the toggle with an English note when the API is unsupported
@@ -356,7 +356,7 @@ All file references use relative paths so the App runs from a GitHub Pages proje
     - _Requirements: 15.2, 15.3, 15.4, 15.5_
 
 - [ ] 19. Write the README and project constraint checks
-  - [~] 19.1 Complete `README.md` in English
+  - [ ] 19.1 Complete `README.md` in English
     - Describe the purpose (a reflection aid, not a prediction tool), the Local_Preview_Command `npx serve .`, and why opening `index.html` through `file://` fails (browsers block `fetch` for local files)
     - Explain how to run the tests (`npm test`, single run) and how to deploy to GitHub Pages from a project subpath
     - Keep the Legge citation from task 13.3 (author, title, volume, year, URL, public-domain status, source actually used)
@@ -368,7 +368,7 @@ All file references use relative paths so the App runs from a GitHub Pages proje
     - `index.html` and the `src/` files use no absolute `/` asset, script, or data paths
     - _Requirements: 6.7, 16.1, 16.2, 16.3, 16.4_
 
-- [~] 20. Final checkpoint
+- [ ] 20. Final checkpoint
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes

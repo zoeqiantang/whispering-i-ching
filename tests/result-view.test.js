@@ -2,7 +2,13 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { renderResult, PLACEHOLDER_TEXT, MENG_EXPLANATION } from '../src/result-view.js';
+import {
+  renderResult,
+  PLACEHOLDER_TEXT,
+  MENG_EXPLANATION,
+  REFLECTION_NOTE,
+} from '../src/result-view.js';
+import { buildReflection } from '../src/interpretation.js';
 
 // process.cwd() is the project root under `npm test`; jsdom's import.meta.url
 // is not a file: URL, so it cannot be used here.
@@ -39,5 +45,39 @@ describe('Meng quote block', () => {
     expect(c.querySelector('.meng-block b')).toBeNull();
     expect(c.querySelector('.meng-block img')).toBeNull();
     expect(c.querySelector('.meng-quote__rendering').textContent).toBe('<img src=x>');
+  });
+});
+
+describe('Reflection block', () => {
+  function renderWith(reflection, meng = null) {
+    const container = document.createElement('div');
+    renderResult(container, { question: 'q', primary, relating: null, meng, reflection });
+    return container;
+  }
+
+  it('is omitted when no reflection is given', () => {
+    expect(renderWith(null).querySelector('.reflection')).toBeNull();
+  });
+
+  it('shows the Reflection_Text and the not-a-prediction note', () => {
+    const question = 'Should I move?';
+    const c = renderWith(buildReflection(question, primary, null));
+    expect(c.querySelector('.reflection-text').textContent).toContain(question);
+    expect(c.querySelector('.reflection-note').textContent).toBe(REFLECTION_NOTE);
+    expect(REFLECTION_NOTE).toMatch(/not a prediction/);
+  });
+
+  it('shows HTML in the question literally', () => {
+    const question = '<img src=x onerror=alert(1)>';
+    const c = renderWith(buildReflection(question, primary, null));
+    expect(c.querySelector('.reflection img')).toBeNull();
+    expect(c.querySelector('.reflection-text').textContent).toContain(question);
+  });
+
+  it('comes before the Meng block', () => {
+    const c = renderWith('text', { quote: data.mengQuote, rendering: 'r', isPlaceholder: false });
+    const reflection = c.querySelector('.reflection');
+    const meng = c.querySelector('.meng-block');
+    expect(reflection.compareDocumentPosition(meng) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 });

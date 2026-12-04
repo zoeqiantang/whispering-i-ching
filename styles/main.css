@@ -188,6 +188,12 @@ button:disabled {
   color: #555;
 }
 
+.reflection-note {
+  font-size: 0.9rem;
+  font-style: italic;
+  color: #555;
+}
+
 .error-area {
   margin: 1rem 0;
   padding: 0.75rem;

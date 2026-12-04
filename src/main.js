@@ -10,8 +10,13 @@ import { appendLine, linesToKingWen, relatingLines } from './hexagram-mapper.js'
 import { loadHexagrams } from './data-loader.js';
 import { canCast, clampQuestion } from './question-rules.js';
 import { drawHexagram, renderResult } from './result-view.js';
+import { buildReflection } from './interpretation.js';
 
 const LINE_COUNT = 6;
+
+export const REFLECTION_FALLBACK =
+  'The reflection for this reading could not be prepared. ' +
+  'You can still sit with the Judgment above.';
 
 function requireElement(root, id) {
   const node = root.querySelector(`#${id}`);
@@ -49,6 +54,10 @@ export function initApp({
     question: '',
     lines: [],
     data: null,
+    // Incremented on every reset so a late reflection from an old session is dropped.
+    session: 0,
+    // Promise for the result rendering of the current session (or null).
+    pendingResult: null,
   };
 
   function render() {
@@ -86,7 +95,7 @@ export function initApp({
     render();
   }
 
-  function finish() {
+  async function finish() {
     const kingWen = linesToKingWen(state.lines);
     const entry = state.data.byKingWen[kingWen];
     if (!entry) {
@@ -105,12 +114,29 @@ export function initApp({
       }
       relating = { ...relatingEntry, lines: changedLines };
     }
+    // Enter the result state before any await so no further cast is possible.
     state.status = 'result';
     render();
+
+    const session = state.session;
+    const question = state.question;
+    const primary = { ...entry, lines: state.lines };
+    // buildReflection may become an async LLM call; awaiting a string is harmless.
+    let reflection;
+    try {
+      reflection = await buildReflection(question, primary, relating);
+      if (typeof reflection !== 'string') reflection = REFLECTION_FALLBACK;
+    } catch {
+      reflection = REFLECTION_FALLBACK;
+    }
+    // The user started a new question while the reflection was being prepared.
+    if (session !== state.session || state.status !== 'result') return;
+
     renderResult(els.result, {
-      question: state.question,
-      primary: { ...entry, lines: state.lines },
+      question,
+      primary,
       relating,
+      reflection,
       meng: {
         quote: state.data.mengQuote,
         rendering: state.data.mengQuoteRendering,
@@ -123,6 +149,8 @@ export function initApp({
   // Returns true if a reset happened (only allowed from the result state).
   function reset() {
     if (state.status !== 'result') return false;
+    state.session += 1;
+    state.pendingResult = null;
     state.lines = [];
     state.question = '';
     els.question.value = '';
@@ -148,7 +176,9 @@ export function initApp({
     render();
 
     if (state.lines.length === LINE_COUNT) {
-      finish();
+      state.pendingResult = finish().catch((err) => {
+        showError(`Something went wrong while showing the result: ${err.message}`);
+      });
     }
     return true;
   }
@@ -189,6 +219,8 @@ export function initApp({
     ready,
     cast,
     reset,
+    // Resolves once the result for the current session has been rendered.
+    whenResult: () => state.pendingResult ?? Promise.resolve(),
     getState: () => ({
       status: state.status,
       question: state.question,

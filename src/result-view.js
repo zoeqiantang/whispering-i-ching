@@ -154,6 +154,22 @@ export function renderMengBlock(meng) {
   return block;
 }
 
+export const REFLECTION_NOTE =
+  'This reading is a prompt for reflection, not a prediction of what will happen.';
+
+// Reflection block: the Reflection_Text plus the not-a-prediction note.
+// The text is inserted with textContent, so HTML in the question stays literal.
+export function renderReflectionBlock(reflection) {
+  const block = el('section', 'reflection');
+  block.setAttribute('aria-label', 'Reflection');
+  block.append(
+    el('h3', null, 'Reflection'),
+    el('p', 'reflection-text', reflection ?? ''),
+    el('p', 'reflection-note', REFLECTION_NOTE)
+  );
+  return block;
+}
+
 // Renders the result for a completed cast.
 // primary: a hexagram data entry (see data/hexagrams.json), optionally with
 // `lines` (the cast Line objects); falls back to the entry's `pattern`.
@@ -161,7 +177,12 @@ export function renderMengBlock(meng) {
 // line is changing.
 // meng: optional { quote, rendering, isPlaceholder }; when omitted, no Meng
 // block is rendered.
-export function renderResult(container, { question, primary, relating = null, meng = null }) {
+// reflection: optional Reflection_Text string; when omitted (null/undefined),
+// no reflection block is rendered. It appears before the Meng block.
+export function renderResult(
+  container,
+  { question, primary, relating = null, meng = null, reflection = null }
+) {
   container.replaceChildren();
 
   const questionBlock = el('div', 'result-question');
@@ -187,6 +208,9 @@ export function renderResult(container, { question, primary, relating = null, me
   container.append(questionBlock, hexagrams);
   if (!relating) {
     container.append(el('p', 'no-changing-note', NO_CHANGING_NOTE));
+  }
+  if (reflection !== null && reflection !== undefined) {
+    container.append(renderReflectionBlock(reflection));
   }
   if (meng) {
     container.append(renderMengBlock(meng));
