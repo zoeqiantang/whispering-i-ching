@@ -1,0 +1,543 @@
+{
+  "pbtResults": {
+    "3.2 Write property test for cast positions in `tests/hexagram-mapper.test.js`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796353726098
+    },
+    "4.3 Write data-file consistency test in `tests/data-file.test.js`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796353842716
+    },
+    "3.3 Write exhaustive bijection test in `tests/hexagram-mapper.test.js`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796353844673
+    },
+    "3.4 Write property test for the round trip in `tests/hexagram-mapper.test.js`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796353956160
+    },
+    "3.5 Write property test for polarity-only mapping in `tests/hexagram-mapper.test.js`": {
+      "status": "passed",
+      "lastRunTimestamp": 1796354007148
+    }
+  },
+  "executionHistory": {
+    "1. Set up project structure and tooling": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353184719
+      },
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353196153
+      },
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353307374
+      }
+    ],
+    "2.1 Implement `src/caster.js`": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353184984
+      },
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353318105
+      },
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353504779
+      }
+    ],
+    "3.1 Implement `src/hexagram-mapper.js`": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353185106
+      },
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353318413
+      },
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353505167
+      }
+    ],
+    "3.2 Write property test for cast positions in `tests/hexagram-mapper.test.js`": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353185218
+      },
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353656952
+      },
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353792931
+      }
+    ],
+    "3.3 Write exhaustive bijection test in `tests/hexagram-mapper.test.js`": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353185352
+      },
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353798474
+      },
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353904350
+      }
+    ],
+    "3.4 Write property test for the round trip in `tests/hexagram-mapper.test.js`": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353185435
+      },
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353908002
+      },
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353968050
+      }
+    ],
+    "3.5 Write property test for polarity-only mapping in `tests/hexagram-mapper.test.js`": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353185511
+      },
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353972021
+      },
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796354019087
+      }
+    ],
+    "3.6 Write unit tests for anchor mappings and invalid input in `tests/hexagram-mapper.test.js`": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353185596
+      },
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796354022807
+      },
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796354104611
+      }
+    ],
+    "4.1 Create `data/hexagrams.json` with names, line patterns, and placeholder Judgments": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353185678
+      },
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353514647
+      },
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353652168
+      }
+    ],
+    "4.2 Implement `src/data-loader.js`": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353185766
+      },
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353657457
+      },
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353793912
+      }
+    ],
+    "4.3 Write data-file consistency test in `tests/data-file.test.js`": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353185847
+      },
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353799441
+      },
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353902783
+      }
+    ],
+    "5.1 Create `index.html` and a plain `styles/main.css`": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353185933
+      },
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353318562
+      },
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353506680
+      }
+    ],
+    "5.2 Implement pure question rules in `src/question-rules.js`": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353186016
+      },
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353319076
+      },
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353506998
+      }
+    ],
+    "5.5 Implement minimal `src/result-view.js`": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353186098
+      },
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353657931
+      },
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353794488
+      }
+    ],
+    "5.6 Implement `src/main.js` with the app state machine": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353186189
+      },
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353800043
+      },
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353903841
+      }
+    ],
+    "6. Checkpoint: Minimal Runnable Version": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353186294
+      },
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796354108077
+      },
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796354248793
+      }
+    ],
+    "7.1 Add `relatingLines(primaryLines)` to `src/hexagram-mapper.js`": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353186367
+      }
+    ],
+    "7.2 Write property test for relating-hexagram flips in `tests/hexagram-mapper.test.js`": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353186467
+      }
+    ],
+    "7.3 Write property test for non-changing relating lines in `tests/hexagram-mapper.test.js`": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353186564
+      }
+    ],
+    "7.4 Write property test for the no-change case in `tests/hexagram-mapper.test.js`": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353186717
+      }
+    ],
+    "7.5 Extend `src/result-view.js` and `styles/main.css` for changing lines": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353186795
+      }
+    ],
+    "7.6 Wire the relating hexagram into `src/main.js`": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353186879
+      }
+    ],
+    "8.1 Add the New_Question_Button to `index.html` and the reset logic to `src/main.js`": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353186966
+      }
+    ],
+    "8.2 Add the Meng quote block to `src/result-view.js`": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353187055
+      }
+    ],
+    "9.1 Implement `src/annotations.js`": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353187136
+      }
+    ],
+    "9.2 Add annotations to the UI in `index.html`, `src/result-view.js`, and `styles/main.css`": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353187221
+      }
+    ],
+    "10.1 Implement `src/interpretation.js`": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353187306
+      }
+    ],
+    "10.4 Write 64 original reflection templates in `data/hexagrams.json` and tighten validation in `src/data-loader.js`": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353187390
+      }
+    ],
+    "10.5 Display the reflection in `src/result-view.js` and wire it in `src/main.js`": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353187471
+      }
+    ],
+    "11.1 Update `styles/main.css` for viewports 375px and wider": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353187558
+      }
+    ],
+    "12. Checkpoint: core flow complete": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353187640
+      }
+    ],
+    "13.1 Fill the Judgment texts in `data/hexagrams.json` from the Legge source": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353187716
+      }
+    ],
+    "13.2 Fill the Meng quote rendering in `data/hexagrams.json`": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353187799
+      }
+    ],
+    "13.3 Record the source actually used": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353187881
+      }
+    ],
+    "13.4 Spot-check the Judgment texts and report": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353187966
+      }
+    ],
+    "14. Checkpoint: content complete": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353188049
+      }
+    ],
+    "15.1 Apply the zhiguai visual style in `styles/main.css` and `assets/`": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353188137
+      }
+    ],
+    "15.2 Implement `src/animations.js`": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353188227
+      }
+    ],
+    "15.3 Wire the animations into `src/main.js`": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353188315
+      }
+    ],
+    "16. Checkpoint: visuals complete": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353188412
+      }
+    ],
+    "17.1 Implement `src/history-store.js`": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353188506
+      }
+    ],
+    "17.5 Implement `src/history-view.js` and add a history section to `index.html`": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353188604
+      }
+    ],
+    "17.6 Wire history saving into `src/main.js`": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353188704
+      }
+    ],
+    "18.1 Implement `src/read-aloud.js`": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353188809
+      }
+    ],
+    "18.2 Add the Read_Aloud toggle to `index.html` and wire it in `src/main.js`": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353188899
+      }
+    ],
+    "19.1 Complete `README.md` in English": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353188985
+      }
+    ],
+    "20. Final checkpoint": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353189069
+      }
+    ],
+    "2. Implement pure coin-toss and line classification logic": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353504935
+      }
+    ],
+    "4. Create the hexagram data file and data loader": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353902902
+      }
+    ],
+    "5. Build the plain Minimal Runnable Version UI": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796353904064
+      }
+    ],
+    "3. Implement pure line-pattern to King Wen mapping": [
+      {
+        "executionId": "1323c07e-ec10-4fd7-8bbb-f944818f5372",
+        "chatSessionId": "sess_2ffa156c-14bd-4480-a763-b79030ceaa70",
+        "timestamp": 1796354104744
+      }
+    ]
+  }
+}

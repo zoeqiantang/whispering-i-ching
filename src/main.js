@@ -1,0 +1,168 @@
+// main.js
+// Entry point: wires the DOM to the pure modules and owns the app state
+// machine for one Casting_Session. All dynamic text is set with textContent.
+//
+// States: loading -> error | awaiting; awaiting <-> ready; ready -> casting;
+// casting -> casting | result.
+
+import { castLine } from './caster.js';
+import { appendLine, linesToKingWen } from './hexagram-mapper.js';
+import { loadHexagrams } from './data-loader.js';
+import { canCast, clampQuestion } from './question-rules.js';
+import { drawHexagram, renderResult } from './result-view.js';
+
+const LINE_COUNT = 6;
+
+function requireElement(root, id) {
+  const node = root.querySelector(`#${id}`);
+  if (!node) {
+    throw new Error(`The page is missing the element with id "${id}".`);
+  }
+  return node;
+}
+
+/**
+ * Start the application.
+ * @param {object} [options]
+ * @param {Document|Element} [options.root] Element that contains the app's elements. Defaults to document.
+ * @param {() => number} [options.randomSource] Random source in [0, 1). Defaults to Math.random.
+ * @param {() => Promise<object>} [options.loadData] Returns the validated dataset. Defaults to loadHexagrams.
+ * @returns {{ ready: Promise<void>, getState: () => object, cast: () => boolean }}
+ */
+export function initApp({
+  root = document,
+  randomSource = Math.random,
+  loadData = loadHexagrams,
+} = {}) {
+  const els = {
+    error: requireElement(root, 'error-area'),
+    question: requireElement(root, 'question-input'),
+    cast: requireElement(root, 'cast-button'),
+    progress: requireElement(root, 'progress'),
+    hexagram: requireElement(root, 'hexagram-area'),
+    result: requireElement(root, 'result-area'),
+  };
+
+  const state = {
+    status: 'loading',
+    question: '',
+    lines: [],
+    data: null,
+  };
+
+  function render() {
+    const castable =
+      (state.status === 'ready' || state.status === 'casting') &&
+      state.lines.length < LINE_COUNT;
+    els.cast.disabled = !castable;
+    els.question.readOnly = state.lines.length > 0 || state.status === 'error';
+    els.progress.textContent =
+      state.status === 'loading'
+        ? 'Loading hexagram data…'
+        : `${state.lines.length} of ${LINE_COUNT} lines cast`;
+  }
+
+  function showError(message) {
+    state.status = 'error';
+    els.error.textContent = message;
+    els.error.hidden = false;
+    render();
+  }
+
+  function onQuestionInput() {
+    const clamped = clampQuestion(els.question.value);
+    if (clamped !== els.question.value) {
+      els.question.value = clamped;
+    }
+    state.question = clamped;
+    if (state.status === 'awaiting' || state.status === 'ready') {
+      state.status = canCast(state.question) ? 'ready' : 'awaiting';
+    }
+    render();
+  }
+
+  function finish() {
+    const kingWen = linesToKingWen(state.lines);
+    const entry = state.data.byKingWen[kingWen];
+    if (!entry) {
+      showError(`No data was found for hexagram ${kingWen}.`);
+      return;
+    }
+    state.status = 'result';
+    render();
+    renderResult(els.result, {
+      question: state.question,
+      primary: { ...entry, lines: state.lines },
+    });
+  }
+
+  // Performs exactly one cast. Returns true if a line was added.
+  function cast() {
+    const allowed =
+      (state.status === 'ready' || state.status === 'casting') &&
+      state.lines.length < LINE_COUNT;
+    if (!allowed) return false;
+
+    state.lines = appendLine(state.lines, castLine(randomSource));
+    state.status = 'casting';
+    drawHexagram(els.hexagram, state.lines);
+    render();
+
+    if (state.lines.length === LINE_COUNT) {
+      finish();
+    }
+    return true;
+  }
+
+  els.question.addEventListener('input', onQuestionInput);
+  els.cast.addEventListener('click', () => {
+    try {
+      cast();
+    } catch (err) {
+      showError(`Something went wrong while casting: ${err.message}`);
+    }
+  });
+
+  els.error.hidden = true;
+  els.result.hidden = true;
+  drawHexagram(els.hexagram, []);
+  render();
+
+  const ready = Promise.resolve()
+    .then(() => loadData())
+    .then(
+      (data) => {
+        state.data = data;
+        state.status = 'awaiting';
+        onQuestionInput();
+      },
+      (err) => {
+        showError(
+          `The hexagram data could not be loaded, so casting is not available. ${
+            err && err.message ? err.message : String(err)
+          }`
+        );
+      }
+    );
+
+  return {
+    ready,
+    cast,
+    getState: () => ({
+      status: state.status,
+      question: state.question,
+      lines: state.lines.map((line) => ({ ...line })),
+    }),
+  };
+}
+
+// Auto-start in the browser only. Node (Vitest, jsdom scripts) defines
+// `process`, so importing this module there never starts the app.
+if (
+  typeof window !== 'undefined' &&
+  typeof document !== 'undefined' &&
+  typeof process === 'undefined' &&
+  document.getElementById('app')
+) {
+  initApp();
+}

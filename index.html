@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Whispering I Ching</title>
+  <meta name="description" content="A quiet reflection tool: write a question, cast a hexagram with three coins, and read the classical Judgment.">
+  <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="app-header">
+      <h1>The Whispering I Ching</h1>
+      <p class="tagline">Write one sincere question, then cast six times. The reading is a prompt for reflection, not a prediction.</p>
+    </header>
+
+    <main>
+      <div id="error-area" class="error-area" role="alert" hidden></div>
+
+      <section class="question-section" aria-labelledby="question-label">
+        <label id="question-label" for="question-input">Your question</label>
+        <textarea id="question-input" name="question" rows="3" maxlength="500"
+                  placeholder="What is weighing on you?"></textarea>
+        <div class="controls">
+          <button id="cast-button" type="button" disabled>Cast</button>
+          <p id="progress" class="progress" aria-live="polite">0 of 6 lines cast</p>
+        </div>
+      </section>
+
+      <section class="casting-section" aria-label="Hexagram">
+        <div id="hexagram-area" class="hexagram-area"></div>
+      </section>
+
+      <section id="result-area" class="result-area" aria-live="polite" hidden></section>
+    </main>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

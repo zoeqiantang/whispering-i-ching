@@ -1,0 +1,134 @@
+/* Plain base styles for the Minimal Runnable Version.
+   The zhiguai visual styling is added later. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.5;
+  color: #222;
+  background: #f7f3ea;
+  overflow-wrap: break-word;
+}
+
+.app {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+h1 {
+  font-size: 1.75rem;
+  margin: 0.5rem 0;
+}
+
+.tagline {
+  margin-top: 0;
+  color: #555;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 0.25rem;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  font: inherit;
+  padding: 0.5rem;
+  resize: vertical;
+}
+
+textarea[readonly] {
+  background: #eee;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+button {
+  font: inherit;
+  padding: 0.5rem 1.25rem;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+.progress {
+  margin: 0;
+}
+
+.hexagram-area {
+  margin: 1.5rem 0;
+}
+
+.result-area {
+  margin: 1.5rem 0;
+}
+
+/* Hexagram drawing: DOM order is position 1 first; column-reverse puts it at the bottom. */
+.hexagram {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 12rem;
+  margin: 1rem auto;
+}
+
+.hexagram-line {
+  display: flex;
+  justify-content: space-between;
+  height: 0.9rem;
+}
+
+.hexagram-line .segment {
+  display: block;
+  height: 100%;
+  background: #222;
+}
+
+.hexagram-line--yang .segment {
+  width: 100%;
+}
+
+.hexagram-line--yin .segment {
+  width: 42%;
+}
+
+.error-area {
+  margin: 1rem 0;
+  padding: 0.75rem;
+  border: 1px solid #a33;
+  background: #fbeaea;
+  color: #7a1f1f;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
